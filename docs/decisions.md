@@ -35,9 +35,9 @@ carries the why, as a PR body would.
 
 ### D-003 Structure enforced by lint
 
-**Agreed 2026-12-02.** 200 lines per file, 120 per component, tokens only, import direction `ui ← layout ←
-sections ← app`, no unused code (fallow). Agents follow what a tool checks,
-and forget what a doc asks. When a rule fires, split the code.
+**Agreed 2026-12-02.** 200 lines per file, 120 per component, tokens only,
+import direction `ui ← layout ← sections ← app`, no unused code (fallow).
+Agents follow what a tool checks, and forget what a doc asks. When a rule fires, split the code.
 
 ### D-004 Agent guardrails
 
@@ -65,4 +65,5 @@ jobs: `static` (what `pnpm check` runs, the commit messages pushed, and
 fallow's audit on PRs) and `e2e` (`pnpm build`, then Playwright against
 `pnpm start`). `gate` sums them up: once on GitHub, require it on `main`.
 A PR's title is checked by commitlint too, since squash-merging makes it
-the commit. No path filters or draft gating: the whole run is a few minutes and the repo lives for one night.
+the commit. No path filters or draft gating: the whole run is a few
+minutes and the repo lives for one night.
