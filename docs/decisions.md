@@ -56,3 +56,13 @@ subject or a challenge asks for another language (or for i18n).
 **Agreed 2026-12-02.** No GitHub remote, no CI, no hosting yet. When the
 deliverables call for a public repo or a deployed URL, add a decision for
 where, and a CI running `pnpm check` + `pnpm build`.
+
+### D-007 GitHub Actions CI
+
+**Agreed 2026-12-03.** Prepared before the repo goes on GitHub, so the first
+push is checked (amends D-006 for CI; hosting is still open). Two parallel
+jobs: `static` (what `pnpm check` runs, the commit messages pushed, and
+fallow's audit on PRs) and `e2e` (`pnpm build`, then Playwright against
+`pnpm start`). `gate` sums them up: once on GitHub, require it on `main`.
+A PR's title is checked by commitlint too, since squash-merging makes it
+the commit. No path filters or draft gating: the whole run is a few minutes and the repo lives for one night.

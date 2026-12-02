@@ -1,0 +1,92 @@
+name: CI
+
+# The same checks as `pnpm check`, plus the production build and Playwright
+# against it (the demo runs the production build). Two jobs in parallel, so a
+# lint error is reported in about a minute; `gate` is the one status check
+# to require on main (D-007).
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Lint, typecheck, format, unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # commitlint reads the pushed commits; fallow audit diffs with the base.
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm lint:suppressions
+      - run: pnpm lint:unused
+      - name: fallow audit (what this PR adds)
+        if: github.event_name == 'pull_request'
+        run: pnpm lint:changes --base origin/${{ github.base_ref }}
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - run: pnpm test
+      # Task branches are squash-merged locally and pushed (D-002), so the
+      # commits themselves are checked, not only PR titles. Skipped on the
+      # very first push, which has no "before".
+      - name: Commit messages (commitlint)
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        env:
+          FROM: ${{ github.event.before }}
+          TO: ${{ github.sha }}
+        run: pnpm exec commitlint --from "$FROM" --to "$TO"
+
+  e2e:
+    name: Build, Playwright
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Headless runs need only Chrome's headless shell, not the full browser.
+      - run: pnpm exec playwright install --only-shell --with-deps chromium
+      - run: pnpm build
+      # playwright.config.ts starts `pnpm start` (the build above) under CI.
+      - run: pnpm test:e2e
+      - name: Playwright report
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  # The status check to require on main. Passes when every job passed.
+  gate:
+    name: CI passed
+    needs: [static, e2e]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for r in $RESULTS; do [ "$r" = success ] || exit 1; done

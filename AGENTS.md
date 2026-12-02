@@ -4,7 +4,8 @@ Our entry for the [Nuit de l'Info](https://www.nuitdelinfo.com) 2026: one
 night (from the subject's reveal at sunset to 8 a.m.) to build an app on a
 subject we don't know yet, plus the partner challenges ("défis") we pick.
 One **Next.js** app, written mostly by coding agents working in parallel.
-Local only for now: no remote, no CI, no hosting.
+Local only for now: no remote and no hosting yet; GitHub Actions CI is
+ready for when it is pushed (`.github/workflows/`, D-007).
 
 Everything here exists so that several agents can work at once at 3 a.m.
 without breaking each other's work: small files, tokens only, one checked
