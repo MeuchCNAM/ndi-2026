@@ -5,14 +5,16 @@ contract: when the night shows a better way, add an entry that supersedes the
 old one, so the history stays readable. Only decide what the current task
 needs.
 
-| ID    | Decision                                                                              | Status |
-| ----- | ------------------------------------------------------------------------------------- | ------ |
-| D-001 | One Next.js app at the repo root; no separate backend unless the subject needs one    | agreed |
-| D-002 | Agent-driven workflow: backlog tasks, one worktree and branch per task, squash-merged | agreed |
-| D-003 | Structure enforced by lint (file and component size, tokens only, import direction)   | agreed |
-| D-004 | Agent guardrails are deny rules plus lint and git hooks, not PreToolUse hooks         | agreed |
-| D-005 | UI copy in French                                                                     | agreed |
-| D-006 | Local only for now: no remote, CI or hosting until a deliverable needs one            | agreed |
+| ID    | Decision                                                                                                  | Status   |
+| ----- | --------------------------------------------------------------------------------------------------------- | -------- |
+| D-001 | One Next.js app at the repo root; no separate backend unless the subject needs one                        | agreed   |
+| D-002 | Agent-driven workflow: backlog tasks, one worktree and branch per task, squash-merged (replaced by D-008) | replaced |
+| D-003 | Structure enforced by lint (file and component size, tokens only, import direction)                       | agreed   |
+| D-004 | Agent guardrails are deny rules plus lint and git hooks, not PreToolUse hooks                             | agreed   |
+| D-005 | UI copy in French                                                                                         | agreed   |
+| D-006 | Local only for now: no remote, CI or hosting until a deliverable needs one (replaced by D-008)            | replaced |
+| D-007 | GitHub Actions CI: `pnpm check`, commit messages, production build and Playwright                         | agreed   |
+| D-008 | GitHub issues for the work, PRs that merge themselves when CI passes; no GitHub Project                   | agreed   |
 
 ---
 
@@ -26,7 +28,7 @@ for the demo.
 
 ### D-002 Agent-driven workflow
 
-**Agreed 2026-12-02.** Tasks live in `docs/backlog.md`, not an issue
+**Replaced by D-008 (2026-12-03).** Was: Tasks live in `docs/backlog.md`, not an issue
 tracker: nothing to set up, and agents read and claim them like any file.
 Several agents work at once, each in its own git worktree
 (`.claude/worktrees/`) on `type/T-07`, merged into `main` with
@@ -53,7 +55,7 @@ subject or a challenge asks for another language (or for i18n).
 
 ### D-006 Local only for now
 
-**Agreed 2026-12-02.** No GitHub remote, no CI, no hosting yet. When the
+**Replaced by D-008 (2026-12-03): the repo goes on GitHub.** Was: No GitHub remote, no CI, no hosting yet. When the
 deliverables call for a public repo or a deployed URL, add a decision for
 where, and a CI running `pnpm check` + `pnpm build`.
 
@@ -67,3 +69,21 @@ fallow's audit on PRs) and `e2e` (`pnpm build`, then Playwright against
 A PR's title is checked by commitlint too, since squash-merging makes it
 the commit. No path filters or draft gating: the whole run is a few
 minutes and the repo lives for one night.
+
+### D-008 GitHub issues and self-merging PRs
+
+**Agreed 2026-12-03.** Replaces D-002 and D-006. The work is in GitHub
+issues: agents read, create and claim them with `gh`, and claiming one
+touches no file, so parallel agents never conflict on a task list (the flaw
+of `docs/backlog.md`). Claiming is the `in progress` label plus a comment
+naming the worktree, since every agent may share one GitHub account. Each
+issue lands as one PR (`Fixes #12`) with auto-merge on (squash): CI's
+`CI passed` check is the gate, not an agent's word that it ran
+`pnpm check`. The PR body carries the why. Agents may create, comment and
+label issues, open PRs and turn on auto-merge; `--admin`, repo settings and
+rulesets are denied to them (`.claude/settings.json`). `main` is protected (no direct
+push, `CI passed` required; `scripts/github-setup.sh`).
+_No GitHub Project:_ agents don't need it (issues, labels and PRs say what
+is open, taken and done), and editing Project fields from `gh` is
+error-prone. A board can be added later for people without changing this.
+_Still open:_ hosting, decided when a deliverable needs a URL.

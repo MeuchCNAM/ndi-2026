@@ -1,7 +1,7 @@
-// Commit messages: `type(scope): summary`, conventional commits. The scope is
-// the area or task touched (`feat(leaderboard): …`, `fix(T-07): …`); optional,
-// so a one-line fix during the night doesn't fight the hook. We squash-merge
-// task branches, so the squash commit's message is what lands on main.
+// Commit messages and PR titles: `type(scope): summary`, conventional commits.
+// The scope is the area touched (`feat(scores): …`); optional, so a one-line
+// fix during the night doesn't fight the hook. PRs are squash-merged, so the
+// PR title is what lands on main; the issue is linked from the PR body.
 const config = {
   extends: ['@commitlint/config-conventional'],
   rules: {

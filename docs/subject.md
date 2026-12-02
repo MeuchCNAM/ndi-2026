@@ -13,10 +13,10 @@ _Not revealed yet._
 ## Challenges we're going for
 
 <!-- One line each: the challenge, its partner, what it asks for, how it is
-judged, the task(s) in docs/backlog.md that serve it. Keep the list short:
+judged, its `challenge:<name>` label on the issues that serve it. Keep the list short:
 a challenge done well beats three half-done. -->
 
-| Challenge | Partner | What it asks | Tasks |
+| Challenge | Partner | What it asks | Label |
 | --------- | ------- | ------------ | ----- |
 
 ## Deliverables and deadlines

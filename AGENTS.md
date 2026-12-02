@@ -4,8 +4,8 @@ Our entry for the [Nuit de l'Info](https://www.nuitdelinfo.com) 2026: one
 night (from the subject's reveal at sunset to 8 a.m.) to build an app on a
 subject we don't know yet, plus the partner challenges ("défis") we pick.
 One **Next.js** app, written mostly by coding agents working in parallel.
-Local only for now: no remote and no hosting yet; GitHub Actions CI is
-ready for when it is pushed (`.github/workflows/`, D-007).
+Work is tracked in GitHub issues and lands through PRs that merge themselves
+once CI passes (D-008). No hosting yet.
 
 Everything here exists so that several agents can work at once at 3 a.m.
 without breaking each other's work: small files, tokens only, one checked
@@ -16,9 +16,9 @@ recipe. **Prefer adding a file to growing one.**
 | What                                           | Where                                  |
 | ---------------------------------------------- | -------------------------------------- |
 | The subject and the challenges we're going for | [docs/subject.md](docs/subject.md)     |
-| Work: tasks, who has them, what's done         | [docs/backlog.md](docs/backlog.md)     |
+| Work: tasks, who has them, what's done         | GitHub issues (`gh issue list`)        |
 | Decisions that bind future work, and why       | [docs/decisions.md](docs/decisions.md) |
-| Why one change was built the way it is         | its squash commit's body (`git log`)   |
+| Why one change was built the way it is         | its PR body (`git log` → PR number)    |
 
 ## Stack
 
@@ -73,43 +73,59 @@ More specific rules load from `.claude/rules/` when you touch matching files
 
 ## Working on a task
 
-Every change starts from a task in [docs/backlog.md](docs/backlog.md)
-(`T-07`). If there is none, add it first (next free number, one line, the
-challenge it serves if any).
+Every change starts from a GitHub issue (the repo's one-time setup, run by a
+person: `scripts/github-setup.sh`). If there is none, search first
+(`gh issue list --search <words>`), then create one with `gh issue create`:
+a title saying the outcome, and a body with the sections of
+`.github/ISSUE_TEMPLATE/task.yml` (`## What`, `## Why`, `## Done when`; `gh`
+doesn't fill issue forms). Add the `challenge:<name>` label if it serves a
+challenge (`gh label create` it when filling `docs/subject.md`).
 
-1. **Claim it:** put your name or agent id in the task's Owner column, so two
-   agents don't build the same thing. Read the task, its section of
+1. **Read it:** `gh issue view 12 --comments`, its section of
    `docs/subject.md`, and the `docs/decisions.md` entries it touches.
-2. **Work in your own worktree** when other agents are active
-   (`claude --worktree T-07`, or the EnterWorktree tool): branch
-   `type/T-07` (`feat/T-07`, `fix/T-07`, `chore/T-07`). Run the dev server on
-   a free port (`PORT=3107 pnpm dev`) so you don't fight the others for
-   :3026.
-3. **Keep it small:** one task, one concern. If you find a second problem,
-   add a task rather than fixing it on the side.
-4. **Finish:** `pnpm check` passes and the definition of done is met. Then
-   merge it into `main` yourself, from the main checkout:
-   `git merge --squash type/T-07 && git commit` with the message
-   `type(T-07): summary` and a body saying what and why (the alternatives
-   you dropped, what a later agent should know). If `main` moved, rebase the
-   branch on it first and re-run `pnpm check`. Mark the task done in the
-   backlog in the same commit.
+2. **Claim it**, so two agents don't build the same thing. Skip the issue if
+   it has the `in progress` label or a linked branch or PR
+   (`gh pr list --search 12`, `git branch -a | grep /12-`). Otherwise:
+   `gh issue edit 12 --add-label "in progress" --add-assignee @me`, then
+   `gh issue comment 12 --body "Claimed by <your worktree name>"`. For
+   non-trivial work, put your plan in that comment.
+3. **Work in your own worktree** (`claude --worktree 12-short-name`, or the
+   EnterWorktree tool), on a branch `type/12-short-name` (`feat/12-scores`,
+   `fix/12-mobile-menu`) from an up-to-date `main`. Run the dev server on a
+   free port (`PORT=3112 pnpm dev`) so you don't fight the others for :3026.
+4. **Keep it small:** one issue, one concern. If you find a second problem,
+   open an issue rather than fixing it on the side.
+5. **Open the PR** once `pnpm check` passes and the definition of done is
+   met: `gh pr create`, following `.github/pull_request_template.md` (title
+   `type(scope): summary`, body `Fixes #12`). Then
+   `gh pr merge --auto --squash`: it merges itself when CI passes and closes
+   the issue. If CI fails (`gh pr checks`, `gh run view --log-failed`), fix
+   and push. If the PR conflicts with `main`, rebase on `origin/main`,
+   re-run `pnpm check` and push with `--force-with-lease`. If `main`'s own
+   CI run fails after your merge, fixing it comes before anything else.
+6. **Move on:** once it's merged, remove your worktree and take the next
+   issue. Waiting for CI is not a reason to stop: claim another issue
+   meanwhile.
 
-**Decision or commit body?** Ask: would the next task need to know this? If
-yes, add or amend an entry in `docs/decisions.md` in the same commit. If no,
-it belongs in the commit body.
+**Decision or PR body?** Ask: would the next issue need to know this? If
+yes, add or amend an entry in `docs/decisions.md` in the same PR. If no, it
+belongs in the PR body's Approach. Never leave a decision only in an issue
+comment.
 
 ## Commands
 
 ```sh
 pnpm dev                 # Next.js on :3026 (PORT=N pnpm dev in another worktree)
-pnpm check               # lint + suppressions + unused + typecheck + format + unit tests: before every merge
+pnpm check               # lint + suppressions + unused + typecheck + format + unit tests: before every PR
 pnpm lint:fix | format | test | test:watch | test:e2e | build
 pnpm ui:add <component>   # shadcn add, with the cn import fixed for our lint
 ```
 
 Git hooks (lefthook, installed by `pnpm install`): commitlint checks every
-commit message; oxlint + oxfmt fix staged files on commit. Don't bypass them
+commit message; oxlint + oxfmt fix staged files on commit; typecheck, unit
+tests and fallow run on push. CI (`.github/workflows/`, D-007) runs it all
+again plus the production build and Playwright: a PR merges only when its
+`CI passed` check is green. Don't bypass them
 (`--no-verify` and `LEFTHOOK=0` are denied, D-004); fix what they report. A
 suppression (`oxlint-disable-next-line`) names the rule and says why after
 `--`.
@@ -122,7 +138,7 @@ suppression (`oxlint-disable-next-line`) names the rule and says why after
    desktop (1440) widths, light and dark: the `visual-check` subagent does it
    with the Playwright MCP server (headless). The `ux-review` subagent then
    reviews it. Apply its musts and in-scope shoulds without asking, then run
-   it once more (once only). Out-of-scope items become backlog tasks.
+   it once more (once only). Out-of-scope items become issues.
 3. The main user flow, and any behaviour a challenge is judged on, has a
    Playwright spec in `e2e/`.
 4. `pnpm build` still passes when the change touches routing, data, config
@@ -130,9 +146,12 @@ suppression (`oxlint-disable-next-line`) names the rule and says why after
 
 ## Conventions
 
-- **Commits:** `type(scope): summary`, types `feat`, `fix`, `chore`,
-  `refactor`, `test`, `docs`; the scope is the task (`T-07`) or the area
-  (`deps`, `agents`). Enforced by commitlint (`commitlint.config.mjs`).
+- **Commits and PR titles:** `type(scope): summary`, types `feat`, `fix`,
+  `chore`, `refactor`, `test`, `docs`; the scope is the area (`scores`,
+  `deps`, `ci`), optional. Enforced by commitlint (`commitlint.config.mjs`),
+  on commit and on the PR title in CI. PRs are squash-merged, so the title is
+  what lands on main, and the issue link goes in the body (`Fixes #12`).
+- **One PR per concern;** a PR needs green CI to merge.
 - **Server Components by default.** `'use client'` only on the component that
   needs state or effects, as low in the tree as possible. Mutations are
   Server Actions, validated on the server.
@@ -142,7 +161,7 @@ suppression (`oxlint-disable-next-line`) names the rule and says why after
 - **Comments** say why, not what: the reason, the constraint, the decision
   (`D-003`) behind code that would otherwise look wrong. A short comment at
   the top of a file says what it is for. No commented-out code, no `TODO`
-  without its task (`TODO(T-07): …`).
+  without its issue (`TODO(#12): …`).
 - **UI copy in French** (D-005), with correct typography (accents, `’`, a
   non-breaking space before `: ; ! ?`).
 - Secrets and environment-specific config come from the environment

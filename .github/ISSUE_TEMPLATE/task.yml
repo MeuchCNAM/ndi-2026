@@ -1,0 +1,32 @@
+name: Task
+description: Something to build or change. One issue, one PR.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: What changes for the people using the app (or for us), in a few lines.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The part of the subject or the challenge it serves (docs/subject.md).
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: What a reviewer checks to call it done. Behaviour, not implementation.
+      placeholder: |
+        - A visitor can …
+        - Works on a phone, light and dark
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Constraints, links, decisions (D-0xx) it touches. Optional.

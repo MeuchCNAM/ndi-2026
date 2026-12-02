@@ -10,5 +10,6 @@ pnpm check       # everything a change must pass
 ```
 
 - The subject and challenges: [docs/subject.md](docs/subject.md)
-- What's being built, by whom: [docs/backlog.md](docs/backlog.md)
+- What's being built, by whom: the GitHub issues
+- First time on GitHub: `sh scripts/github-setup.sh` (settings, labels, protection of `main`)
 - Why things are the way they are: [docs/decisions.md](docs/decisions.md)

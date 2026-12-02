@@ -1,4 +1,4 @@
-// Placeholder home page until the subject is revealed (T-01): it proves the
+// Placeholder home page until the subject is revealed: it proves the
 // stack (tokens, both themes, shadcn) and gives e2e something to load.
 import { ThemeToggle } from '@/components/theme/theme-toggle'
 
@@ -14,7 +14,7 @@ export default function Home() {
           Le sujet arrive au coucher du soleil.
         </h1>
         <p className="text-lg text-muted-foreground">
-          Le dépôt est prêt : les agents attendent leurs tâches dans <code>docs/backlog.md</code>.
+          Le dépôt est prêt : les agents attendent leurs tickets sur GitHub.
         </p>
       </section>
     </main>

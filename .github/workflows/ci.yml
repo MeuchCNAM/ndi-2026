@@ -41,8 +41,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm format:check
       - run: pnpm test
-      # Task branches are squash-merged locally and pushed (D-002), so the
-      # commits themselves are checked, not only PR titles. Skipped on the
+      # What lands on main: the squash commits of PRs (their titles, also
+      # checked by pr-title.yml) and anything pushed directly. Skipped on the
       # very first push, which has no "before".
       - name: Commit messages (commitlint)
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
