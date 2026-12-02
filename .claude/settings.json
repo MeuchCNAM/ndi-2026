@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(pnpm lint:*)",
+      "Bash(pnpm lint)",
+      "Bash(pnpm typecheck)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm test)",
+      "Bash(pnpm format:*)",
+      "Bash(pnpm format)",
+      "Bash(pnpm check)",
+      "Bash(pnpm build)",
+      "Bash(pnpm dev:*)",
+      "Bash(pnpm exec oxlint:*)",
+      "Bash(pnpm exec oxfmt:*)",
+      "Bash(pnpm exec fallow:*)",
+      "Bash(pnpm exec playwright test:*)",
+      "Bash(pnpm exec shadcn add:*)",
+      "Bash(pnpm ui:add:*)",
+      "Bash(pnpm vitest:*)",
+      "mcp__playwright"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(!.env.example)",
+      "Edit(pnpm-lock.yaml)",
+      "Edit(node_modules/**)",
+      "Bash(git * --no-verify*)",
+      "Bash(git commit -n*)",
+      "Bash(git commit * -n*)",
+      "Bash(LEFTHOOK=0*)",
+      "Bash(* LEFTHOOK=0*)",
+      "Bash(export LEFTHOOK*)"
+    ]
+  },
+  "enabledMcpjsonServers": ["playwright"],
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-on-stop.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

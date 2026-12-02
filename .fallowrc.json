@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
+  "rules": {
+    "duplicate-exports": "off",
+    "require-suppression-reason": "error"
+  },
+  "health": {
+    "maxUnitSize": 120,
+    "maxCrap": 100000
+  },
+  "audit": {
+    "gate": "new-only"
+  },
+  "ignoreExports": [
+    {
+      "file": "components/ui/**",
+      "exports": ["*"]
+    }
+  ],
+  "ignoreDependencies": ["@tailwindcss/turbopack"]
+}

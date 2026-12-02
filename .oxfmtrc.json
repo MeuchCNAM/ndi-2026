@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "semi": false,
+  "trailingComma": "all",
+  "printWidth": 100,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./app/globals.css",
+    "functions": ["cn", "cva"]
+  },
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    ".next",
+    "node_modules",
+    "playwright-report",
+    "test-results",
+    "public",
+    ".claude/worktrees",
+    ".playwright-mcp"
+  ]
+}

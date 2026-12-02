@@ -1,0 +1,37 @@
+# Git hooks, installed automatically by `pnpm install` (lefthook's postinstall).
+# Agents never skip them (`--no-verify` and `LEFTHOOK=0` are denied in
+# .claude/settings.json, D-004): fix what they report.
+
+pre-commit:
+  # Sequential: the fixers may rewrite the same staged file.
+  piped: true
+  commands:
+    oxlint:
+      glob: '*.{ts,tsx,js,mjs,mts}'
+      run: pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    oxfmt:
+      glob: '*.{ts,tsx,js,mjs,mts,css,json,md,yml,yaml}'
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    suppressions:
+      # Every oxlint-disable gives its rule and reason (D-004).
+      glob: '*.{ts,tsx,js,mjs,mts}'
+      run: sh scripts/check-suppressions.sh
+
+commit-msg:
+  commands:
+    commitlint:
+      # type(scope): summary. Rules: commitlint.config.mjs.
+      run: pnpm exec commitlint --edit {1}
+
+pre-push:
+  # Nothing to push to yet (local only), but kept so adding a remote changes nothing.
+  parallel: true
+  commands:
+    typecheck:
+      run: pnpm typecheck
+    unit-tests:
+      run: pnpm test
+    fallow:
+      run: pnpm lint:unused
