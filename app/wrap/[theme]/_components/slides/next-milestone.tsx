@@ -40,7 +40,7 @@ export function NextMilestone({ milestones }: { milestones: readonly Milestone[]
         {next ? 'Prochaine étape' : 'Dernière étape'}
       </p>
       <p className="text-lg/snug font-semibold">{shown.label}</p>
-      <p className="text-sm text-muted-foreground">{formatDay(shown.date)}</p>
+      <p className="text-sm text-on-ink">{formatDay(shown.date)}</p>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 // One theme of the chooser: a big chip that toggles (aria-pressed). Chosen,
 // it fills with the theme's colour and wears a tick; not chosen, it stays on
-// the night blue with the colour as a dot, so the two states differ by far
+// the raised surface with the colour as a dot, so the two states differ by far
 // more than a tick.
 import { Chip } from '@/components/ui/chip'
 import { Tick } from '@/components/ui/tick'
@@ -27,7 +27,7 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
         'relative min-h-14 w-full tap gap-2 py-2 pr-2 pl-1.5 text-base whitespace-normal transition-[transform,background-color,border-color,color] [@media(max-height:760px)]:min-h-12',
         pressed
           ? colors.block
-          : 'border-border bg-night-raised text-cream hover:border-muted-foreground active:border-cream',
+          : 'border-border bg-card text-card-foreground hover:border-muted-foreground active:border-foreground',
       )}
     >
       <button type="button" aria-pressed={pressed} onClick={() => onToggle(theme.id)}>

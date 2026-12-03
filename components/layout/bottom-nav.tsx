@@ -58,7 +58,7 @@ export function BottomNav({ museeBadge }: BottomNavProps) {
               // press too, which is what shows under reduced motion.
               className="group flex min-h-14 tap flex-col items-center justify-center gap-1 rounded-card text-sm font-semibold text-muted-foreground focus-ring hover:text-foreground aria-[current=page]:text-foreground"
             >
-              <span className="relative flex h-8 w-14 items-center justify-center rounded-full transition-colors group-hover:bg-cream/10 group-active:bg-cream/20 group-aria-[current=page]:bg-primary group-aria-[current=page]:text-primary-foreground">
+              <span className="relative flex h-8 w-14 items-center justify-center rounded-full transition-colors group-hover:bg-foreground/10 group-active:bg-foreground/20 group-aria-[current=page]:bg-primary group-aria-[current=page]:text-primary-foreground">
                 <Icon aria-hidden className="size-5" />
                 {href === '/musee' && museeBadge}
               </span>

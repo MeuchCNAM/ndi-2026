@@ -1,5 +1,5 @@
 // A small round tick (cute-alism, D-011): a chosen theme, a saved project, a
-// step done. Lime on night by default; on a colour block pass
+// step done. Ink on the pink highlight by default; on a colour block pass
 // `className="bg-night text-cream"`. With a `label` it is announced
 // ("Choisi"); without one it is decorative and the text next to it speaks.
 import { Check } from 'lucide-react'

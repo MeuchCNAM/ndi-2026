@@ -14,7 +14,7 @@ const chipVariants = cva(
   {
     variants: {
       variant: {
-        // Drawn in the current text colour: works on night and on colour.
+        // Drawn in the current text colour: works on the ground and on colour.
         outline: 'border-current bg-transparent text-current',
         // A filled pill: pass the colour pair, `bg-theme-nature text-theme-nature-foreground`.
         solid: 'border-transparent',

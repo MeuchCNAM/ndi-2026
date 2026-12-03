@@ -23,7 +23,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0b1033',
+  // The ground colour (D-015), so the browser chrome matches the page.
+  themeColor: '#f7f3ff',
   // Draw under the iOS home indicator; the bottom nav pads itself with
   // env(safe-area-inset-bottom), which is 0 without this.
   viewportFit: 'cover',
