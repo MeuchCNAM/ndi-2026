@@ -31,6 +31,7 @@ export function Backdrop({ index, slide, from, origin, theme }: BackdropProps) {
       <div
         key={index}
         aria-hidden
+        data-wipe
         className={cn('absolute inset-0 -z-20', slideFill(slide.color, theme), from && wipe)}
         style={{ '--iris-x': origin.x, '--iris-y': origin.y } as CSSProperties}
       />

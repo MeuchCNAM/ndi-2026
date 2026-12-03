@@ -12,8 +12,9 @@
 //
 // Motion (#41, D-016): the new colour grows from the tap (motion/backdrop),
 // each slide kind has its entrance, and going on while an entrance still
-// runs completes it at once instead (motion/entrance); going back never waits.
-import { type MouseEvent, useEffect, useRef, useState } from 'react'
+// runs completes it at once instead (motion/entrance); going back never
+// waits, and shows the slide whole (someone going back wants to re-read).
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
@@ -35,6 +36,7 @@ export function Player({ wrap }: { wrap: Wrap }) {
   const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
   const root = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  const wentBack = useRef(false)
   const count = wrap.slides.length
   const { index } = nav
   const slide = wrap.slides[index]
@@ -43,9 +45,16 @@ export function Player({ wrap }: { wrap: Wrap }) {
     if (delta === 1 && finishEntrance(root.current)) return
     const next = Math.min(count - 1, Math.max(0, index + delta))
     if (next === index) return
+    wentBack.current = delta === -1
     setNav({ index: next, from: slide.color, origin })
     buzz()
   }
+
+  // Back: the slide is there at once; only the colour still grows from the tap.
+  useLayoutEffect(() => {
+    if (!wentBack.current) return
+    finishEntrance(root.current, { keep: (target) => target.hasAttribute('data-wipe') })
+  }, [index])
 
   // Re-subscribed on every render, so `go` always sees the current slide.
   useEffect(() => {

@@ -9,7 +9,7 @@ import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
 
 /** Between two items. */
-const ITEM_STEP = 150
+const ITEM_STEP = 120
 
 export function RemainsSlide({ slide }: { slide: SlideOf<'remains'> }) {
   return (
@@ -19,14 +19,14 @@ export function RemainsSlide({ slide }: { slide: SlideOf<'remains'> }) {
       </h2>
       <ul className="flex flex-col gap-4">
         {slide.items.map((item, i) => {
-          const at = START + 400 + i * ITEM_STEP
+          const at = START + 250 + i * ITEM_STEP
           return (
             <li key={item.value} className="flex flex-col gap-1">
               <p
                 className="font-heading text-4xl/none font-black tracking-tight motion-safe:animate-rise"
                 style={delay(at)}
               >
-                <RollingValue value={item.value} at={at} />
+                <RollingValue value={item.value} at={at} small />
               </p>
               <p
                 className="text-lg/snug font-semibold motion-safe:animate-rise"

@@ -6,7 +6,7 @@ import { Words } from '../motion/words'
 import type { SlideOf } from './types'
 
 export function RecapSlide({ slide }: { slide: SlideOf<'recap'> }) {
-  const after = afterWords(slide.title, START)
+  const after = afterWords(slide.title, START) - 80
   return (
     <>
       <h2 className="font-heading text-5xl/tight font-black tracking-tight text-balance">
@@ -17,11 +17,12 @@ export function RecapSlide({ slide }: { slide: SlideOf<'recap'> }) {
           <li
             key={figure.value}
             className="col-span-2 grid grid-cols-subgrid items-center gap-4 rounded-card bg-night px-5 py-4 text-cream motion-safe:animate-pop"
-            style={delay(after + i * 200)}
+            style={delay(after + i * 150)}
           >
             <RollingValue
               value={figure.value}
-              at={after + i * 200 + 100}
+              at={after + i * 150 + 100}
+              small
               className="font-heading text-4xl/none font-black tracking-tight whitespace-nowrap text-lime"
             />
             <span className="text-base/snug font-semibold text-balance">{figure.label}</span>

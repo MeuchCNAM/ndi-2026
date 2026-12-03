@@ -4,6 +4,8 @@
 // reduced motion, each strip shows its last digit: the real value.
 import type { CSSProperties } from 'react'
 
+import { cn } from '@/lib/utils'
+
 import { delay } from './delay'
 import { rollFrom, rollParts } from './roll-digits'
 
@@ -12,12 +14,14 @@ type RollingValueProps = {
   /** When the roll starts, in ms after the slide arrives. */
   at?: number
   className?: string
+  /** A smaller figure (not a figure slide's): a quicker roll. */
+  small?: boolean
 }
 
 /** Columns start 60ms apart, left to right; the rightmost spins longest. */
 const COLUMN_STEP = 60
 
-export function RollingValue({ value, at = 0, className }: RollingValueProps) {
+export function RollingValue({ value, at = 0, className, small }: RollingValueProps) {
   return (
     <span className={className}>
       <span className="sr-only">{value}</span>
@@ -38,7 +42,10 @@ export function RollingValue({ value, at = 0, className }: RollingValueProps) {
             <span key={i} className="relative inline-block overflow-hidden">
               <span className="invisible">{final}</span>
               <span
-                className="absolute inset-x-0 bottom-0 flex flex-col motion-safe:animate-roll"
+                className={cn(
+                  'absolute inset-x-0 bottom-0 flex flex-col',
+                  small ? 'motion-safe:animate-roll-sm' : 'motion-safe:animate-roll',
+                )}
                 style={
                   { '--roll-from': rollFrom(part.strip.length), ...delay(start) } as CSSProperties
                 }

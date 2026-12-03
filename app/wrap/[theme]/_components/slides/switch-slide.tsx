@@ -15,7 +15,7 @@ import type { SlideOf } from './types'
 const YEARS = 'rounded-full bg-night px-4 py-1.5 text-lg font-bold whitespace-nowrap text-cream'
 
 export function SwitchSlide({ slide }: { slide: SlideOf<'switch'> }) {
-  const title = START + 800
+  const title = START + 500
   return (
     <>
       <div aria-hidden className="flex items-center gap-4">
@@ -38,7 +38,7 @@ export function SwitchSlide({ slide }: { slide: SlideOf<'switch'> }) {
           </span>
           <span
             className={cn(YEARS, 'block motion-safe:animate-in-right')}
-            style={delay(START + 650)}
+            style={delay(START + 400)}
           >
             2026 → 2046
           </span>

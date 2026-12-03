@@ -33,7 +33,7 @@ export function SlideCircle({ color, index }: { color: Slide['color']; index: nu
       />
       <ColorDot
         className={cn(
-          'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-450',
+          'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-250',
           spot.dot,
         )}
       />
