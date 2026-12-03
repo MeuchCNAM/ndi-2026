@@ -1,6 +1,10 @@
-// A huge figure (Fraunces, bouncing in), what it means, and its source.
+// A huge figure (Fraunces), what it means, and its source.
+// Entrance (#41): the figure pops and rolls digit by digit to its value,
+// then the label rises, then the source.
 import { cn } from '@/lib/utils'
 
+import { delay, START } from '../motion/delay'
+import { RollingValue } from '../motion/rolling-value'
 import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
 
@@ -16,14 +20,24 @@ export function FigureSlide({ slide }: { slide: SlideOf<'figure'> }) {
     <>
       <p
         className={cn(
-          'font-heading leading-none font-black tracking-tight whitespace-nowrap motion-safe:animate-bounce-in',
+          'origin-left font-heading leading-none font-black tracking-tight whitespace-nowrap motion-safe:animate-pop',
           valueSize(slide.value),
         )}
+        style={delay(START)}
       >
-        {slide.value}
+        <RollingValue value={slide.value} at={START} />
       </p>
-      <p className="text-2xl/snug font-semibold text-balance">{slide.label}</p>
-      <SourceLine sources={slide.sources} />
+      <p
+        className="text-2xl/snug font-semibold text-balance motion-safe:animate-rise"
+        style={delay(START + 550)}
+      >
+        {slide.label}
+      </p>
+      <SourceLine
+        sources={slide.sources}
+        className="motion-safe:animate-rise"
+        style={delay(START + 700)}
+      />
       {/* TODO(#6): the « En savoir plus » button (slide.detail), with `pointer-events-auto`. */}
     </>
   )

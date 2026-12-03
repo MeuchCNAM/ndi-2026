@@ -280,3 +280,153 @@
     cursor: pointer;
   }
 }
+
+/* ------------------------------------------------------------------------
+ * Wrap motion (#41, D-016). Kept in its own block, apart from the tokens.
+ *
+ * Every entrance runs FROM a hidden or moved state TO the element's resting
+ * style, so the resting DOM is always the final picture: under reduced
+ * motion (they are only used behind `motion-safe:`), before hydration, and
+ * once the player `finish()`es them on a tap. Transform, opacity and
+ * clip-path only: nothing here moves layout. `bounce` arrives with the
+ * subject's overshoot (« qui rebondissent »); `settle` for rolls and wipes.
+ * ------------------------------------------------------------------------ */
+@theme {
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* The colour wipes: an ease-in-out, so the circle is seen growing. */
+  --ease-wipe: cubic-bezier(0.45, 0, 0.2, 1);
+
+  /* A block rises 12px and fades up (labels, sources, buttons). */
+  --animate-rise: rise 0.6s var(--ease-bounce) both;
+  /* A thing pops from small (discs, figures, the card's parts). */
+  --animate-pop: pop 0.7s var(--ease-bounce) both;
+  /* One word of a title: up half a line with a small tilt. */
+  --animate-word: word 0.6s var(--ease-bounce) both;
+  /* One digit strip of a rolling figure (`--roll-from` set per digit). */
+  --animate-roll: roll 0.9s var(--ease-settle) both;
+  /* The same, quicker, for the smaller figures (remains, the card). */
+  --animate-roll-sm: roll 0.7s var(--ease-settle) both;
+  /* The new slide's colour, a circle grown from the tap (`--iris-x`, `--iris-y`). */
+  --animate-iris: iris 0.5s var(--ease-wipe) both;
+  /* The « Et maintenant ? » colour, swept in from the right. */
+  --animate-sweep: sweep 0.6s var(--ease-wipe) both;
+  /* The decorative circle drifts in (`--drift-x`, `--drift-y`), overshoots, settles. */
+  --animate-drift: drift 0.9s var(--ease-bounce) both;
+  /* The round arrow of « Et maintenant ? » spins in. */
+  --animate-spin-in: spin-in 0.8s var(--ease-bounce) both;
+  /* The switch slide's years: the past shows, then leaves left and stays
+   * gone (its only state that moves to hidden); the future comes in. */
+  --animate-pass: pass 0.8s var(--ease-settle) both;
+  --animate-in-right: in-right 0.6s var(--ease-bounce) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+  @keyframes word {
+    from {
+      opacity: 0;
+      transform: translateY(0.5em) rotate(-4deg);
+    }
+  }
+  @keyframes roll {
+    from {
+      transform: translateY(var(--roll-from, 0));
+    }
+  }
+  @keyframes iris {
+    from {
+      clip-path: circle(0 at var(--iris-x, 50%) var(--iris-y, 50%));
+    }
+    to {
+      clip-path: circle(150% at var(--iris-x, 50%) var(--iris-y, 50%));
+    }
+  }
+  @keyframes sweep {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes drift {
+    from {
+      opacity: 0;
+      transform: translate(var(--drift-x, 30%), var(--drift-y, -30%)) scale(0.4);
+    }
+  }
+  @keyframes spin-in {
+    from {
+      opacity: 0;
+      transform: rotate(-180deg) scale(0.3);
+    }
+  }
+  @keyframes pass {
+    0% {
+      opacity: 0;
+      transform: translateX(30%);
+    }
+    30%,
+    50% {
+      opacity: 1;
+      transform: none;
+    }
+    80% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes in-right {
+    from {
+      opacity: 0;
+      transform: translateX(120%);
+    }
+  }
+}
+
+/* When an entrance starts, in ms after the slide arrives: `delay-in-650`. */
+@utility delay-in-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/*
+ * The hook for a slide kind without a choreography of its own (the project
+ * slide, #40): its direct children rise one after the other, 80ms apart.
+ * Zero specificity (`:where`), so an animation a child sets itself wins.
+ */
+@utility enter-children {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(& > *) {
+      animation: var(--animate-rise);
+      animation-delay: calc(120ms + var(--enter-i, 0) * 80ms);
+    }
+    :where(& > :nth-child(2)) {
+      --enter-i: 1;
+    }
+    :where(& > :nth-child(3)) {
+      --enter-i: 2;
+    }
+    :where(& > :nth-child(4)) {
+      --enter-i: 3;
+    }
+    :where(& > :nth-child(5)) {
+      --enter-i: 4;
+    }
+    :where(& > :nth-child(n + 6)) {
+      --enter-i: 5;
+    }
+  }
+}

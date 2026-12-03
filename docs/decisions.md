@@ -22,6 +22,7 @@ needs.
 | D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
 | D-014 | The design-taste-frontend skill guides every UI and copy change, in scope: our subject wins, its scripts removed    | agreed   |
 | D-015 | Aube pastel palette: a light lilac ground, plum ink, pastel blocks; replaces D-011's night-blue palette             | agreed   |
+| D-016 | Wrap motion: CSS keyframes that end on the resting style, finished by the Web Animations API; no motion library     | agreed   |
 
 ---
 
@@ -238,3 +239,27 @@ D-011's token names still work as aliases (`night` → ink, `night-raised` →
 raised, `cream` → on-ink, `coral` → pink, `lime` → pop, `lavender` → lilac),
 so screens built on them keep their meaning; new code uses the role names.
 Renaming the old ones away can come later.
+
+### D-016 Wrap motion: CSS that ends at rest, no library
+
+**Agreed 2026-12-03 (#41).** The wrap's choreography (Wrapped's entrances,
+the colour wipe between slides) is CSS keyframes in their own block of
+`app/globals.css`, used behind `motion-safe:`, plus the Web Animations API
+to finish them. Every entrance animates **from** a hidden or moved state
+**to the element's resting style**, so the DOM at rest is the final
+picture: under reduced motion nothing runs and everything is there, before
+hydration the CSS already plays, and a forward tap mid-entrance calls
+`finish()` on every running animation of the player (`getAnimations({
+subtree: true })`), which lands each on its end. Transform, opacity and
+clip-path only. Figures roll as odometer strips (transform), never as
+changing text, so screen readers and the slide's live region only ever get
+the final value (strips `aria-hidden`, an `sr-only` twin). A library
+(`motion`, GSAP) would add tens of kB for what CSS does here, and its
+JS-driven start would wait for hydration.
+_How a slide kind gets its entrance_ (`app/wrap/[theme]/_components/motion/`):
+`<Words>` for a title word by word, `<RollingValue>` for a figure,
+`animate-rise` / `animate-pop` / `animate-word` with `delay(ms)` from
+`motion/delay.ts` (or the `delay-in-<ms>` utility), starting at `START`. A
+kind that does nothing gets `enter-children` from the slide container: its
+direct children rise one after the other, and any animation a child sets
+itself wins. Nothing auto-advances; nothing loops.
