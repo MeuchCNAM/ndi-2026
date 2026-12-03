@@ -6,7 +6,7 @@ import { Streak } from './streak'
 export function Header() {
   return (
     <header className="relative isolate flex items-start justify-between gap-4 px-6 pt-10">
-      <ColorDot className="absolute top-22 right-10 -z-10 size-8 bg-lavender" />
+      <ColorDot className="absolute top-4 right-1/3 -z-10 size-5 bg-lavender" />
       <div className="flex flex-col gap-2">
         <h1 className="font-heading text-5xl/none font-black tracking-tight motion-safe:animate-bounce-in">
           Ça marche.

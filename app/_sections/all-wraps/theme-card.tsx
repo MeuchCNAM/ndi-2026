@@ -13,6 +13,10 @@ import { cn } from '@/lib/utils'
 type ThemeCardProps = { theme: Theme; written: boolean; favourite: boolean }
 
 const CARD = 'flex min-h-32 w-full flex-col justify-between gap-3 rounded-3xl p-4'
+// « Alimentation » is wider than a 360px phone's half column: hyphenate it
+// (French rules, from <html lang="fr">) rather than overflow.
+const NAME = 'min-w-0 font-heading text-lg/tight font-bold hyphens-auto wrap-break-word'
+const SMALL_CHIP = 'px-2.5 py-0.5 text-xs'
 
 // Read after the name: « Océans, dans tes thèmes ».
 const favouriteLabel = <span className="sr-only">, dans tes thèmes</span>
@@ -28,12 +32,14 @@ export function ThemeCard({ theme, written, favourite }: ThemeCardProps) {
           {favourite ? <Tick /> : null}
         </div>
         <div className="flex flex-col items-start gap-2">
-          <span className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight">
+          <span className="flex min-w-0 items-center gap-2">
             <ColorDot className={themeColors[theme.id].dot} />
-            {theme.name}
-            {favourite ? favouriteLabel : null}
+            <span className={NAME}>
+              {theme.name}
+              {favourite ? favouriteLabel : null}
+            </span>
           </span>
-          <Chip className="px-2 py-0 text-xs text-muted-foreground">Bientôt</Chip>
+          <Chip className={cn(SMALL_CHIP, 'text-muted-foreground')}>Bientôt</Chip>
         </div>
       </div>
     )
@@ -53,9 +59,13 @@ export function ThemeCard({ theme, written, favourite }: ThemeCardProps) {
         </span>
         {favourite ? <Tick className="bg-night text-cream" /> : null}
       </span>
-      <span className="font-heading text-xl font-bold tracking-tight">
-        {theme.name}
-        {favourite ? favouriteLabel : null}
+      <span className="flex flex-col items-start gap-2">
+        <span className={NAME}>
+          {theme.name}
+          {favourite ? favouriteLabel : null}
+        </span>
+        {/* Lines up with the « Bientôt » chip of the cards next to it. */}
+        <Chip className={SMALL_CHIP}>2006&nbsp;→&nbsp;2046</Chip>
       </span>
     </Link>
   )

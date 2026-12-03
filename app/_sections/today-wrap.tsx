@@ -30,7 +30,7 @@ export function TodayWrap() {
       </h2>
       {fallback && state.themes.length > 0 ? (
         <p className="px-2 text-sm text-muted-foreground">
-          Tes thèmes arrivent bientôt&nbsp;: en attendant, voici celui-ci.
+          Tes thèmes arrivent bientôt. En attendant&nbsp;:
         </p>
       ) : null}
       {pick ? (
