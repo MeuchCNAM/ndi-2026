@@ -18,7 +18,8 @@ export function CardImage({ card, color, themeToken }: CardImageProps) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        padding: '96px 80px',
+        // Instagram covers about the top 250px and the bottom 340px of a story.
+        padding: '260px 80px 340px',
         background: color(themeToken),
         color: ink,
         fontFamily: 'Geist',
@@ -27,7 +28,7 @@ export function CardImage({ card, color, themeToken }: CardImageProps) {
     >
       {/* Cute-alism: two round shapes cut by the edges. */}
       <div style={circle(560, color('lilac'), { top: -180, right: -200 })} />
-      <div style={circle(420, color('pink'), { bottom: -140, left: -160 })} />
+      <div style={circle(420, color('pink'), { bottom: -160, right: -140 })} />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 20, fontSize: 44 }}>
         <div style={{ width: 28, height: 28, borderRadius: 999, background: ink }} />
@@ -65,11 +66,23 @@ export function CardImage({ card, color, themeToken }: CardImageProps) {
             <div style={{ fontFamily: 'Fraunces', fontSize: 104, lineHeight: 1, color: pop }}>
               {figure.value}
             </div>
-            <div style={{ flex: 1, fontSize: 40, lineHeight: 1.25 }}>{figure.label}</div>
+            <div style={{ flex: 1, fontSize: 40, lineHeight: 1.25, textWrap: 'balance' }}>
+              {figure.label}
+            </div>
           </div>
         ))}
         {card.remains ? (
-          <div style={{ marginTop: 48, fontSize: 32, lineHeight: 1.35 }}>{card.remains}</div>
+          <div
+            style={{
+              marginTop: 40,
+              paddingTop: 40,
+              borderTop: `4px dashed ${onInk}`,
+              fontSize: 32,
+              lineHeight: 1.35,
+            }}
+          >
+            {card.remains}
+          </div>
         ) : null}
       </div>
 

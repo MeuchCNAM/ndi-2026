@@ -13,7 +13,7 @@ import { RollingValue } from '../motion/rolling-value'
 import { Words } from '../motion/words'
 
 /** When each part arrives, in ms after the slide. */
-const AT = { label: START + 300, title: START + 350, figures: START + 650, stamp: START + 1350 }
+const AT = { title: START + 300, figures: START + 650, stamp: START + 1350 }
 const FIGURE_STEP = 250
 
 /** Three dots thrown around the card's top edge as the sticker lands. */
@@ -25,18 +25,11 @@ const CONFETTI = [
 
 export function EndCard({ card }: { card: CardContent }) {
   return (
-    <div className="relative mb-2">
+    <div className="relative mb-6 short:mb-5">
       <article
         className="flex -rotate-2 flex-col gap-3 rounded-card bg-ink px-5 pt-5 pb-11 text-on-ink motion-safe:animate-slap short:gap-2 short:pt-4 short:pb-9"
         style={delay(START)}
       >
-        <p
-          className="flex items-center gap-2 text-sm font-semibold text-pop motion-safe:animate-rise short:hidden"
-          style={delay(AT.label)}
-        >
-          <ColorDot className="bg-pop" />
-          {card.title}
-        </p>
         <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
           <Words text={card.label} at={AT.title} />
         </h2>

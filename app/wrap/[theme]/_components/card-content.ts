@@ -14,8 +14,6 @@ export type CardContent = {
   label: string
   /** The theme's name, as big as it gets: « Océans » */
   name: string
-  /** The recap's title: « Océans, en 3 chiffres » */
-  title: string
   figures: readonly Figure[]
   /** « À faire : 35,5 % des stocks… », or null for a wrap without a remains slide. */
   remains: string | null
@@ -27,7 +25,6 @@ export function cardContent(wrap: Wrap, recap: Recap, name: string): CardContent
   return {
     label: `Ta carte ${name}`,
     name,
-    title: recap.title,
     figures: recap.figures,
     remains: first ? `À faire : ${first.value} ${first.label}` : null,
   }
