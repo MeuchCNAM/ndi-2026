@@ -397,6 +397,193 @@
   }
 }
 
+/*
+ * Motion variants (#50): more ways in, picked per slide by
+ * `motion/variants.ts`. Same rules as above: from a hidden or moved state to
+ * the resting style (a clip-path's `to` is the shape that shows it all),
+ * transform, opacity and clip-path only.
+ */
+@theme {
+  /* Wipes. A slanted edge cuts across from the left. */
+  --animate-wipe-diagonal: wipe-diagonal 0.55s var(--ease-wipe) both;
+  /* One of five bands closing in from its side (`origin-left`/`-right`), staggered. */
+  --animate-wipe-band: wipe-band 0.45s var(--ease-settle) both;
+  /* A small upright pill at the centre grows past the corners. */
+  --animate-wipe-pill: wipe-pill 0.6s var(--ease-wipe) both;
+  /* The colour opens from a line across the middle. */
+  --animate-wipe-split: wipe-split 0.5s var(--ease-wipe) both;
+
+  /* Something flies in from a moved state: `--fly-x`, `--fly-y`, `--fly-r`
+   * (a turn), `--fly-s` (a scale). Titles' `drop`, `pop`, `side`, figures
+   * assembling, items dealt from the sides, the circle sliding in. */
+  --animate-fly: fly 0.6s var(--ease-bounce) both;
+  /* Revealed left to right (a title word, a label): reads as written on. */
+  --animate-reveal: reveal 0.5s var(--ease-settle) both;
+  /* A huge figure falls from above and bounces twice. */
+  --animate-drop: drop 0.9s both;
+  /* A figure lands from 1.8×, slams to size, a small overshoot. */
+  --animate-stamp: stamp 0.55s var(--ease-settle) both;
+  /* A rail draws itself down (`origin-top`). */
+  --animate-grow-y: grow-y 0.6s var(--ease-settle) both;
+  /* The circle spirals in on an arc (`--orbit-r`: how far out it starts). */
+  --animate-orbit: orbit 1s var(--ease-bounce) both;
+  /* The circle grows from its centre. */
+  --animate-grow: grow 0.8s var(--ease-bounce) both;
+  /* « Et maintenant ? », a departure board: the past flips up and away,
+   * then stays gone (like `pass`); the future flips down into place. */
+  --animate-flip-out: flip-out 0.8s var(--ease-settle) both;
+  --animate-flip-in: flip-in 0.6s var(--ease-bounce) both;
+  /* The future rises from below and pushes the past up and out. */
+  --animate-push-out: push-out 0.8s var(--ease-settle) both;
+
+  @keyframes wipe-diagonal {
+    from {
+      clip-path: polygon(0 0, 0 0, -40% 100%, -40% 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 140% 0, 100% 100%, -40% 100%);
+    }
+  }
+  @keyframes wipe-band {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes wipe-pill {
+    from {
+      clip-path: inset(40% 45% round 999px);
+    }
+    /* Twice the screen, still a pill: its round ends clear the corners. */
+    to {
+      clip-path: inset(-50% round 999px);
+    }
+  }
+  @keyframes wipe-split {
+    from {
+      clip-path: inset(50% 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes fly {
+    from {
+      opacity: 0;
+      transform: translate(var(--fly-x, 0), var(--fly-y, 0)) rotate(var(--fly-r, 0))
+        scale(var(--fly-s, 1));
+    }
+  }
+  /* Half a line of margin around the box, so no accent is ever clipped. */
+  @keyframes reveal {
+    from {
+      clip-path: inset(-50% 100% -50% -10%);
+      transform: translateY(0.15em);
+    }
+    to {
+      clip-path: inset(-50% -10%);
+    }
+  }
+  @keyframes drop {
+    0% {
+      opacity: 0;
+      transform: translateY(-120%);
+      animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+    }
+    20% {
+      opacity: 1;
+    }
+    55% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+    72% {
+      transform: translateY(-12%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    86% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+    93% {
+      transform: translateY(-3%);
+      animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+  }
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.8);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.94);
+    }
+    78% {
+      transform: scale(1.03);
+    }
+  }
+  @keyframes grow-y {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes orbit {
+    from {
+      opacity: 0;
+      transform: rotate(-110deg) translateX(var(--orbit-r, 60%)) rotate(110deg) scale(0.5);
+    }
+    to {
+      transform: rotate(0) translateX(0) rotate(0) scale(1);
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scale(0);
+    }
+  }
+  @keyframes flip-out {
+    0% {
+      opacity: 0;
+      transform: perspective(20rem) rotateX(-90deg);
+    }
+    25%,
+    50% {
+      opacity: 1;
+      transform: perspective(20rem) rotateX(0);
+    }
+    85%,
+    100% {
+      opacity: 0;
+      transform: perspective(20rem) rotateX(90deg);
+    }
+  }
+  @keyframes flip-in {
+    from {
+      opacity: 0;
+      transform: perspective(20rem) rotateX(-90deg);
+    }
+    to {
+      transform: perspective(20rem) rotateX(0);
+    }
+  }
+  @keyframes push-out {
+    0% {
+      opacity: 0;
+      transform: translateY(60%);
+    }
+    25%,
+    45% {
+      opacity: 1;
+      transform: none;
+    }
+    85%,
+    100% {
+      opacity: 0;
+      transform: translateY(-120%);
+    }
+  }
+}
+
 /* When an entrance starts, in ms after the slide arrives: `delay-in-650`. */
 @utility delay-in-* {
   animation-delay: calc(--value(integer) * 1ms);
