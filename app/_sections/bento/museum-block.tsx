@@ -24,10 +24,12 @@ export function MuseumBlock() {
       href="/musee"
       className={cn(BLOCK, SMALL, LINKED, 'bg-lavender text-lavender-foreground')}
     >
-      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+      <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
         <h2 className={LABEL}>Mon musée</h2>
+        {/* « 5 nouvelles étapes » wraps in a 360px half column: a 16px
+            radius is a pill on one line and a soft box on two. */}
         {counts && counts.newSteps > 0 ? (
-          <span className="-mt-1 -mr-1 rounded-full bg-night px-2 py-0.5 text-sm font-semibold whitespace-nowrap text-cream">
+          <span className="-mt-1 max-w-full rounded-2xl bg-night px-2 py-0.5 text-sm/snug font-semibold text-cream">
             {counts.newSteps} {plural(counts.newSteps, 'nouvelle étape', 'nouvelles étapes')}
           </span>
         ) : null}
