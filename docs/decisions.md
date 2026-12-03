@@ -259,7 +259,13 @@ JS-driven start would wait for hydration.
 _How a slide kind gets its entrance_ (`app/wrap/[theme]/_components/motion/`):
 `<Words>` for a title word by word, `<RollingValue>` for a figure,
 `animate-rise` / `animate-pop` / `animate-word` with `delay(ms)` from
-`motion/delay.ts` (or the `delay-in-<ms>` utility), starting at `START`. A
-kind that does nothing gets `enter-children` from the slide container: its
-direct children rise one after the other, and any animation a child sets
-itself wins. Nothing auto-advances; nothing loops.
+`motion/delay.ts` (or the `delay-in-<ms>` utility), starting at `START`;
+every kind stages its own (the project slide too, since #46). A slide
+looks done by about 1.2 s; a forward tap with 300 ms or less left
+completes it and turns the page at once. Nothing auto-advances; nothing loops.
+_Amended by #46:_ a slide never scrolls. Every slide fits one screen from
+360×640 up: huge figures follow the viewport height (`dvh` clamps), the
+`short` variant (under 700px tall) steps type and spacing down, and content
+that can't fit is cut by design (the project timeline folds older passed
+steps into « + n étapes », facts keep to one line), checked by e2e at five
+sizes.
