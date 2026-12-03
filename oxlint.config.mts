@@ -72,7 +72,7 @@ export default defineConfig({
     { files: ['**/*.tsx'], rules: { 'max-lines-per-function': sizeLimit(120) } },
 
     // Content files are data: longer is fine, but still bounded.
-    { files: ['app/**/_content/**'], rules: { 'max-lines': sizeLimit(300) } },
+    { files: ['app/**/_content/**', 'content/**'], rules: { 'max-lines': sizeLimit(300) } },
 
     // Dependency direction: ui ← layout ← sections ← app. Never upwards.
     {

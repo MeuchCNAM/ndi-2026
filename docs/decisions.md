@@ -16,7 +16,7 @@ needs.
 | D-007 | GitHub Actions CI: `pnpm check`, commit messages, production build (Playwright dropped by D-013)                    | agreed   |
 | D-008 | GitHub issues for the work, PRs that merge themselves when CI passes; no GitHub Project                             | agreed   |
 | D-009 | No backend: preferences, saved projects, streak and seen milestones in localStorage, behind one typed store         | agreed   |
-| D-010 | Content is typed data in `content/`, one file per theme; the editorial rule is a unit test                          | agreed   |
+| D-010 | Content is typed data in `content/`, one folder per theme; the editorial rule is a unit test                        | agreed   |
 | D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | agreed   |
 | D-012 | Hosting for the demo URL                                                                                            | open     |
 | D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
@@ -108,8 +108,8 @@ Nothing else touches `localStorage`.
 
 ### D-010 Content is typed data; the editorial rule is a test
 
-**Agreed 2026-12-03.** Wraps are TypeScript data in `content/`, one file
-per theme (`content/oceans.ts`), typed by `content/types.ts`: a theme, its
+**Agreed 2026-12-03.** Wraps are TypeScript data in `content/`, one folder
+per theme (`content/oceans/`), typed by `content/types.ts`: a theme, its
 wrap as an ordered list of slides (a union by `kind`: big figure, text,
 "Et maintenant ?" switch, project, what remains to be done, recap), the
 projects with dated milestones, and sources (title, publisher, year, URL).
@@ -120,6 +120,17 @@ slide, or a recap doesn't have exactly 3 figures. A project's "Nouvelle
 étape" is a milestone whose date has passed and that the user hasn't seen
 (D-009). Content issues research real facts (with web search) and never
 invent a figure, a date or a project.
+_Amended 2026-12-03 (#3):_ one **folder** per theme, `content/<id>/`
+(`index.ts` for the slides, `projects.ts`, `sources.ts`), so a wrap stays
+under the 300-line limit for `content/**`. Every theme's folder exists from
+the start (a `null` stub until written) and `content/index.ts` already
+imports all eight, so theme agents never edit a shared file. Slides and
+projects cite `Source` objects, not ids (a typo is a type error); slides
+point at projects by id, which Mon musée stores. Each slide carries a
+`color` key (`theme`, `coral`, `blue`, `lime`, `lavender`) that the player
+maps to tokens. The test also checks 10–14 slides, 2+ projects with 2+
+dated, sourced milestones, unique ids, and French typography (`’`,
+non-breaking spaces).
 
 ### D-011 Cute-alism, one theme
 
