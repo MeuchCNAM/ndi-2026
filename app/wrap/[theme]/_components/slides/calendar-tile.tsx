@@ -11,7 +11,7 @@ type CalendarTileProps = { date: string; onHighlight: boolean }
 export function CalendarTile({ date, onHighlight }: CalendarTileProps) {
   const { band, big } = calendarPage(date)
   return (
-    <div aria-hidden className="relative w-24 shrink-0 motion-safe:animate-bounce-in">
+    <div aria-hidden className="relative w-26 shrink-0 motion-safe:animate-bounce-in">
       <div
         className={cn(
           'flex flex-col overflow-hidden rounded-card border-3 border-night text-night',

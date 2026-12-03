@@ -21,7 +21,8 @@ export function FollowButton({ projectId }: { projectId: string }) {
         {followed ? <Check strokeWidth={3} aria-hidden /> : <Plus strokeWidth={3} aria-hidden />}
         {followed ? 'Suivi' : 'Suivre ce projet'}
       </Button>
-      {followed ? <p className="text-sm font-semibold">Ajouté à Mon musée</p> : null}
+      {/* Always there, so screen readers announce the text when it appears. */}
+      <output className="text-sm font-semibold">{followed ? 'Ajouté à Mon musée' : null}</output>
     </div>
   )
 }

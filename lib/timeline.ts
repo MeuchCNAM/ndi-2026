@@ -5,7 +5,8 @@
  *
  *   timeline(milestones, today)  { items, next }: steps passed / next / later,
  *                                with « + n étapes » gaps past 4 milestones
- *   countdown(date, today)       « aujourd’hui », « demain », « dans 39 jours »;
+ *   countdown(date, today)       « aujourd’hui », « demain », « dans 39 jours »,
+ *                                « dans 5 mois », « dans 4 ans »;
  *                                in years for a deadline: « d’ici 4 ans »
  *   dayLabel(date, passed)       « 19 juin 2023 », « d’ici fin 2030 », « fin 2025 »
  *   calendarPage(date)           the calendar tile: { band: 'janv. 2027', big: '11' },
@@ -39,7 +40,6 @@ const MONTH = new Intl.DateTimeFormat('fr-FR', {
   year: 'numeric',
   timeZone: 'UTC',
 })
-const COUNT = new Intl.NumberFormat('fr-FR')
 
 /** Whole calendar days from `today` to `date` (negative once passed). */
 function daysUntil(date: string, today: string): number {
@@ -56,12 +56,17 @@ export function countdown(date: string, today: string): string {
     if (years === 0) return 'd’ici la fin de l’année'
     return years === 1 ? 'd’ici un an' : `d’ici ${years} ans`
   }
-  return `dans ${COUNT.format(days)} jours`
+  // Past two months a day count stops meaning anything: months, then years past three.
+  if (days <= 60) return `dans ${days} jours`
+  const months = Math.floor(days / 30.44)
+  if (months < 36) return `dans ${months} mois`
+  return `dans ${Math.floor(days / 365.25)} ans`
 }
 
 export function dayLabel(date: string, passed = false): string {
   if (isDeadline(date)) return passed ? `fin ${year(date)}` : `d’ici fin ${year(date)}`
-  return DAY.format(utc(date))
+  // French writes the first of the month « 1er » (Intl doesn't).
+  return DAY.format(utc(date)).replace(/^1 /, '1er ')
 }
 
 export function calendarPage(date: string): { band: string; big: string } {

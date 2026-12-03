@@ -16,8 +16,12 @@ describe('countdown', () => {
     expect(countdown('2026-12-05', TODAY)).toBe('dans 2 jours')
   })
 
-  it('groups thousands the French way', () => {
-    expect(countdown('2029-09-15', TODAY)).toBe('dans 1 017 jours')
+  it('counts in months past two months, in years past three years', () => {
+    expect(countdown('2027-02-01', TODAY)).toBe('dans 60 jours')
+    expect(countdown('2027-02-02', TODAY)).toBe('dans 2 mois')
+    expect(countdown('2027-05-11', TODAY)).toBe('dans 5 mois')
+    expect(countdown('2029-09-15', TODAY)).toBe('dans 33 mois')
+    expect(countdown('2031-06-01', TODAY)).toBe('dans 4 ans')
   })
 
   it('counts years, not days, to a deadline-only date', () => {
@@ -34,7 +38,8 @@ describe('countdown', () => {
 describe('dayLabel', () => {
   it('writes the day in full', () => {
     expect(dayLabel('2023-06-19', true)).toBe('19 juin 2023')
-    expect(dayLabel('2027-01-01')).toBe('1 janvier 2027')
+    expect(dayLabel('2027-01-01')).toBe('1er janvier 2027')
+    expect(dayLabel('2026-05-11')).toBe('11 mai 2026')
   })
 
   it('shows a deadline as its year', () => {
