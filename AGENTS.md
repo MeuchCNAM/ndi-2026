@@ -38,7 +38,7 @@ app/
     _sections/           # one file per page section (or a folder if it needs several)
     _components/         # pieces shared by several sections of this page only
     _content/            # static content for this page, one file per section
-content/                 # the wraps: typed data, one file per theme, + the editorial test (D-010)
+content/                 # the wraps: typed data, one folder per theme, + the editorial test (D-010)
 components/
   ui/                    # primitives: shadcn-generated + our own
   layout/                # page structure (container, header, footer)
@@ -65,7 +65,7 @@ More specific rules load from `.claude/rules/` when you touch matching files
 
 ## Limits (enforced by oxlint, D-003: split the code, don't disable the rule)
 
-- 200 lines per file (300 for `_content/` data and tests)
+- 200 lines per file (300 for `_content/` and `content/` data, and tests)
 - 120 lines per function component
 - No CSS modules, no `.scss`, no hard-coded colours in classes: tokens only
 - Type and spacing on Tailwind's scales; only valid, non-conflicting classes
