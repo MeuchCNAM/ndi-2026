@@ -1,13 +1,17 @@
-// A project to follow (2026 → 2046): what, who, where, and its next step.
+// A project to follow (2026 → 2046, #40): what, who, where, its steps on a
+// timeline with the next one as a calendar tile, and « Suivre ce projet » (#7).
 import { MapPin, Users } from 'lucide-react'
 
 import { Chip } from '@/components/ui/chip'
 import { ColorDot } from '@/components/ui/color-dot'
-import type { Project } from '@/content/types'
+import type { Project, Slide } from '@/content/types'
 
-import { NextMilestone } from './next-milestone'
+import { FollowButton } from './follow-button'
+import { ProjectTimeline } from './project-timeline'
 
-export function ProjectSlide({ project }: { project: Project }) {
+type ProjectSlideProps = { project: Project; color: Slide['color'] }
+
+export function ProjectSlide({ project, color }: ProjectSlideProps) {
   return (
     <>
       <Chip className="self-start">
@@ -33,9 +37,8 @@ export function ProjectSlide({ project }: { project: Project }) {
           <dd>{project.where}</dd>
         </div>
       </dl>
-      <p className="text-lg/snug">{project.summary}</p>
-      <NextMilestone milestones={project.milestones} />
-      {/* TODO(#7): the « Suivre » button, with `pointer-events-auto`. */}
+      <ProjectTimeline milestones={project.milestones} onHighlight={color === 'lime'} />
+      <FollowButton projectId={project.id} />
     </>
   )
 }

@@ -24,7 +24,7 @@ function SlideContent({ slide, wrap }: { slide: Slide; wrap: Wrap }) {
     case 'project': {
       const project = wrap.projects.find((p) => p.id === slide.projectId)
       // The content test guarantees it; a stale id shows an empty slide, not a crash.
-      return project ? <ProjectSlide project={project} /> : null
+      return project ? <ProjectSlide project={project} color={slide.color} /> : null
     }
     case 'remains':
       return <RemainsSlide slide={slide} />
