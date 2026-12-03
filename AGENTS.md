@@ -126,7 +126,8 @@ pnpm ui:add <component>   # shadcn add, with the cn import fixed for our lint
 Git hooks (lefthook, installed by `pnpm install`): commitlint checks every
 commit message; oxlint + oxfmt fix staged files on commit; typecheck, unit
 tests and fallow run on push. CI (`.github/workflows/`, D-007) runs it all
-again plus the production build and Playwright: a PR merges only when its
+again plus the production build (not Playwright: run it yourself, D-013):
+a PR merges only when its
 `CI passed` check is green. Don't bypass them
 (`--no-verify` and `LEFTHOOK=0` are denied, D-004); fix what they report. A
 suppression (`oxlint-disable-next-line`) names the rule and says why after
@@ -142,7 +143,8 @@ suppression (`oxlint-disable-next-line`) names the rule and says why after
    reviews it. Apply its musts and in-scope shoulds without asking, then run
    it once more (once only). Out-of-scope items become issues.
 3. The main user flow, and any behaviour a challenge is judged on, has a
-   Playwright spec in `e2e/`.
+   Playwright spec in `e2e/`, and `pnpm test:e2e` passes locally before the
+   PR when the change touches a flow: CI doesn't run it (D-013).
 4. `pnpm build` still passes when the change touches routing, data, config
    or dependencies: the demo runs the production build.
 

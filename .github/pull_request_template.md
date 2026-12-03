@@ -16,7 +16,7 @@ reader (or agent) finds why the code looks this way. -->
 - [ ] `pnpm check`
 - [ ] UI changes looked at in a browser: 390 and 1440 wide
 - [ ] `ux-review` run: musts and in-scope shoulds applied (listed below), out-of-scope ones opened as issues
-- [ ] Behaviour that matters has a Playwright spec
+- [ ] Behaviour that matters has a Playwright spec; `pnpm test:e2e` passes locally (CI doesn't run it)
 - [ ] `pnpm build`, if routing, data, config or dependencies changed
 
 ## Decisions

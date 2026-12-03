@@ -13,12 +13,13 @@ needs.
 | D-004 | Agent guardrails are deny rules plus lint and git hooks, not PreToolUse hooks                                       | agreed   |
 | D-005 | UI copy in French                                                                                                   | agreed   |
 | D-006 | Local only for now: no remote, CI or hosting until a deliverable needs one (replaced by D-008)                      | replaced |
-| D-007 | GitHub Actions CI: `pnpm check`, commit messages, production build and Playwright                                   | agreed   |
+| D-007 | GitHub Actions CI: `pnpm check`, commit messages, production build (Playwright dropped by D-013)                    | agreed   |
 | D-008 | GitHub issues for the work, PRs that merge themselves when CI passes; no GitHub Project                             | agreed   |
 | D-009 | No backend: preferences, saved projects, streak and seen milestones in localStorage, behind one typed store         | agreed   |
 | D-010 | Content is typed data in `content/`, one file per theme; the editorial rule is a unit test                          | agreed   |
 | D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | agreed   |
 | D-012 | Hosting for the demo URL                                                                                            | open     |
+| D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
 
 ---
 
@@ -70,6 +71,7 @@ push is checked (amends D-006 for CI; hosting is still open). Two parallel
 jobs: `static` (what `pnpm check` runs, the commit messages pushed, and
 fallow's audit on PRs) and `e2e` (`pnpm build`, then Playwright against
 `pnpm start`). `gate` sums them up: once on GitHub, require it on `main`.
+_Amended by D-013: the `e2e` job is now `build`, without Playwright._
 A PR's title is checked by commitlint too, since squash-merging makes it
 the commit. No path filters or draft gating: the whole run is a few
 minutes and the repo lives for one night.
@@ -138,3 +140,13 @@ Animations bounce in (`motion-safe:` only) and stop under reduced motion.
 **Open.** Needed for a demo URL if the deliverables ask for one. Vercel is
 the shortest path for Next.js (a person connects the repo; previews per PR
 come free). Decide with the deliverables (`docs/subject.md`).
+
+### D-013 Playwright runs locally only
+
+**Agreed 2026-12-03.** CI's Playwright step (browser install, then the
+specs against the production build) was the slowest part of every PR, and
+with agents merging all night, speed wins. CI keeps the static checks and
+`pnpm build`, in parallel. Specs are still written (definition of done) and
+run locally with `pnpm test:e2e` before a PR that touches a flow. The risk:
+a PR can break a flow and merge green; #21 (the 60-second path) runs the
+whole flow before the demo.
