@@ -34,12 +34,16 @@ export function SlideCircle({ color, index }: { color: Slide['color']; index: nu
         )}
         style={drift}
       />
-      <ColorDot
-        className={cn(
-          'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-250',
-          spot.dot,
-        )}
-      />
+      {/* Not on the first slide (it would read as the hint's bullet), nor on a
+          short screen, where the slide's content reaches the bottom edge. */}
+      {index === 0 ? null : (
+        <ColorDot
+          className={cn(
+            'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-250 short:hidden',
+            spot.dot,
+          )}
+        />
+      )}
     </>
   )
 }

@@ -13,6 +13,7 @@ import { Tick } from '@/components/ui/tick'
 import type { Project } from '@/content/types'
 import { todayIso } from '@/lib/storage/days'
 import { countdown, dayLabel, timeline, type TimelineItem } from '@/lib/timeline'
+import { plural } from '@/lib/plural'
 import { cn } from '@/lib/utils'
 
 import { delay } from '../motion/delay'
@@ -40,7 +41,7 @@ function Stop({ item }: { item: Item }) {
 }
 
 /**
- * The next step, the rail's highlighted block: « Prochaine étape · <day> »,
+ * The next step, the rail's highlighted block: « Prochaine étape », its day,
  * the countdown big in Fraunces, then the step. Pop with an ink border; on a
  * slide that is itself pop it turns to paper, or it would vanish.
  */
@@ -62,8 +63,11 @@ function NextStep({
           onHighlight ? 'bg-paper' : 'bg-pop',
         )}
       >
-        <p className="text-sm font-bold">
-          Prochaine étape · <span className="whitespace-nowrap">{dayLabel(milestone.date)}</span>
+        {/* « fin 2030 », not « d’ici fin 2030 »: the countdown already says « d’ici ». */}
+        <p className="text-sm/tight font-bold">
+          Prochaine étape
+          <br />
+          {dayLabel(milestone.date, true)}
         </p>
         <p className="font-heading text-3xl/none font-black tracking-tight short:text-2xl/none">
           {countdown(milestone.date, today)}
@@ -97,19 +101,24 @@ type ProjectTimelineProps = {
 }
 
 /** Between two steps rising. */
-const STEP_DELAY = 90
+const STEP_DELAY = 60
+
+/** Folds a run of items into one « + n étapes » (counting folds already there). */
+function folded(items: Item[]): Item {
+  return { kind: 'more', count: items.reduce((n, i) => n + (i.kind === 'more' ? i.count : 1), 0) }
+}
 
 /**
- * One screen (#46): before the next step, only the last passed one shows;
- * the older ones fold into « + n étapes ».
+ * One screen (#46): around the next step, only the last passed step and the
+ * first later one show; the others fold into « + n étapes ».
  */
 function fold(items: Item[]): Item[] {
-  const nextAt = items.findIndex((item) => item.kind === 'step' && item.state === 'next')
-  if (nextAt < 2) return items
-  const folded = items
-    .slice(0, nextAt - 1)
-    .reduce((n, item) => n + (item.kind === 'more' ? item.count : 1), 0)
-  return [{ kind: 'more', count: folded }, ...items.slice(nextAt - 1)]
+  const at = items.findIndex((item) => item.kind === 'step' && item.state === 'next')
+  if (at === -1) return items
+  const before = at < 2 ? items.slice(0, at) : [folded(items.slice(0, at - 1)), items[at - 1]]
+  const after =
+    items.length - at > 3 ? [items[at + 1], folded(items.slice(at + 2))] : items.slice(at + 1)
+  return [...before, items[at], ...after]
 }
 
 export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimelineProps) {
@@ -118,11 +127,13 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
 
   const { items: all, next } = timeline(milestones, today)
   const items = fold(all)
+  const nextAt = items.findIndex((item) => item.kind === 'step' && item.state === 'next')
   return (
     <ol aria-label="Les étapes du projet" className="flex flex-col">
       {items.map((item, i) => {
         const last = i === items.length - 1
-        const solid = item.kind === 'step' && item.state === 'passed'
+        // Before the next step (or all, once every step has passed): done.
+        const done = nextAt === -1 || i < nextAt
         return (
           <li
             key={item.kind === 'step' ? item.milestone.id : `more-${i}`}
@@ -136,8 +147,10 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
               <span
                 aria-hidden
                 className={cn(
-                  'absolute top-8 bottom-0 left-3.25',
-                  solid ? 'w-1.5 bg-current' : 'border-l-6 border-dashed border-current',
+                  'absolute bottom-0 left-3.25',
+                  // A fold's dot is small: its line starts at the dot.
+                  item.kind === 'more' ? 'top-5' : 'top-8',
+                  done ? 'w-1.5 bg-current' : 'border-l-6 border-dashed border-current',
                 )}
               />
             )}
@@ -145,7 +158,13 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
               <>
                 <Stop item={item} />
                 <p className="pt-1 text-sm font-semibold">
-                  +&nbsp;{item.count} étape{item.count > 1 ? 's' : ''}
+                  <span aria-hidden>
+                    +&nbsp;{item.count} étape{item.count > 1 ? 's' : ''}
+                  </span>
+                  <span className="sr-only">
+                    {item.count} {plural(item.count, 'étape', 'étapes')}{' '}
+                    {done ? plural(item.count, 'franchie', 'franchies') : 'à venir'}
+                  </span>
                 </p>
               </>
             ) : item.state === 'next' ? (

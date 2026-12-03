@@ -1,7 +1,7 @@
 // A project to follow (2026 → 2046, #40, #46): what, who, where, its steps
 // on a timeline with the next one highlighted, and « Suivre ce projet » (#7).
-// Fits one screen (#46): on a short phone the title shrinks and each fact
-// keeps to one line (screen readers still get it whole).
+// Fits one screen (#46): on a short phone the title shrinks, who keeps to two
+// lines and where to one (screen readers still get them whole).
 // Entrance (#41): the chip pops, the name arrives word by word, the facts
 // rise, the steps rise one after the other down the rail, then the button.
 import { MapPin, Users } from 'lucide-react'
@@ -37,7 +37,7 @@ export function ProjectSlide({ project, color }: ProjectSlideProps) {
             <Users aria-hidden className="size-5 short:size-4" />
             <span className="sr-only">Qui</span>
           </dt>
-          <dd className="short:line-clamp-1">{project.who}</dd>
+          <dd className="short:line-clamp-2">{project.who}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="pt-0.5">
@@ -52,7 +52,7 @@ export function ProjectSlide({ project, color }: ProjectSlideProps) {
         onHighlight={color === 'lime'}
         at={after + 50}
       />
-      <div className="motion-safe:animate-rise" style={delay(after + 350)}>
+      <div className="motion-safe:animate-rise" style={delay(after + 220)}>
         <FollowButton projectId={project.id} />
       </div>
     </>

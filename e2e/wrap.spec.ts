@@ -125,8 +125,13 @@ for (const [width, height] of [
     const area = page.getByTestId('slide-area')
     for (let n = 1; n <= count; n++) {
       await expect(position(page)).toHaveText(`Page ${n} sur ${count}`)
-      const [scroll, client] = await area.evaluate((el) => [el.scrollHeight, el.clientHeight])
+      // The area doesn't overflow, and neither does the slide inside it (its padding included).
+      const [scroll, client, slide, slideClient] = await area.evaluate((el) => {
+        const view = el.querySelector('[data-kind]')!
+        return [el.scrollHeight, el.clientHeight, view.scrollHeight, view.clientHeight]
+      })
       expect(scroll, `slide ${n}`).toBe(client)
+      expect(slide, `slide ${n}, inside`).toBe(slideClient)
       await page.keyboard.press('ArrowRight')
     }
   })
