@@ -41,7 +41,7 @@ const buttonVariants = cva(
           FILLED_DISABLED,
         ),
         // The app's one link look (`link-line` in globals.css), at button height.
-        link: 'text-current link-line disabled:opacity-50',
+        link: 'text-current link-line active:text-current/70 disabled:opacity-50',
       },
       size: {
         default: 'h-12 gap-2 px-6 text-base',
