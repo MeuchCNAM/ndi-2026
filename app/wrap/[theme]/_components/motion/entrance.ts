@@ -16,6 +16,9 @@ const LOOKS_DONE_MS = 300
 
 type FinishOptions = { keep?: (target: Element) => boolean }
 
+/** The colour wipe (motion/backdrop) finishes with the rest but never makes a tap wait. */
+export const isWipe = (target: Element | null) => target?.hasAttribute('data-wipe') ?? false
+
 /** Finishes the entrance in `root`; true when more than a moment of it was left. */
 export function finishEntrance(root: Element | null, { keep }: FinishOptions = {}): boolean {
   if (!root || typeof root.getAnimations !== 'function') return false
@@ -24,8 +27,10 @@ export function finishEntrance(root: Element | null, { keep }: FinishOptions = {
     if (animation.playState !== 'running' || animation instanceof CSSTransition) continue
     const target = animation.effect instanceof KeyframeEffect ? animation.effect.target : null
     if (keep && target && keep(target)) continue
-    const timing = animation.effect?.getComputedTiming()
-    left = Math.max(left, Number(timing?.endTime ?? 0) - Number(animation.currentTime ?? 0))
+    if (!isWipe(target)) {
+      const timing = animation.effect?.getComputedTiming()
+      left = Math.max(left, Number(timing?.endTime ?? 0) - Number(animation.currentTime ?? 0))
+    }
     animation.finish()
   }
   return left > LOOKS_DONE_MS

@@ -20,7 +20,7 @@ import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
 import { Backdrop, type Origin } from './motion/backdrop'
-import { buzz, finishEntrance } from './motion/entrance'
+import { buzz, finishEntrance, isWipe } from './motion/entrance'
 import { PlayerHeader } from './player-header'
 import { SlideCircle } from './slide-circle'
 import { slideBlock } from './slide-colors'
@@ -53,7 +53,7 @@ export function Player({ wrap }: { wrap: Wrap }) {
   // Back: the slide is there at once; only the colour still grows from the tap.
   useLayoutEffect(() => {
     if (!wentBack.current) return
-    finishEntrance(root.current, { keep: (target) => target.hasAttribute('data-wipe') })
+    finishEntrance(root.current, { keep: isWipe })
   }, [index])
 
   // Re-subscribed on every render, so `go` always sees the current slide.
