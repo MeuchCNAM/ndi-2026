@@ -17,6 +17,7 @@
     "test-results",
     "public",
     ".claude/worktrees",
+    ".claude/skills",
     ".playwright-mcp"
   ]
 }

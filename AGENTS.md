@@ -60,7 +60,11 @@ page needs it, not before. Never import from `app/` (lint enforces this).
 `app/`. `lib/` and `hooks/` never import components.
 
 More specific rules load from `.claude/rules/` when you touch matching files
-(components, styling, content, tests).
+(components, styling, content, tests, taste).
+
+**Taste:** every UI or content change uses the `design-taste-frontend` skill
+(`.claude/skills/`), in scope: `.claude/rules/taste.md` says which parts
+apply, and the subject wins where they clash (D-014).
 
 ## Limits (enforced by oxlint, D-003: split the code, don't disable the rule)
 
