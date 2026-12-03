@@ -1,0 +1,70 @@
+'use client'
+
+// The app's bottom bar (issue #12): Accueil, Mon musée, Mes thèmes, within
+// thumb reach on every screen but the full-screen wrap player and the first
+// launch. Sticky (not fixed) as the app frame's last child: it stays pinned
+// to the bottom of the viewport while taking its own room in the flow, so no
+// page needs bottom padding to keep its content out from under it, and it
+// stays inside the phone column on its own.
+import { House, Landmark, Shapes, type LucideIcon } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+type NavItem = { href: string; label: string; icon: LucideIcon }
+
+const items: NavItem[] = [
+  { href: '/', label: 'Accueil', icon: House },
+  { href: '/musee', label: 'Mon musée', icon: Landmark },
+  { href: '/themes', label: 'Mes thèmes', icon: Shapes },
+]
+
+// Screens that own the whole viewport: the wrap player, and the first launch
+// (the onboarding leads to the home on its own).
+function isHidden(pathname: string) {
+  return pathname === '/bienvenue' || pathname === '/wrap' || pathname.startsWith('/wrap/')
+}
+
+function isCurrent(pathname: string, href: string) {
+  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
+}
+
+type BottomNavProps = {
+  // Slot for the « Nouvelle étape » dot on Mon musée (issue #11), rendered
+  // inside its link, on the icon's top-right corner. It should carry its own
+  // screen-reader text (`<span className="sr-only">, nouvelle étape</span>`)
+  // so the link's name says it.
+  museeBadge?: React.ReactNode
+}
+
+export function BottomNav({ museeBadge }: BottomNavProps) {
+  const pathname = usePathname()
+  if (isHidden(pathname)) return null
+
+  return (
+    <nav
+      aria-label="Navigation principale"
+      data-slot="bottom-nav"
+      className="sticky bottom-0 z-40 mt-auto border-t-2 bg-night-raised pb-[env(safe-area-inset-bottom)]"
+    >
+      <ul className="grid grid-cols-3 gap-1 px-2 py-1.5">
+        {items.map(({ href, label, icon: Icon }) => (
+          <li key={href}>
+            <Link
+              href={href}
+              aria-current={isCurrent(pathname, href) ? 'page' : undefined}
+              // The current page is styled from aria-current, so what screen
+              // readers hear and what is seen can't drift apart.
+              className="group flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-xs font-semibold text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[current=page]:text-foreground"
+            >
+              <span className="relative flex h-8 w-14 items-center justify-center rounded-full transition-colors group-hover:bg-cream/10 group-aria-[current=page]:bg-primary group-aria-[current=page]:text-primary-foreground">
+                <Icon aria-hidden className="size-5" />
+                {href === '/musee' && museeBadge}
+              </span>
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
