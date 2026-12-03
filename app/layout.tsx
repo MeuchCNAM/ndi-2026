@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next'
 import { Fraunces, Geist } from 'next/font/google'
 
+import { Suspense } from 'react'
+
 import { AppFrame } from '@/components/layout/app-frame'
+import { BottomNav } from '@/components/layout/bottom-nav'
 
 import './globals.css'
 
@@ -21,13 +24,29 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#0b1033',
+  // Draw under the iOS home indicator; the bottom nav pads itself with
+  // env(safe-area-inset-bottom), which is 0 without this.
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
+  // While the bottom nav shows, scrolling to a focused element leaves room
+  // for it (its 70px, the 5px focus ring, and the safe area), so rings aren't cut off.
   return (
-    <html lang="fr" className={`${geist.variable} ${fraunces.variable} h-full antialiased`}>
+    <html
+      lang="fr"
+      className={`${geist.variable} ${fraunces.variable} h-full antialiased has-data-[slot=bottom-nav]:scroll-pb-[calc(5rem+env(safe-area-inset-bottom))]`}
+    >
       <body className="min-h-full">
-        <AppFrame>{children}</AppFrame>
+        <AppFrame>
+          {children}
+          {/* After the page, so Tab reaches the page first. Suspense: usePathname
+              suspends while prerendering a route with an unknown dynamic param
+              (Cache Components); the nav then streams in. */}
+          <Suspense>
+            <BottomNav />
+          </Suspense>
+        </AppFrame>
       </body>
     </html>
   )
