@@ -20,13 +20,13 @@ export function Themes() {
           <li
             key={color}
             className={cn(
-              'flex min-h-24 flex-col justify-between gap-3 rounded-3xl px-5 py-4 on-color',
+              'flex min-h-24 flex-col justify-between gap-3 rounded-3xl px-6 py-4 on-color',
               themeColors[color].block,
             )}
           >
             {/* One block shows the "chosen" state, as onboarding will. */}
             {index === 0 ? <Tick label="Choisi" className="bg-night text-cream" /> : <span />}
-            <span className="font-heading text-lg font-bold">{name}</span>
+            <span className="font-heading text-lg font-bold tracking-tight">{name}</span>
           </li>
         ))}
       </ul>

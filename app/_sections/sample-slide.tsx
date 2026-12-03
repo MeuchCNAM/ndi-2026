@@ -17,13 +17,13 @@ export function SampleSlide() {
           Exemple de slide
         </Chip>
         <p className="font-heading text-6xl/none font-black tracking-tight">
-          2006
-          <br />→ 2046
+          <span className="block">2006</span>
+          <span className="block">→&nbsp;2046</span>
         </p>
         <h2 id="slide-title" className="font-heading text-3xl/tight font-bold text-balance">
           Ce qu’on a réussi, ce qui se prépare.
         </h2>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col gap-3">
           <Button variant="ink">
             Et maintenant&nbsp;?
             <ArrowRight aria-hidden />
