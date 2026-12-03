@@ -1,0 +1,27 @@
+'use client'
+// « Suivre ce projet » (#7): a toggle stored in localStorage (D-009) through
+// the store, so Mon musée (#11) lists the project. The player leaves taps on
+// buttons alone, so following never turns the page.
+import { Check, Plus } from 'lucide-react'
+
+import { Button } from '@/components/ui/button'
+import { useStore } from '@/hooks/use-store'
+
+export function FollowButton({ projectId }: { projectId: string }) {
+  const { state, toggleFollow } = useStore()
+  const followed = state.followed.includes(projectId)
+
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      <Button
+        variant={followed ? 'outline' : 'ink'}
+        aria-pressed={followed}
+        onClick={() => toggleFollow(projectId)}
+      >
+        {followed ? <Check strokeWidth={3} aria-hidden /> : <Plus strokeWidth={3} aria-hidden />}
+        {followed ? 'Suivi' : 'Suivre ce projet'}
+      </Button>
+      {followed ? <p className="text-sm font-semibold">Ajouté à Mon musée</p> : null}
+    </div>
+  )
+}

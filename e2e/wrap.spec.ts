@@ -112,6 +112,33 @@ test('fits a narrow phone without horizontal scrolling', async ({ page }) => {
   }
 })
 
+test('follows a project from its slide, and keeps it after a reload', async ({ page }) => {
+  const first = wrap.slides.findIndex((slide) => slide.kind === 'project')
+  const slide = wrap.slides[first]
+  const projectId = slide.kind === 'project' ? slide.projectId : ''
+  for (let n = 0; n < first; n++) await page.keyboard.press('ArrowRight')
+  await expect(position(page)).toHaveText(`Page ${first + 1} sur ${count}`)
+
+  const follow = page.getByRole('button', { name: 'Suivre ce projet' })
+  await expect(follow).toHaveAttribute('aria-pressed', 'false')
+  await follow.click()
+  // The tap was the button's: the page didn't turn.
+  await expect(position(page)).toHaveText(`Page ${first + 1} sur ${count}`)
+  const followed = page.getByRole('button', { name: 'Suivi' })
+  await expect(followed).toHaveAttribute('aria-pressed', 'true')
+  const stored = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('ndi:v1') ?? '{}').followed ?? [])
+  expect(await stored()).toEqual([projectId])
+
+  await page.reload()
+  await page.waitForLoadState('networkidle')
+  for (let n = 0; n < first; n++) await page.keyboard.press('ArrowRight')
+  await expect(followed).toHaveAttribute('aria-pressed', 'true')
+  await followed.click()
+  await expect(follow).toHaveAttribute('aria-pressed', 'false')
+  expect(await stored()).toEqual([])
+})
+
 test('an unknown theme is a 404', async ({ page }) => {
   const response = await page.goto('/wrap/atlantide')
   expect(response?.status()).toBe(404)
