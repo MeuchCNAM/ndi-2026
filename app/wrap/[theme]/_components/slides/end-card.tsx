@@ -20,7 +20,7 @@ const FIGURE_STEP = 250
 const CONFETTI = [
   '-top-3 right-10 size-5 bg-pop',
   '-top-2 left-16 size-3 bg-ink',
-  'top-24 -right-2 size-4 bg-blue',
+  'top-24 -right-2 size-4 bg-pink',
 ]
 
 export function EndCard({ card }: { card: CardContent }) {

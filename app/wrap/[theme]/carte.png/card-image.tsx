@@ -18,8 +18,9 @@ export function CardImage({ card, color, themeToken }: CardImageProps) {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        // Instagram covers about the top 250px and the bottom 340px of a story.
-        padding: '260px 80px 340px',
+        // Instagram's header covers about the top 250px of a story, its reply
+        // bar the bottom 200px.
+        padding: '280px 80px 220px',
         background: color(themeToken),
         color: ink,
         fontFamily: 'Geist',
@@ -103,7 +104,7 @@ export function CardImage({ card, color, themeToken }: CardImageProps) {
         </div>
       </div>
 
-      <div style={{ marginTop: 56, fontSize: 36 }}>Le musée vivant des réussites</div>
+      <div style={{ marginTop: 40, fontSize: 36 }}>Le musée vivant des réussites</div>
     </div>
   )
 }
