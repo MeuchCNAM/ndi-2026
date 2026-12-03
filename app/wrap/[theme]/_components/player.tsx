@@ -24,7 +24,7 @@ import { Backdrop, type Origin } from './motion/backdrop'
 import { buzz, finishEntrance, isWipe } from './motion/entrance'
 import { PlayerHeader } from './player-header'
 import { SlideCircle } from './slide-circle'
-import { slideBlock } from './slide-colors'
+import { slideBlock, slideToken } from './slide-colors'
 import { SlideView } from './slide-view'
 import { TapZones } from './tap-zones'
 
@@ -51,6 +51,19 @@ export function Player({ wrap, written }: PlayerProps) {
     setNav({ index: next, from: slide.color, origin })
     buzz()
   }
+
+  // On a desktop, the blurred sides around the column (#47, app-frame.tsx)
+  // take the slide's colour and crossfade with it; back to the blobs on close.
+  const tint = slideToken(slide.color, wrap.theme)
+  useEffect(() => {
+    document.documentElement.style.setProperty('--backdrop', tint)
+  }, [tint])
+  useEffect(
+    () => () => {
+      document.documentElement.style.removeProperty('--backdrop')
+    },
+    [],
+  )
 
   // Back: the slide is there at once; only the colour still grows from the tap.
   useLayoutEffect(() => {

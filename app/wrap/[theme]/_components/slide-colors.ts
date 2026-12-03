@@ -19,6 +19,14 @@ const FILL = {
   lavender: 'bg-lilac',
 } as const
 
+/** The colour token itself, for what sits outside the column (#47's backdrop). */
+const TOKEN = {
+  coral: 'var(--pink)',
+  blue: 'var(--blue)',
+  lime: 'var(--pop)',
+  lavender: 'var(--lilac)',
+} as const
+
 /** A decorative circle in another colour of the palette, so it shows on the block. */
 const DECORATION = {
   theme: 'bg-lilac',
@@ -38,4 +46,8 @@ export function slideFill(color: Slide['color'], theme: ThemeId): string {
 
 export function slideDecoration(color: Slide['color']): string {
   return DECORATION[color]
+}
+
+export function slideToken(color: Slide['color'], theme: ThemeId): string {
+  return color === 'theme' ? `var(--theme-${theme})` : TOKEN[color]
 }
