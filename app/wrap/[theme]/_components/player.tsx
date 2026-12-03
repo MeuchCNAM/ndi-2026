@@ -19,6 +19,7 @@ import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'r
 import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
+import type { WrittenWrap } from './card-content'
 import { Backdrop, type Origin } from './motion/backdrop'
 import { buzz, finishEntrance, isWipe } from './motion/entrance'
 import { PlayerHeader } from './player-header'
@@ -32,7 +33,9 @@ type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
 /** The keyboard and the tap-zone buttons turn the page from the side they point to. */
 const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0%', y: '50%' } }
 
-export function Player({ wrap }: { wrap: Wrap }) {
+type PlayerProps = { wrap: Wrap; written: readonly WrittenWrap[] }
+
+export function Player({ wrap, written }: PlayerProps) {
   const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
   const root = useRef<HTMLDivElement>(null)
   const wentBack = useRef(false)
@@ -110,7 +113,7 @@ export function Player({ wrap }: { wrap: Wrap }) {
             <p className="sr-only">
               Page {index + 1} sur {count}
             </p>
-            <SlideView key={index} slide={slide} wrap={wrap} index={index} />
+            <SlideView key={index} slide={slide} wrap={wrap} index={index} written={written} />
           </div>
         </div>
         <TapZones

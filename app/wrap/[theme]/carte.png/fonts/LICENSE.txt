@@ -1,0 +1,10 @@
+The fonts in this folder are static instances of fonts the app already uses,
+downloaded from Google Fonts for the card image (Satori takes TTF only):
+
+- fraunces-black-soft.ttf: Fraunces (weight 900, SOFT 100, opsz 72),
+  Copyright 2020 The Fraunces Project Authors (github.com/undercasetype/Fraunces)
+- geist-semibold.ttf: Geist (weight 600),
+  Copyright 2024 The Geist Project Authors (github.com/vercel/geist-font)
+
+Both are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/

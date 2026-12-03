@@ -36,7 +36,7 @@ test('plays to the last slide by tap, and goes back', async ({ page }) => {
   }
   const last = wrap.slides[count - 1]
   if (last.kind === 'recap') {
-    await expect(page.getByRole('heading', { name: last.title })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /^Ta carte / })).toBeVisible()
   }
   await expect(page.locator('[data-testid="progress-segment"][data-done="true"]')).toHaveCount(
     count,
