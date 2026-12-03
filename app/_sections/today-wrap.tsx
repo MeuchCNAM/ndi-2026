@@ -1,5 +1,5 @@
 'use client'
-// The wrap of the day: big, first, in its theme's colour, with « Lancer ».
+// The wrap of the day: big, first, in its theme's colour, with « Lancer le wrap ».
 // Picked from the preferred themes by lib/wrap-of-the-day (same all day).
 import { Play } from 'lucide-react'
 import Link from 'next/link'
@@ -13,7 +13,7 @@ import { themeColors } from '@/lib/theme-colors'
 import { cn } from '@/lib/utils'
 import { wrapOfTheDay } from '@/lib/wrap-of-the-day'
 
-const CARD = 'relative isolate flex min-h-80 flex-col overflow-hidden rounded-4xl p-6'
+const CARD = 'relative isolate flex min-h-80 flex-col overflow-hidden rounded-card p-6'
 
 export function TodayWrap() {
   const { state, ready } = useStore()
@@ -29,8 +29,8 @@ export function TodayWrap() {
         Le wrap du jour
       </h2>
       {fallback && state.themes.length > 0 ? (
-        <p className="px-2 text-sm text-muted-foreground">
-          Tes thèmes arrivent bientôt. En attendant&nbsp;:
+        <p className="px-2 text-base/snug text-muted-foreground">
+          Pas encore de wrap pour tes thèmes. En attendant, celui-ci&nbsp;:
         </p>
       ) : null}
       {pick ? (
@@ -55,8 +55,8 @@ export function TodayWrap() {
           <Button asChild variant="ink" size="lg" className="mt-6 self-start">
             <Link href={`/wrap/${pick.theme.id}`}>
               <Play aria-hidden className="fill-current" />
-              Lancer
-              <span className="sr-only">le wrap {pick.theme.name}</span>
+              Lancer le wrap
+              <span className="sr-only"> {pick.theme.name}</span>
             </Link>
           </Button>
         </div>

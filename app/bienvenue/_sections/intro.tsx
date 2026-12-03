@@ -14,17 +14,17 @@ export function Intro({ questionId }: { questionId: string }) {
       <ColorDot className="absolute top-16 right-14 -z-10 size-4 bg-lavender" />
       <p className="font-heading text-2xl/none font-black tracking-tight">{brand}</p>
       <p className="pr-16 text-lg/snug text-pretty">{pitch}</p>
-      <p className="flex items-baseline gap-3 rounded-3xl bg-night-raised px-4 py-3 text-sm/snug">
+      <p className="flex items-baseline gap-3 rounded-card bg-night-raised px-5 py-4 text-base/snug [@media(max-height:760px)]:py-3 [@media(max-height:760px)]:text-sm/snug">
         <span className="font-heading text-4xl/none font-black whitespace-nowrap text-coral">
           {figure.value}
         </span>
         <span>
-          {figure.label}{' '}
+          {figure.label}
           <a
             href={figure.source.url}
             target="_blank"
             rel="noreferrer"
-            className="text-muted-foreground underline underline-offset-2 hover:no-underline"
+            className="mt-1 block w-fit text-sm text-muted-foreground link-line focus-ring [@media(max-height:760px)]:ml-1 [@media(max-height:760px)]:inline"
           >
             Source&nbsp;: {figure.source.label}
           </a>

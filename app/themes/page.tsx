@@ -28,10 +28,10 @@ export default function Themes() {
           Mes thèmes
         </h1>
         <p className="text-base/snug text-muted-foreground">
-          Choisis ce qui te fait vibrer&nbsp;: ton wrap du jour vient de là.
+          Ton wrap du jour est tiré de ces thèmes.
         </p>
       </header>
-      <ThemeChooser labelledBy={TITLE_ID} submitLabel="Enregistrer" />
+      <ThemeChooser labelledBy={TITLE_ID} submitLabel="Enregistrer mes thèmes" />
     </main>
   )
 }

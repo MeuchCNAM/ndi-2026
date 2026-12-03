@@ -20,16 +20,20 @@ export function AllWraps() {
 
   return (
     <section aria-labelledby="all-title" className="flex flex-col gap-3 px-4">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-2">
+      {/* The link beside the heading, not under it: one row at 360px. Its
+          visible word starts its accessible name (« Modifier mes thèmes »). */}
+      <div className="flex items-center justify-between gap-4 px-2">
         <h2 id="all-title" className="font-heading text-2xl font-bold">
           Tous les wraps
         </h2>
-        <Button asChild variant="outline" size="sm">
-          <Link href="/themes">Modifier mes thèmes</Link>
+        <Button asChild variant="link" size="sm" className="-mr-4">
+          <Link href="/themes">
+            Modifier<span className="sr-only"> mes thèmes</span>
+          </Link>
         </Button>
       </div>
       {state.themes.length > 0 ? (
-        <p className="flex items-center gap-2 px-2 text-sm text-muted-foreground">
+        <p className="-mt-2 flex items-center gap-2 px-2 text-sm text-muted-foreground">
           <Tick />
           Tes thèmes en premier
         </p>

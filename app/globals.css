@@ -88,11 +88,18 @@
   --radius-2xl: calc(var(--radius) * 2);
   --radius-3xl: calc(var(--radius) * 3);
   --radius-4xl: calc(var(--radius) * 4);
+  /* One radius for every card and panel (`rounded-card`); controls are pills
+   * (`rounded-full`). One scale, so a screen never mixes three corners. */
+  --radius-card: calc(var(--radius) * 2);
 }
 
 /* Bouncy entrance: `motion-safe:animate-bounce-in` (never without the
  * variant: under reduced motion the element simply appears). */
 @theme {
+  /* The one UI ease-out for hover and press steps (`ease-ui`): no overshoot.
+   * Only Wrapped entrances bounce (bounce-in below). */
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+
   --animate-bounce-in: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 
   @keyframes bounce-in {
@@ -172,6 +179,68 @@
  */
 @utility on-color {
   --ring: var(--night);
+}
+
+/*
+ * The focus ring of every control (D-014, taste): 2px in --ring, 2px off the
+ * control, shown at once (never transitioned). Lime on night, night blue
+ * inside an `on-color` block.
+ */
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Pointer and tap feedback (D-014, taste): every button, link and card
+ * answers. Hover steps up 1px, fine pointers only; press sinks 1px below rest
+ * and scales .985. `tap-lift` on a linked card makes the hover step 2px.
+ * Transform only, never layout. Under reduced motion nothing moves: the
+ * colour change of the hover and press states carries the feedback.
+ */
+@utility tap {
+  transition-property: transform, background-color, border-color, color, text-decoration-color;
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-ui);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(var(--tap-rise, -1px));
+      transition-duration: 150ms;
+    }
+  }
+  &:active {
+    transform: translateY(1px) scale(0.985);
+    transition-duration: 90ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+@utility tap-lift {
+  --tap-rise: -2px;
+}
+
+/*
+ * The one link look: underlined on a faint line that turns solid on hover.
+ * Running text and the Button `link` variant both use it. (Not `text-link`:
+ * tailwind-merge would read that as a text colour and drop it.)
+ */
+@utility link-line {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+  transition: text-decoration-color 150ms var(--ease-ui);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 @layer base {
