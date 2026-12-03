@@ -13,4 +13,4 @@ export const CAPTION = 'mt-1 text-sm/snug font-semibold'
 // around the decorative circle cut by the corner).
 // Its focus ring is drawn outside it, on the page's ground (no `on-color`).
 export const LINKED =
-  'tap tap-lift focus-ring ring-2 ring-transparent ring-inset hover:ring-night/25 active:ring-night/45'
+  'tap tap-lift focus-ring ring-2 ring-transparent ring-inset hover:ring-ink/50 active:ring-ink/70'

@@ -35,14 +35,14 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
           aria-hidden
           className={cn(
             'flex size-8 shrink-0 items-center justify-center rounded-full text-lg',
-            pressed ? 'bg-night/15' : colors.dot,
+            pressed ? 'bg-paper/50' : colors.dot,
           )}
         >
           {theme.emoji}
         </span>
         <span className="min-w-0 text-left leading-tight hyphens-auto">{theme.name}</span>
         {pressed ? (
-          <Tick className="absolute -top-2 -right-1 size-7 border-2 border-cream bg-night text-cream motion-safe:animate-bounce-in" />
+          <Tick className="absolute -top-2 -right-1 size-7 border-2 border-on-ink motion-safe:animate-bounce-in" />
         ) : null}
       </button>
     </Chip>
