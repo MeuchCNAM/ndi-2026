@@ -13,7 +13,7 @@ export function RemainsSlide({ slide }: { slide: SlideOf<'remains'> }) {
           <li key={item.value} className="flex flex-col gap-1 motion-safe:animate-bounce-in">
             <p className="font-heading text-4xl/none font-black tracking-tight">{item.value}</p>
             <p className="text-lg/snug font-semibold">{item.label}</p>
-            <SourceLine sources={item.sources} className="text-xs" />
+            <SourceLine sources={item.sources} />
           </li>
         ))}
       </ul>

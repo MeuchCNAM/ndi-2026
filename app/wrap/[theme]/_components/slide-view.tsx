@@ -46,13 +46,15 @@ export function SlideView({ slide, wrap, index }: SlideViewProps) {
     >
       <SlideContent slide={slide} wrap={wrap} />
       {index === 0 ? (
-        // For touch: screen readers get the named buttons instead.
+        // Screen readers get the named buttons instead. Worded for the pointer
+        // in hand: a mouse doesn't « touch », a finger has no arrow key.
         <p
           aria-hidden
           className="absolute inset-x-0 bottom-6 flex items-center justify-center gap-2 text-sm font-semibold"
         >
-          Touche l’écran pour avancer
-          <ArrowRight className="size-4" />
+          <span className="pointer-fine:hidden">Touche l’écran pour avancer</span>
+          <span className="hidden pointer-fine:inline">Clique ou appuie sur → pour avancer</span>
+          <ArrowRight className="size-4 pointer-fine:hidden" />
         </p>
       ) : null}
     </div>
