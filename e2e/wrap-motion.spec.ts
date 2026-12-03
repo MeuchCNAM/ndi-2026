@@ -49,6 +49,22 @@ test.describe('with motion', () => {
     await expect(position(page)).toHaveText(`Page 3 sur ${count}`)
   })
 
+  // Every variant (#50) a wrap plays, wipes included: each one is completed
+  // by a tap, then the next tap turns the page.
+  test('every slide arrives, and a tap completes any entrance', async ({ page }) => {
+    await player(page).evaluate((el) =>
+      el.getAnimations({ subtree: true }).forEach((a) => a.finish()),
+    )
+    for (let n = 2; n <= count; n++) {
+      await page.keyboard.press('ArrowRight')
+      await expect(position(page)).toHaveText(`Page ${n} sur ${count}`)
+      expect(await running(page), `slide ${n}`).toBeGreaterThan(0)
+      await page.keyboard.press('ArrowRight')
+      await expect.poll(() => running(page), { message: `slide ${n}` }).toBe(0)
+      if (n < count) await expect(position(page)).toHaveText(`Page ${n} sur ${count}`)
+    }
+  })
+
   test('going back never waits for the entrance', async ({ page }) => {
     await page.keyboard.press('ArrowRight')
     await page.keyboard.press('ArrowRight')

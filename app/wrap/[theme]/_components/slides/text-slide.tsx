@@ -1,14 +1,18 @@
 // A title card or a sentence without a figure (sources if it states a fact).
-// Entrance (#41): the title word by word, then the body rises, then the source.
+// Entrance (#41): the title word by word, in the title style `pickMotion`
+// chose (#50: rise, drop, pop, side or wipe), then the body rises, then the source.
 import { cn } from '@/lib/utils'
 
 import { afterWords, delay, START } from '../motion/delay'
+import type { SlideMotion } from '../motion/variants'
 import { Words } from '../motion/words'
 import { SourceLine } from './source-line'
 import { titleSize } from './title-size'
 import type { SlideOf } from './types'
 
-export function TextSlide({ slide }: { slide: SlideOf<'text'> }) {
+type TextSlideProps = { slide: SlideOf<'text'>; motion: SlideMotion<'text'> }
+
+export function TextSlide({ slide, motion }: TextSlideProps) {
   const after = afterWords(slide.title, START)
   return (
     <>
@@ -18,7 +22,7 @@ export function TextSlide({ slide }: { slide: SlideOf<'text'> }) {
           titleSize(slide.title),
         )}
       >
-        <Words text={slide.title} at={START} />
+        <Words text={slide.title} at={START} title={motion.entrance} />
       </h2>
       {slide.body ? (
         <p

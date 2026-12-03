@@ -16,7 +16,8 @@ import { countdown, dayLabel, timeline, type TimelineItem } from '@/lib/timeline
 import { plural } from '@/lib/plural'
 import { cn } from '@/lib/utils'
 
-import { delay } from '../motion/delay'
+import { stepMotion } from '../motion/steps'
+import type { SlideMotion } from '../motion/variants'
 
 type Milestone = Project['milestones'][number]
 type Item = TimelineItem<Milestone>
@@ -96,12 +97,11 @@ function Step({ item, allPassed }: { item: Extract<Item, { kind: 'step' }>; allP
 type ProjectTimelineProps = {
   milestones: readonly Milestone[]
   onHighlight: boolean
-  /** When the first step rises (#41); the others follow down the rail. */
+  /** When the first step arrives (#41); the others follow down the rail. */
   at: number
+  /** How they arrive (#50, motion/steps). */
+  entrance: SlideMotion<'project'>['entrance']
 }
-
-/** Between two steps rising. */
-const STEP_DELAY = 60
 
 /** Folds a run of items into one « + n étapes » (counting folds already there). */
 function folded(items: Item[]): Item {
@@ -160,7 +160,7 @@ function Row({ item, today, onHighlight, done, allPassed }: RowProps) {
   )
 }
 
-export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimelineProps) {
+export function ProjectTimeline({ milestones, onHighlight, at, entrance }: ProjectTimelineProps) {
   const today = useSyncExternalStore(noSubscription, todayIso, () => null)
   if (!today) return <div aria-hidden className="h-48" />
 
@@ -172,14 +172,12 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
       {items.map((item, i) => {
         const last = i === items.length - 1
         const done = nextAt === -1 || i < nextAt
+        const { step, rail } = stepMotion(entrance, i, at)
         return (
           <li
             key={item.kind === 'step' ? item.milestone.id : `more-${i}`}
-            className={cn(
-              'relative flex gap-3 motion-safe:animate-rise',
-              last ? '' : 'pb-3 short:pb-2',
-            )}
-            style={delay(at + i * STEP_DELAY)}
+            className={cn('relative flex gap-3', step.className, last ? '' : 'pb-3 short:pb-2')}
+            style={step.style}
           >
             {last ? null : (
               <span
@@ -189,7 +187,9 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
                   // A fold's dot is small: its line starts at the dot.
                   item.kind === 'more' ? 'top-5' : 'top-8',
                   done ? 'w-1.5 bg-current' : 'border-l-6 border-dashed border-current',
+                  rail.className,
                 )}
+                style={rail.style}
               />
             )}
             <Row

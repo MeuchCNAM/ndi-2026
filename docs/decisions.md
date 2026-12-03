@@ -290,6 +290,16 @@ _Amended by #46:_ a slide never scrolls. Every slide fits one screen from
 that can't fit is cut by design (the project timeline folds older passed
 steps into « + n étapes », facts keep to one line), checked by e2e at five
 sizes.
+_Amended by #50:_ no two neighbouring slides arrive the same way. Every
+slide's motion (its colour wipe, its kind's entrance, its title style, its
+circle's path) is picked by one pure function, `pickMotion(theme, index,
+kind)` in `motion/variants.ts`, and nowhere else: each pool is shuffled once
+per wrap by a seed from the theme id, then walked in turn by slide index, so
+the same wrap always plays the same way, neighbours never repeat, and every
+variant comes up about as often. A new variant is an id in its pool there,
+its keyframes in the « Motion variants » block of `globals.css`, and its
+case in the renderer; reusable moved states go through `fly` (`motion/fly.ts`:
+`--fly-x/-y/-r/-s`) rather than a new keyframe.
 
 ### D-017 Photographs, real and openly licensed
 

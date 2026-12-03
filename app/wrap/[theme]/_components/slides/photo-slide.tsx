@@ -4,14 +4,17 @@
 // so the ink keeps its ratio on the pastel (D-015) whatever the picture. The
 // band is filled (not see-through), so the decorative circle and dot behind
 // the slide never run under the words.
-// Entrance (#41): the photo rises with the slide, the year pops, then the
-// line, the sources and the credit rise in turn.
+// Entrance (#41, #50): the photo arrives as `pickMotion` chose (`rise` with
+// the slide; `zoom` settling into its frame from slightly closer; `side`
+// revealed left to right), the year pops, then the line, the sources and the
+// credit rise in turn.
 import Image from 'next/image'
 
 import type { ThemeId } from '@/content/types'
 import { cn } from '@/lib/utils'
 
 import { delay, START } from '../motion/delay'
+import type { SlideMotion } from '../motion/variants'
 import { slideFill } from '../slide-colors'
 import { OfficialLink } from './official-link'
 import { SourceLine } from './source-line'
@@ -20,15 +23,26 @@ import type { SlideOf } from './types'
 /** Where the crop keeps the subject (`Image['focus']`). */
 const FOCUS = { left: 'object-left', center: 'object-center', right: 'object-right' } as const
 
-type PhotoSlideProps = { slide: SlideOf<'photo'>; theme: ThemeId }
+/** The frame's entrance, and the photograph's inside it. */
+const PHOTO: Record<SlideMotion<'photo'>['entrance'], { frame: string; image: string }> = {
+  rise: { frame: 'motion-safe:animate-rise', image: '' },
+  zoom: { frame: '', image: 'motion-safe:animate-settle' },
+  side: { frame: 'motion-safe:animate-reveal', image: '' },
+}
 
-export function PhotoSlide({ slide, theme }: PhotoSlideProps) {
+type PhotoSlideProps = { slide: SlideOf<'photo'>; theme: ThemeId; motion: SlideMotion<'photo'> }
+
+export function PhotoSlide({ slide, theme, motion }: PhotoSlideProps) {
+  const photo = PHOTO[motion.entrance]
   const { image } = slide
   return (
     <>
       {/* Bleeds over the slide's side and top padding (slide-view's px-6 pt-2). */}
       <div
-        className="relative -mx-6 -mt-2 min-h-32 flex-1 overflow-hidden bg-ink/10 motion-safe:animate-rise"
+        className={cn(
+          'relative -mx-6 -mt-2 min-h-32 flex-1 overflow-hidden bg-ink/10',
+          photo.frame,
+        )}
         style={delay(0)}
       >
         <Image
@@ -37,7 +51,7 @@ export function PhotoSlide({ slide, theme }: PhotoSlideProps) {
           fill
           // The player is the phone column: the viewport's width up to 30rem.
           sizes="(max-width: 30rem) 100vw, 30rem"
-          className={cn('object-cover', image.focus && FOCUS[image.focus])}
+          className={cn('object-cover', image.focus && FOCUS[image.focus], photo.image)}
         />
       </div>
       {/* Bleeds over slide-view's gap above, sides and padding below (gap-5 px-6 pb-6). */}
