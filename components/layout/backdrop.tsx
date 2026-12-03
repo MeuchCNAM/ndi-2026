@@ -11,7 +11,8 @@
 // under reduced motion, and `display: none` below `sm` costs nothing.
 //
 // The tint layer on top is the player's hook (see app-frame.tsx): it fills
-// with `--backdrop` when a page sets it, and crossfades on change.
+// with `--backdrop` when a page sets it, and crossfades on change. A still
+// grain on top keeps the blur from banding into rings.
 export function Backdrop() {
   return (
     <div
@@ -26,7 +27,8 @@ export function Backdrop() {
           <div className="absolute bottom-1/5 left-2/5 size-[36vmax] rounded-full bg-pink" />
         </div>
       </div>
-      <div className="absolute inset-0 bg-(--backdrop) opacity-60 transition-colors duration-700 ease-ui" />
+      <div className="absolute inset-0 bg-(--backdrop) opacity-85 transition-colors duration-700 ease-ui" />
+      <div className="absolute inset-0 grain" />
     </div>
   )
 }

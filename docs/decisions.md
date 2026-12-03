@@ -246,8 +246,9 @@ _Built in #47 (the desktop sides):_ wider than the column (`sm` and up),
 column takes `sm:shadow-column` and a faint `ring-ink/10`. **This is the one
 exception to "no shadows, no gradients"**, at the team's request: blur and
 shadow live outside the column only, never inside the design. A page tints
-the sides with one colour by setting `--backdrop` on `<html>` (it crossfades
-over the blobs; remove it to go back); the how-to sits at the top of
+the sides with one colour by setting `--backdrop` on `<html>` (85% over the
+blobs, crossfading; remove it to go back; a still grain at 8% keeps the
+blur from banding into rings); the how-to sits at the top of
 `app-frame.tsx`. Cost: the blur sits on a still child of the one moving
 (`will-change: transform`) layer, so Chrome draws it once into that layer
 and only slides it; blurring the moving layer itself re-ran the blur every

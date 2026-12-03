@@ -111,7 +111,7 @@
   /* The phone column's soft edge on wider screens (`sm:shadow-column`):
    * outside the app, over the blurred backdrop, never inside the design
    * (D-015's one shadow). */
-  --shadow-column: 0 0 4rem 0 color-mix(in oklab, var(--ink) 16%, transparent);
+  --shadow-column: 0 0 4rem 0 color-mix(in oklab, var(--ink) 12%, transparent);
 }
 
 /* Bouncy entrance: `motion-safe:animate-bounce-in` (never without the
@@ -272,6 +272,16 @@
 
 @utility tap-lift {
   --tap-rise: -2px;
+}
+
+/*
+ * A faint, still grain over the desktop backdrop (issue #47): it breaks up the
+ * steps an 8-bit screen shows in a heavy blur (rings around each blob). Grey
+ * noise from an SVG filter, tiled, drawn once; no colour of its own.
+ */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.08;
 }
 
 /*
