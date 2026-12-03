@@ -9,28 +9,45 @@
 // or button inside a slide (« En savoir plus », « Suivre », « Partager »)
 // is that control's, not a page turn: slide renderers just render buttons.
 // The named tap-zone buttons under it are for the keyboard and screen readers.
-import { type MouseEvent, useCallback, useEffect, useRef, useState } from 'react'
+//
+// Motion (#41, D-016): the new colour grows from the tap (motion/backdrop),
+// each slide kind has its entrance, and going on while an entrance still
+// runs completes it at once instead (motion/entrance); going back never waits.
+import { type MouseEvent, useEffect, useRef, useState } from 'react'
 
-import type { Wrap } from '@/content/types'
+import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
+import { Backdrop, type Origin } from './motion/backdrop'
+import { buzz, finishEntrance } from './motion/entrance'
 import { PlayerHeader } from './player-header'
 import { SlideCircle } from './slide-circle'
 import { slideBlock } from './slide-colors'
 import { SlideView } from './slide-view'
 import { TapZones } from './tap-zones'
 
+type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
+
+/** The keyboard and the tap-zone buttons turn the page from the side they point to. */
+const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0%', y: '50%' } }
+
 export function Player({ wrap }: { wrap: Wrap }) {
-  const [index, setIndex] = useState(0)
+  const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
+  const root = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const count = wrap.slides.length
+  const { index } = nav
   const slide = wrap.slides[index]
 
-  const go = useCallback(
-    (delta: 1 | -1) => setIndex((i) => Math.min(count - 1, Math.max(0, i + delta))),
-    [count],
-  )
+  function go(delta: 1 | -1, origin: Origin = SIDE[delta]) {
+    if (delta === 1 && finishEntrance(root.current)) return
+    const next = Math.min(count - 1, Math.max(0, index + delta))
+    if (next === index) return
+    setNav({ index: next, from: slide.color, origin })
+    buzz()
+  }
 
+  // Re-subscribed on every render, so `go` always sees the current slide.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
@@ -43,7 +60,7 @@ export function Player({ wrap }: { wrap: Wrap }) {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [go])
+  })
 
   // A long slide scrolled to its end: the next one starts at its top.
   useEffect(() => {
@@ -53,17 +70,30 @@ export function Player({ wrap }: { wrap: Wrap }) {
   function onTap(event: MouseEvent<HTMLDivElement>) {
     if (event.target instanceof Element && event.target.closest('a, button')) return
     const { left, width } = event.currentTarget.getBoundingClientRect()
-    go(event.clientX - left < width / 3 ? -1 : 1)
+    const frame = root.current!.getBoundingClientRect()
+    const origin = {
+      x: `${Math.round(event.clientX - frame.left)}px`,
+      y: `${Math.round(event.clientY - frame.top)}px`,
+    }
+    go(event.clientX - left < width / 3 ? -1 : 1, origin)
   }
 
   return (
     <div
+      ref={root}
       data-testid="wrap-player"
       className={cn(
-        'relative isolate flex h-dvh flex-col overflow-hidden on-color motion-safe:transition-colors motion-safe:duration-300',
+        'relative isolate flex h-dvh flex-col overflow-hidden on-color',
         slideBlock(slide.color, wrap.theme),
       )}
     >
+      <Backdrop
+        index={index}
+        slide={slide}
+        from={nav.from}
+        origin={nav.origin}
+        theme={wrap.theme}
+      />
       <SlideCircle key={index} color={slide.color} index={index} />
       <PlayerHeader title={wrap.title} index={index} count={count} />
       <main className="relative flex min-h-0 flex-1 flex-col">

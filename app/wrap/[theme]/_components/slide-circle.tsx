@@ -1,6 +1,10 @@
 // The decorative circle of a slide (cute-alism, D-011), in another colour of
-// the palette. Drawn behind the whole player, header included, so the
-// screen's edge cuts it and nothing else does.
+// the palette, with a small ink dot beside it. Drawn behind the whole player,
+// header included, so the screen's edge cuts it and nothing else does.
+// Entrance (#41): the circle drifts in from its corner, overshoots and
+// settles; the dot pops after it. Still from then on.
+import type { CSSProperties } from 'react'
+
 import { ColorDot } from '@/components/ui/color-dot'
 import type { Slide } from '@/content/types'
 import { cn } from '@/lib/utils'
@@ -9,19 +13,30 @@ import { slideDecoration } from './slide-colors'
 
 /** Where the circle sits, in turn, so consecutive slides don't look the same. */
 const SPOTS = [
-  '-top-20 -right-24 size-64',
-  '-bottom-24 -left-20 size-72',
-  '-right-24 -bottom-28 size-64',
+  { circle: '-top-20 -right-24 size-64', dot: 'top-28 right-36', from: ['40%', '-40%'] },
+  { circle: '-bottom-24 -left-20 size-72', dot: 'bottom-12 left-56', from: ['-40%', '40%'] },
+  { circle: '-right-24 -bottom-28 size-64', dot: 'right-48 bottom-10', from: ['40%', '40%'] },
 ] as const
 
 export function SlideCircle({ color, index }: { color: Slide['color']; index: number }) {
+  const spot = SPOTS[index % SPOTS.length]
+  const drift = { '--drift-x': spot.from[0], '--drift-y': spot.from[1] } as CSSProperties
   return (
-    <ColorDot
-      className={cn(
-        'pointer-events-none absolute -z-10 motion-safe:animate-bounce-in',
-        SPOTS[index % SPOTS.length],
-        slideDecoration(color),
-      )}
-    />
+    <>
+      <ColorDot
+        className={cn(
+          'pointer-events-none absolute -z-10 motion-safe:animate-drift motion-safe:delay-in-100',
+          spot.circle,
+          slideDecoration(color),
+        )}
+        style={drift}
+      />
+      <ColorDot
+        className={cn(
+          'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-450',
+          spot.dot,
+        )}
+      />
+    </>
   )
 }

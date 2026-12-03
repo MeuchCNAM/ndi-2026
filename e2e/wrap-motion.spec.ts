@@ -1,0 +1,82 @@
+// The wrap's motion (#41): behaviour only, never how it looks. A forward
+// tap during an entrance completes it instead of turning the page; reduced
+// motion runs no animation at all; screen readers get final figures only.
+import { expect, type Page, test } from '@playwright/test'
+
+import { getWrap } from '../content'
+
+const wrap = getWrap('oceans')!
+const count = wrap.slides.length
+const firstFigure = wrap.slides.findIndex((s) => s.kind === 'figure')
+
+const position = (page: Page) => page.getByText(/^Page \d+ sur \d+$/)
+const player = (page: Page) => page.getByTestId('wrap-player')
+
+/** Entrances still running in the player (CSS animations, not hover transitions). */
+const running = (page: Page) =>
+  player(page).evaluate(
+    (el) =>
+      el
+        .getAnimations({ subtree: true })
+        .filter((a) => a.playState === 'running' && !(a instanceof CSSTransition)).length,
+  )
+
+async function open(page: Page) {
+  await page.goto('/wrap/oceans')
+  await expect(position(page)).toHaveText(`Page 1 sur ${count}`)
+  await page.waitForLoadState('networkidle')
+}
+
+test.describe('with motion', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await open(page)
+  })
+
+  test('going on during an entrance completes it first', async ({ page }) => {
+    await player(page).evaluate((el) =>
+      el.getAnimations({ subtree: true }).forEach((a) => a.finish()),
+    )
+    await page.keyboard.press('ArrowRight')
+    await expect(position(page)).toHaveText(`Page 2 sur ${count}`)
+    expect(await running(page)).toBeGreaterThan(0)
+
+    await page.keyboard.press('ArrowRight')
+    await expect(position(page)).toHaveText(`Page 2 sur ${count}`)
+    expect(await running(page)).toBe(0)
+
+    await page.keyboard.press('ArrowRight')
+    await expect(position(page)).toHaveText(`Page 3 sur ${count}`)
+  })
+
+  test('going back never waits for the entrance', async ({ page }) => {
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowRight')
+    await page.keyboard.press('ArrowLeft')
+    await expect(position(page)).not.toHaveText(`Page 3 sur ${count}`)
+  })
+})
+
+test('reduced motion: nothing moves, everything is there at once', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  for (let n = 1; n <= count; n++) {
+    expect(await running(page), `slide ${n}`).toBe(0)
+    await page.keyboard.press('ArrowRight')
+  }
+})
+
+test('screen readers get the final figure, never the rolling digits', async ({ page }) => {
+  // The digit strips are in the page either way; reduced motion only saves waiting.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await open(page)
+  for (let n = 0; n < firstFigure; n++) await page.keyboard.press('ArrowRight')
+  const slide = wrap.slides[firstFigure]
+  if (slide.kind !== 'figure') throw new Error('no figure slide')
+
+  const tree = await page.locator('[aria-live="polite"]').ariaSnapshot()
+  // The figure is read as one line, as written (the tree shows a space for a non-breaking one)…
+  expect(tree).toContain(`paragraph: ${slide.value.replaceAll('\u00a0', ' ')}\n`)
+  // …and no strip of digits (« 0123456789 ») reaches it.
+  expect(tree).not.toMatch(/0123/)
+})
