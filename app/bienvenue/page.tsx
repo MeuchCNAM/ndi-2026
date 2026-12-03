@@ -15,7 +15,7 @@ export default function Bienvenue() {
   return (
     <main className="flex flex-1 flex-col gap-4 px-4">
       <Intro questionId={QUESTION_ID} />
-      <ThemeChooser labelledBy={QUESTION_ID} submitLabel="C’est parti" />
+      <ThemeChooser labelledBy={QUESTION_ID} submitLabel="C’est parti" pinned />
     </main>
   )
 }

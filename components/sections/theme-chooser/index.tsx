@@ -10,6 +10,7 @@ import { useId, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { themes } from '@/content'
 import { useStore } from '@/hooks/use-store'
+import { cn } from '@/lib/utils'
 
 import { ThemeToggle } from './theme-toggle'
 
@@ -17,6 +18,12 @@ type ThemeChooserProps = {
   /** Id of the heading that asks the question: it names the group of chips. */
   labelledBy: string
   submitLabel: string
+  /**
+   * Pin the button to the bottom of the viewport. Only where the bottom nav
+   * is hidden (/bienvenue): elsewhere the nav is the sticky bar, and a second
+   * one would slide under it.
+   */
+  pinned?: boolean
 }
 
 function statusText(count: number): string {
@@ -24,7 +31,7 @@ function statusText(count: number): string {
   return count === 1 ? '1 thème choisi' : `${count} thèmes choisis`
 }
 
-export function ThemeChooser({ labelledBy, submitLabel }: ThemeChooserProps) {
+export function ThemeChooser({ labelledBy, submitLabel, pinned = false }: ThemeChooserProps) {
   const { state, setThemes } = useStore()
   const router = useRouter()
   const statusId = useId()
@@ -53,8 +60,14 @@ export function ThemeChooser({ labelledBy, submitLabel }: ThemeChooserProps) {
           ))}
         </ul>
       </fieldset>
-      {/* Pinned to the bottom of the screen: in thumb reach, whatever the scroll. */}
-      <div className="sticky bottom-0 mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6 [@media(max-height:760px)]:pb-3">
+      {/* mt-auto: at the bottom of a short page, in thumb reach; pinned, whatever the scroll. */}
+      <div
+        className={cn(
+          'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6',
+          pinned &&
+            'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+        )}
+      >
         <p id={statusId} aria-live="polite" className="text-center text-sm text-muted-foreground">
           {statusText(chosen.length)}
         </p>
