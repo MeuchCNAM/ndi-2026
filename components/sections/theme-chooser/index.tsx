@@ -45,7 +45,7 @@ export function ThemeChooser({ labelledBy, submitLabel }: ThemeChooserProps) {
   return (
     <form onSubmit={save} className="flex flex-1 flex-col gap-4">
       <fieldset aria-labelledby={labelledBy} className="min-w-0">
-        <ul className="grid grid-cols-2 gap-3 pt-2">
+        <ul className="grid grid-cols-2 gap-3 pt-2 [@media(max-height:760px)]:gap-2">
           {themes.map((theme) => (
             <li key={theme.id}>
               <ThemeToggle theme={theme} pressed={chosen.includes(theme.id)} onToggle={toggle} />
@@ -54,7 +54,7 @@ export function ThemeChooser({ labelledBy, submitLabel }: ThemeChooserProps) {
         </ul>
       </fieldset>
       {/* Pinned to the bottom of the screen: in thumb reach, whatever the scroll. */}
-      <div className="sticky bottom-0 mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6">
+      <div className="sticky bottom-0 mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6 [@media(max-height:760px)]:pb-3">
         <p id={statusId} aria-live="polite" className="text-center text-sm text-muted-foreground">
           {statusText(chosen.length)}
         </p>

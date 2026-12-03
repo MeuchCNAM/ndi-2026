@@ -15,7 +15,7 @@ export default function Themes() {
   return (
     <main className="flex flex-1 flex-col gap-4 px-4">
       <header className="flex flex-col items-start gap-3 pt-4">
-        <Button asChild variant="ghost" size="sm" className="-ml-3">
+        <Button asChild variant="ghost" size="sm" className="-ml-4">
           <Link href="/">
             <ArrowLeft aria-hidden />
             Retour

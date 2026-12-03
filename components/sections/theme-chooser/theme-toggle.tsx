@@ -22,7 +22,7 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
       variant={pressed ? 'solid' : 'outline'}
       className={cn(
         'relative min-h-14 w-full gap-2 rounded-3xl py-2 pr-2 pl-1.5 text-base whitespace-normal transition-[background-color,color,transform] active:scale-95',
-        pressed ? cn(colors.block, 'on-color') : 'border-border bg-night-raised text-cream',
+        pressed ? colors.block : 'border-border bg-night-raised text-cream',
       )}
     >
       <button type="button" aria-pressed={pressed} onClick={() => onToggle(theme.id)}>
