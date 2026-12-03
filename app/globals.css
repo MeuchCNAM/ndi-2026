@@ -107,6 +107,11 @@
   /* One radius for every card and panel (`rounded-card`); controls are pills
    * (`rounded-full`). One scale, so a screen never mixes three corners. */
   --radius-card: calc(var(--radius) * 2);
+
+  /* The phone column's soft edge on wider screens (`sm:shadow-column`):
+   * outside the app, over the blurred backdrop, never inside the design
+   * (D-015's one shadow). */
+  --shadow-column: 0 0 4rem 0 color-mix(in oklab, var(--ink) 12%, transparent);
 }
 
 /* Bouncy entrance: `motion-safe:animate-bounce-in` (never without the
@@ -117,6 +122,23 @@
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --animate-bounce-in: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  /* The desktop backdrop's drift (issue #47): the blurred blob field turns
+   * and slides a little over two minutes, then back. Linear, like every loop;
+   * `motion-safe:` only, so it rests under reduced motion. */
+  --animate-backdrop-drift: backdrop-drift 120s linear infinite alternate;
+
+  @keyframes backdrop-drift {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(4%, -3%, 0) rotate(8deg);
+    }
+    100% {
+      transform: translate3d(-3%, 3%, 0) rotate(-6deg);
+    }
+  }
 
   @keyframes bounce-in {
     0% {
@@ -250,6 +272,16 @@
 
 @utility tap-lift {
   --tap-rise: -2px;
+}
+
+/*
+ * A faint, still grain over the desktop backdrop (issue #47): it breaks up the
+ * steps an 8-bit screen shows in a heavy blur (rings around each blob). Grey
+ * noise from an SVG filter, tiled, drawn once; no colour of its own.
+ */
+@utility grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.08;
 }
 
 /*
