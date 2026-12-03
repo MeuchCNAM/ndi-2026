@@ -11,7 +11,7 @@ export function RecapSlide({ slide }: { slide: SlideOf<'recap'> }) {
         {slide.figures.map((figure) => (
           <li
             key={figure.value}
-            className="col-span-2 grid grid-cols-subgrid items-center gap-4 rounded-3xl bg-night px-5 py-4 text-cream motion-safe:animate-bounce-in"
+            className="col-span-2 grid grid-cols-subgrid items-center gap-4 rounded-card bg-night px-5 py-4 text-cream motion-safe:animate-bounce-in"
           >
             <span className="font-heading text-4xl/none font-black tracking-tight whitespace-nowrap text-lime">
               {figure.value}

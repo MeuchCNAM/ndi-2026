@@ -22,7 +22,7 @@ const zone =
 // the whole screen is the target. Faded at either end, never hidden, so
 // focus stays visible: the fill fades, the ring keeps full strength.
 const chevron =
-  'size-10 rounded-full bg-night p-2 text-cream opacity-0 group-focus-visible:opacity-100 group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring group-focus-visible:outline-solid group-aria-disabled:bg-night/40 group-aria-disabled:text-cream/40'
+  'size-10 rounded-full bg-night p-2 text-cream opacity-0 group-focus-visible:opacity-100 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring group-focus-visible:outline-solid group-aria-disabled:bg-night/40 group-aria-disabled:text-cream/40'
 
 export function TapZones({ atStart, atEnd, onPrevious, onNext }: TapZonesProps) {
   return (
