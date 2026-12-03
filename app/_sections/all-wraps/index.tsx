@@ -1,49 +1,51 @@
 'use client'
-// Every wrap by theme: the user's themes first, marked with a tick; themes
-// whose wrap isn't written yet show as « Bientôt ».
+// « Tous les wraps »: every theme but today's wrap (it leads the bento), as
+// rows, the user's themes first. Themes whose wrap isn't written yet say
+// « Bientôt ». The order and the theme left out depend on the saved themes,
+// so until the store is ready, calm rows of the same size hold the place.
 import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
-import { Tick } from '@/components/ui/tick'
 import { catalogue } from '@/content'
 import { useStore } from '@/hooks/use-store'
+import { cn } from '@/lib/utils'
 
-import { ThemeCard } from './theme-card'
+import { useTodayPick } from '../../_components/use-today-pick'
+import { ROW, ThemeRow } from './theme-row'
 
 export function AllWraps() {
   const { state } = useStore()
+  const { pick, ready } = useTodayPick()
   const isFavourite = (id: string) => state.themes.includes(id)
   // Stable sort: favourites first, each group in the catalogue's order.
-  const entries = catalogue.toSorted(
-    (a, b) => Number(isFavourite(b.theme.id)) - Number(isFavourite(a.theme.id)),
-  )
+  const entries = catalogue
+    .filter(({ theme }) => theme.id !== pick?.theme.id)
+    .toSorted((a, b) => Number(isFavourite(b.theme.id)) - Number(isFavourite(a.theme.id)))
 
   return (
-    <section aria-labelledby="all-title" className="flex flex-col gap-3 px-4">
-      {/* The link beside the heading, not under it: one row at 360px. Its
-          visible word starts its accessible name (« Modifier mes thèmes »). */}
-      <div className="flex items-center justify-between gap-4 px-2">
+    <section aria-labelledby="all-title" className="flex flex-col gap-3 px-5">
+      <div className="flex items-center justify-between gap-4">
         <h2 id="all-title" className="font-heading text-2xl font-bold">
           Tous les wraps
         </h2>
-        <Button asChild variant="link" size="sm" className="-mr-4">
-          <Link href="/themes">
-            Modifier<span className="sr-only"> mes thèmes</span>
-          </Link>
-        </Button>
+        <Link
+          href="/themes"
+          className="-mr-2 flex h-11 items-center rounded-full px-2 text-sm font-semibold link-line focus-ring"
+        >
+          Mes thèmes
+        </Link>
       </div>
-      {state.themes.length > 0 ? (
-        <p className="-mt-2 flex items-center gap-2 px-2 text-sm text-muted-foreground">
-          <Tick />
-          Tes thèmes en premier
-        </p>
-      ) : null}
-      <ul className="grid grid-cols-2 gap-3">
-        {entries.map(({ theme, wrap }) => (
-          <li key={theme.id} className="flex">
-            <ThemeCard theme={theme} written={wrap !== null} favourite={isFavourite(theme.id)} />
-          </li>
-        ))}
+      <ul className="flex flex-col gap-2">
+        {ready
+          ? entries.map(({ theme, wrap }) => (
+              <li key={theme.id}>
+                <ThemeRow theme={theme} written={wrap !== null} favourite={isFavourite(theme.id)} />
+              </li>
+            ))
+          : catalogue.slice(1).map(({ theme }) => (
+              <li key={theme.id} aria-hidden>
+                <div className={cn(ROW, 'opacity-60')} />
+              </li>
+            ))}
       </ul>
     </section>
   )
