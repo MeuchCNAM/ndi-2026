@@ -50,6 +50,10 @@ not taste alone.
    - **Motion:** short, consistent, nothing that shifts the layout, none
      under reduced motion.
    - **Consistency:** the same job uses the same component across the app.
+   - **Taste** (D-014): the in-scope rules of `.claude/rules/taste.md`
+     and the `design-taste-frontend` references it names: copy voice and
+     tells, press and hover feedback, one system. The subject wins where
+     they clash (that table lists the cases).
    - **Accessibility:** contrast on every colour block, focus visible, controls
      named for screen readers, works with the keyboard alone.
 4. **Value check:** for each suggestion, ask whether it's worth the change

@@ -20,6 +20,7 @@ needs.
 | D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | agreed   |
 | D-012 | Hosting for the demo URL                                                                                            | open     |
 | D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
+| D-014 | The design-taste-frontend skill guides every UI and copy change, in scope: our subject wins, its scripts removed    | agreed   |
 
 ---
 
@@ -174,3 +175,23 @@ with agents merging all night, speed wins. CI keeps the static checks and
 run locally with `pnpm test:e2e` before a PR that touches a flow. The risk:
 a PR can break a flow and merge green; #21 (the 60-second path) runs the
 whole flow before the demo.
+
+### D-014 The taste skill, in scope
+
+**Agreed 2026-12-03.** The team wants the app built with the
+`design-taste-frontend` skill (Leonxlnx/taste-skill, installed with
+`npx skills add`, pinned in `skills-lock.json`). It is written for
+marketing websites and clashes with the subject: it bans lavender (a
+required colour), bounce, figure strips and question headlines, and brings
+its own CSS kit, page structure and photographs. So it is used in scope:
+every UI and content change loads it and applies its taste (copy voice,
+motion and press feedback, one system, tap sizes, contrast), and
+`.claude/rules/taste.md` lists what applies and where the subject wins.
+_Removed from our copy:_ its `assets/` and `scripts/` (40 MB; a headless
+Chrome gate, photo and icon fetchers), and the Stop hook in its frontmatter
+that ran that gate for up to 10 minutes on every stop. The skills.sh audit
+flagged the package (a `library/sites.json` and two blacklisted URLs, and
+prompt injection through fetched pages); neither file nor URL is in the
+pinned commit, and with the scripts gone agents only read its text. A note
+at the top of its `SKILL.md` points here. `npx skills update` would undo
+all this: re-apply it after any update.
