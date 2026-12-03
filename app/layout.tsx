@@ -30,8 +30,13 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
+  // While the bottom nav shows, scrolling to a focused element leaves room
+  // for it (its 70px, the 5px focus ring, and the safe area), so rings aren't cut off.
   return (
-    <html lang="fr" className={`${geist.variable} ${fraunces.variable} h-full antialiased`}>
+    <html
+      lang="fr"
+      className={`${geist.variable} ${fraunces.variable} h-full antialiased has-data-[slot=bottom-nav]:scroll-pb-[calc(5rem+env(safe-area-inset-bottom))]`}
+    >
       <body className="min-h-full">
         <AppFrame>
           {children}

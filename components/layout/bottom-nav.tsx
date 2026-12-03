@@ -54,7 +54,7 @@ export function BottomNav({ museeBadge }: BottomNavProps) {
               aria-current={isCurrent(pathname, href) ? 'page' : undefined}
               // The current page is styled from aria-current, so what screen
               // readers hear and what is seen can't drift apart.
-              className="group flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-xs font-semibold text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:outline-3 focus-visible:outline-ring focus-visible:outline-solid aria-[current=page]:text-foreground"
+              className="group flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl text-xs font-semibold text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid aria-[current=page]:text-foreground"
             >
               <span className="relative flex h-8 w-14 items-center justify-center rounded-full transition-colors group-hover:bg-cream/10 group-aria-[current=page]:bg-primary group-aria-[current=page]:text-primary-foreground">
                 <Icon aria-hidden className="size-5" />
