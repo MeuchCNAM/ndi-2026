@@ -22,6 +22,7 @@ import { cn } from '@/lib/utils'
 import type { WrittenWrap } from './card-content'
 import { Backdrop, type Origin } from './motion/backdrop'
 import { buzz, finishEntrance, isWipe } from './motion/entrance'
+import { pickMotion } from './motion/variants'
 import { PlayerHeader } from './player-header'
 import { SlideCircle } from './slide-circle'
 import { slideBlock, slideToken } from './slide-colors'
@@ -42,6 +43,7 @@ export function Player({ wrap, written }: PlayerProps) {
   const count = wrap.slides.length
   const { index } = nav
   const slide = wrap.slides[index]
+  const motion = pickMotion(wrap.theme, index, slide.kind)
 
   function go(delta: 1 | -1, origin: Origin = SIDE[delta]) {
     if (delta === 1 && finishEntrance(root.current)) return
@@ -109,11 +111,12 @@ export function Player({ wrap, written }: PlayerProps) {
       <Backdrop
         index={index}
         slide={slide}
+        wipe={motion.wipe}
         from={nav.from}
         origin={nav.origin}
         theme={wrap.theme}
       />
-      <SlideCircle key={index} color={slide.color} index={index} />
+      <SlideCircle key={index} color={slide.color} index={index} decor={motion.decor} />
       <PlayerHeader title={wrap.title} index={index} count={count} />
       <main className="relative flex min-h-0 flex-1 flex-col">
         {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
@@ -126,7 +129,14 @@ export function Player({ wrap, written }: PlayerProps) {
             <p className="sr-only">
               Page {index + 1} sur {count}
             </p>
-            <SlideView key={index} slide={slide} wrap={wrap} index={index} written={written} />
+            <SlideView
+              key={index}
+              slide={slide}
+              wrap={wrap}
+              index={index}
+              written={written}
+              motion={motion}
+            />
           </div>
         </div>
         <TapZones

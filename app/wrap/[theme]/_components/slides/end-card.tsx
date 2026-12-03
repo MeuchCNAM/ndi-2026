@@ -2,15 +2,35 @@
 // wrap's 3 figures, what remains in one line, and the « Ça marche. » sticker.
 // The same content as the shareable image (card-content.ts, carte.png/).
 // Entrance, the wrap's biggest: the card slaps down, its title arrives word
-// by word, the figures pop and roll one after the other, the sticker stamps
+// by word, the figures arrive and roll one after the other, the sticker stamps
 // with three dots around it, then what remains. About 2 s, then still.
+// Variants (#50), as `pickMotion` chose: the title in the slide's title
+// style; the figures `pop` from small, are `deal`t in from alternate sides,
+// turned, or `drop` a little from above and bounce.
 import { ColorDot } from '@/components/ui/color-dot'
 import { cn } from '@/lib/utils'
 
 import type { CardContent } from '../card-content'
 import { delay, START } from '../motion/delay'
+import { fly, side } from '../motion/fly'
 import { RollingValue } from '../motion/rolling-value'
+import type { SlideMotion } from '../motion/variants'
 import { Words } from '../motion/words'
+
+type Entrance = SlideMotion<'recap'>['entrance']
+
+const FIGURE: Record<Entrance, string> = {
+  pop: 'motion-safe:animate-pop',
+  deal: 'motion-safe:animate-fly',
+  drop: 'motion-safe:animate-fly',
+}
+
+/** Where `fly` starts figure `i` from. */
+const FROM: Record<Entrance, (i: number) => Parameters<typeof fly>[0]> = {
+  pop: () => ({}),
+  deal: (i) => ({ x: `${side(i) * 40}%`, r: `${side(i) * 6}deg` }),
+  drop: () => ({ y: '-0.75rem' }),
+}
 
 /** When each part arrives, in ms after the slide. */
 const AT = { title: START + 300, figures: START + 650, stamp: START + 1350 }
@@ -23,7 +43,9 @@ const CONFETTI = [
   'top-24 -right-2 size-4 bg-pink',
 ]
 
-export function EndCard({ card }: { card: CardContent }) {
+type EndCardProps = { card: CardContent; motion: SlideMotion<'recap'> }
+
+export function EndCard({ card, motion }: EndCardProps) {
   return (
     <div className="relative mb-6 short:mb-5">
       <article
@@ -31,7 +53,7 @@ export function EndCard({ card }: { card: CardContent }) {
         style={delay(START)}
       >
         <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
-          <Words text={card.label} at={AT.title} />
+          <Words text={card.label} at={AT.title} title={motion.title} />
         </h2>
         <ol className="grid grid-cols-[auto_1fr] gap-x-4">
           {card.figures.map((figure, i) => {
@@ -39,8 +61,11 @@ export function EndCard({ card }: { card: CardContent }) {
             return (
               <li
                 key={figure.value}
-                className="col-span-2 grid grid-cols-subgrid items-center border-t-2 border-dashed border-on-ink/40 py-2.5 motion-safe:animate-pop short:py-1.5"
-                style={delay(at)}
+                className={cn(
+                  'col-span-2 grid grid-cols-subgrid items-center border-t-2 border-dashed border-on-ink/40 py-2.5 short:py-1.5',
+                  FIGURE[motion.entrance],
+                )}
+                style={fly(FROM[motion.entrance](i), at)}
               >
                 <RollingValue
                   value={figure.value}

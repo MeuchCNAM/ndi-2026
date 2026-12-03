@@ -1,14 +1,18 @@
 // The decorative circle of a slide (cute-alism, D-011), in another colour of
 // the palette, with a small ink dot beside it. Drawn behind the whole player,
 // header included, so the screen's edge cuts it and nothing else does.
-// Entrance (#41): the circle drifts in from its corner, overshoots and
-// settles; the dot pops after it. Still from then on.
+// Entrance (#41, #50), as `pickMotion` chose: the circle drifts in from its
+// corner, spirals in on an arc, grows from its centre, or slides in from the
+// edge it hugs; it overshoots and settles, the dot pops after it. Still from
+// then on.
 import type { CSSProperties } from 'react'
 
 import { ColorDot } from '@/components/ui/color-dot'
 import type { Slide } from '@/content/types'
 import { cn } from '@/lib/utils'
 
+import { fly } from './motion/fly'
+import type { SlideMotion } from './motion/variants'
 import { slideDecoration } from './slide-colors'
 
 /**
@@ -21,18 +25,34 @@ const SPOTS = [
   { circle: '-right-24 -bottom-28 size-64', dot: 'right-48 bottom-3', from: ['40%', '40%'] },
 ] as const
 
-export function SlideCircle({ color, index }: { color: Slide['color']; index: number }) {
+const DECOR: Record<SlideMotion['decor'], string> = {
+  drift: 'motion-safe:animate-drift',
+  orbit: 'motion-safe:animate-orbit',
+  pop: 'motion-safe:animate-grow',
+  slide: 'motion-safe:animate-fly',
+}
+
+type SlideCircleProps = { color: Slide['color']; index: number; decor: SlideMotion['decor'] }
+
+export function SlideCircle({ color, index, decor }: SlideCircleProps) {
   const spot = SPOTS[index % SPOTS.length]
-  const drift = { '--drift-x': spot.from[0], '--drift-y': spot.from[1] } as CSSProperties
+  const [x, y] = spot.from
+  const from = {
+    '--drift-x': x,
+    '--drift-y': y,
+    // The edge it hugs, then a third of the way round to it.
+    ...fly({ x: x.startsWith('-') ? '-130%' : '130%' }, 100),
+  } as CSSProperties
   return (
     <>
       <ColorDot
         className={cn(
-          'pointer-events-none absolute -z-10 motion-safe:animate-drift motion-safe:delay-in-100',
+          'pointer-events-none absolute -z-10',
+          DECOR[decor],
           spot.circle,
           slideDecoration(color),
         )}
-        style={drift}
+        style={from}
       />
       {/* Not on the first slide (it would read as the hint's bullet), nor on a
           short screen, where the slide's content reaches the bottom edge. */}

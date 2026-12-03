@@ -21,18 +21,20 @@ export const WIPES = ['iris', 'diagonal', 'bands', 'pill', 'split'] as const
 /** How a title arrives, word by word. */
 export const TITLES = ['rise', 'drop', 'pop', 'side', 'wipe'] as const
 
+/** How a huge value arrives: a figure, a year marker's year (motion/huge-value). */
+export const HUGE_ENTRANCES = ['roll', 'drop', 'stamp', 'assemble'] as const
+
 /** Each kind's entrances. A text slide's entrance is its title style. */
 export const ENTRANCES = {
-  figure: ['roll', 'drop', 'stamp', 'assemble'],
+  figure: HUGE_ENTRANCES,
   text: TITLES,
   switch: ['pass', 'flip', 'push'],
   remains: ['cascade', 'sides', 'stamp'],
   project: ['rail', 'cascade', 'side'],
   recap: ['pop', 'deal', 'drop'],
-  // #52's kinds: named for now, wired with the others (#50).
   photo: ['rise', 'zoom', 'side'],
   compare: ['cascade', 'sides', 'stamp'],
-  year: ['roll', 'drop', 'stamp'],
+  year: HUGE_ENTRANCES,
 } as const satisfies Record<Kind, readonly string[]>
 
 /** How the decorative circle comes in. */
@@ -43,7 +45,7 @@ type Title = (typeof TITLES)[number]
 type Entrance<K extends Kind> = (typeof ENTRANCES)[K][number]
 type Decor = (typeof DECORS)[number]
 
-type SlideMotion<K extends Kind = Kind> = {
+export type SlideMotion<K extends Kind = Kind> = {
   /** Null on the first slide: its colour is simply there. */
   wipe: Wipe | null
   entrance: Entrance<K>

@@ -1,10 +1,12 @@
 // A huge figure (Fraunces), what it means, and its source.
-// Entrance (#41): the figure pops and rolls digit by digit to its value,
-// then the label rises, then the source.
+// Entrance (#41, #50): the figure in the way `pickMotion` chose (roll, drop,
+// stamp, assemble: motion/huge-value), then the label, then the source.
 import { cn } from '@/lib/utils'
 
 import { delay, START } from '../motion/delay'
-import { RollingValue } from '../motion/rolling-value'
+import { fly } from '../motion/fly'
+import { HUGE, HugeValue } from '../motion/huge-value'
+import type { SlideMotion } from '../motion/variants'
 import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
 
@@ -19,28 +21,33 @@ function valueSize(value: string): string {
   return 'text-[clamp(3.75rem,11dvh,4.5rem)]'
 }
 
-export function FigureSlide({ slide }: { slide: SlideOf<'figure'> }) {
+type FigureSlideProps = { slide: SlideOf<'figure'>; motion: SlideMotion<'figure'> }
+
+export function FigureSlide({ slide, motion }: FigureSlideProps) {
+  const entrance = HUGE[motion.entrance]
+  const labelAt = START + entrance.labelAt
   return (
     <>
       <p
         className={cn(
-          'origin-left font-heading leading-none font-black tracking-tight whitespace-nowrap motion-safe:animate-pop',
+          'origin-left font-heading leading-none font-black tracking-tight whitespace-nowrap',
+          entrance.value,
           valueSize(slide.value),
         )}
-        style={delay(START)}
+        style={delay(START + entrance.valueAt)}
       >
-        <RollingValue value={slide.value} at={START} />
+        <HugeValue value={slide.value} entrance={motion.entrance} />
       </p>
       <p
-        className="text-2xl/snug font-semibold text-balance motion-safe:animate-rise"
-        style={delay(START + 550)}
+        className={cn('text-2xl/snug font-semibold text-balance', entrance.label)}
+        style={fly({ x: '-2rem' }, labelAt)}
       >
         {slide.label}
       </p>
       <SourceLine
         sources={slide.sources}
         className="motion-safe:animate-rise"
-        style={delay(START + 700)}
+        style={delay(labelAt + 150)}
       />
       {/* TODO(#6): the « En savoir plus » button (slide.detail), with `pointer-events-auto`. */}
     </>
