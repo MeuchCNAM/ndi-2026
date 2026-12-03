@@ -36,6 +36,7 @@ export const highSeasTreaty: Project = {
     },
   ],
   sources: [s.unBbnj, s.euBbnj2026],
+  link: { label: 'Site officiel', url: 'https://www.un.org/bbnjagreement/en' },
 }
 
 export const thirtyByThirty: Project = {
@@ -67,6 +68,7 @@ export const thirtyByThirty: Project = {
     },
   ],
   sources: [s.cbdTarget3, s.iucnPpr2024],
+  link: { label: 'Site officiel', url: 'https://www.cbd.int/gbf/targets/3' },
 }
 
 export const fishingSubsidies: Project = {
@@ -105,4 +107,8 @@ export const fishingSubsidies: Project = {
     },
   ],
   sources: [s.wtoFish2025, s.wtoMc14],
+  link: {
+    label: 'Site officiel',
+    url: 'https://www.wto.org/english/tratop_e/rulesneg_e/fish_e/fish_e.htm',
+  },
 }
