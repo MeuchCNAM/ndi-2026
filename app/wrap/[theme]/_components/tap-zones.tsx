@@ -15,11 +15,14 @@ type TapZonesProps = {
 }
 
 const zone =
-  'group flex touch-manipulation items-center px-2 outline-none select-none focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-ring focus-visible:outline-solid aria-disabled:cursor-default'
+  'group flex touch-manipulation items-center px-0.5 outline-none select-none aria-disabled:cursor-default'
 
-// Shown on keyboard focus only, at once (no fade): on a phone the whole screen is the target.
+// Shown on keyboard focus only, at once (no fade), and carrying the focus
+// ring: a ring round the whole zone would cut through the text. On a phone
+// the whole screen is the target. Faded at either end, never hidden, so
+// focus stays visible: the fill fades, the ring keeps full strength.
 const chevron =
-  'size-10 rounded-full bg-night p-2 text-cream opacity-0 group-focus-visible:opacity-100 group-aria-disabled:hidden'
+  'size-10 rounded-full bg-night p-2 text-cream opacity-0 group-focus-visible:opacity-100 group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-ring group-focus-visible:outline-solid group-aria-disabled:bg-night/40 group-aria-disabled:text-cream/40'
 
 export function TapZones({ atStart, atEnd, onPrevious, onNext }: TapZonesProps) {
   return (

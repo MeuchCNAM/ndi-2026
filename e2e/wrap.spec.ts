@@ -80,7 +80,14 @@ test('reaches the controls from the keyboard, with a visible focus', async ({ pa
   for (const control of [close, previous(page), next(page)]) {
     await page.keyboard.press('Tab')
     await expect(control).toBeFocused()
-    expect(await control.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none')
+    // The ring is on the control, or on the chevron a tap zone shows on focus.
+    const ringed = await control.evaluate((el) =>
+      [el, ...el.querySelectorAll('svg')].some(
+        (node) =>
+          getComputedStyle(node).outlineStyle !== 'none' && getComputedStyle(node).opacity !== '0',
+      ),
+    )
+    expect(ringed).toBe(true)
   }
   await page.keyboard.press('Enter')
   await expect(position(page)).toHaveText(`Page 2 sur ${count}`)

@@ -15,6 +15,7 @@ import type { Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
 import { PlayerHeader } from './player-header'
+import { SlideCircle } from './slide-circle'
 import { slideBlock } from './slide-colors'
 import { SlideView } from './slide-view'
 import { TapZones } from './tap-zones'
@@ -63,6 +64,7 @@ export function Player({ wrap }: { wrap: Wrap }) {
         slideBlock(slide.color, wrap.theme),
       )}
     >
+      <SlideCircle key={index} color={slide.color} index={index} />
       <PlayerHeader title={wrap.title} index={index} count={count} />
       <main className="relative flex min-h-0 flex-1 flex-col">
         {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}

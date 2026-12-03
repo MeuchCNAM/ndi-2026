@@ -1,26 +1,17 @@
-// One slide: the layout every kind shares (a decorative circle, the content
-// column) and the switch to its renderer, one file per kind in slides/.
+// One slide: the layout every kind shares (the content column, the hint on
+// the first slide) and the switch to its renderer, one file per kind in slides/.
 // A new kind, or a new control on one kind, is one file, not a change here.
 import { ArrowRight } from 'lucide-react'
 
-import { ColorDot } from '@/components/ui/color-dot'
 import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
-import { slideDecoration } from './slide-colors'
 import { FigureSlide } from './slides/figure-slide'
 import { ProjectSlide } from './slides/project-slide'
 import { RecapSlide } from './slides/recap-slide'
 import { RemainsSlide } from './slides/remains-slide'
 import { SwitchSlide } from './slides/switch-slide'
 import { TextSlide } from './slides/text-slide'
-
-/** Where the circle sits, in turn, so consecutive slides don't look the same. */
-const CIRCLE_SPOTS = [
-  '-top-20 -right-24 size-64',
-  '-bottom-24 -left-20 size-72',
-  '-right-24 -bottom-28 size-64',
-] as const
 
 function SlideContent({ slide, wrap }: { slide: Slide; wrap: Wrap }) {
   switch (slide.kind) {
@@ -46,14 +37,13 @@ type SlideViewProps = { slide: Slide; wrap: Wrap; index: number }
 
 export function SlideView({ slide, wrap, index }: SlideViewProps) {
   return (
-    <div className="relative isolate flex shrink-0 grow flex-col justify-center gap-5 overflow-hidden px-6 pt-2 pb-16">
-      <ColorDot
-        className={cn(
-          'absolute -z-10 motion-safe:animate-bounce-in',
-          CIRCLE_SPOTS[index % CIRCLE_SPOTS.length],
-          slideDecoration(slide.color),
-        )}
-      />
+    <div
+      className={cn(
+        'relative flex shrink-0 grow flex-col justify-center gap-5 px-6 pt-2 [@media(max-height:700px)]:gap-3',
+        // Room for the hint on the first slide only: short phones need the rest.
+        index === 0 ? 'pb-16' : 'pb-6',
+      )}
+    >
       <SlideContent slide={slide} wrap={wrap} />
       {index === 0 ? (
         // For touch: screen readers get the named buttons instead.
