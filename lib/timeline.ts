@@ -9,8 +9,6 @@
  *                                « dans 5 mois », « dans 4 ans »;
  *                                in years for a deadline: « d’ici 4 ans »
  *   dayLabel(date, passed)       « 19 juin 2023 », « d’ici fin 2030 », « fin 2025 »
- *   calendarPage(date)           the calendar tile: { band: 'janv. 2027', big: '11' },
- *                                { band: 'fin', big: '2030' } for a deadline
  *
  * A deadline-only date is stored as 31 December (content/types.ts): it never
  * shows as a day. A step dated today is the next one (« aujourd’hui »).
@@ -32,11 +30,6 @@ const utc = (date: string) => new Date(`${date.slice(0, 10)}T00:00:00Z`)
 const DAY = new Intl.DateTimeFormat('fr-FR', {
   day: 'numeric',
   month: 'long',
-  year: 'numeric',
-  timeZone: 'UTC',
-})
-const MONTH = new Intl.DateTimeFormat('fr-FR', {
-  month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
 })
@@ -67,11 +60,6 @@ export function dayLabel(date: string, passed = false): string {
   if (isDeadline(date)) return passed ? `fin ${year(date)}` : `d’ici fin ${year(date)}`
   // French writes the first of the month « 1er » (Intl doesn't).
   return DAY.format(utc(date)).replace(/^1 /, '1er ')
-}
-
-export function calendarPage(date: string): { band: string; big: string } {
-  if (isDeadline(date)) return { band: 'fin', big: year(date) }
-  return { band: MONTH.format(utc(date)), big: String(utc(date).getUTCDate()) }
 }
 
 export function timeline<M extends Dated>(

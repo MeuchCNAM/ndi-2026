@@ -11,11 +11,14 @@ import { cn } from '@/lib/utils'
 
 import { slideDecoration } from './slide-colors'
 
-/** Where the circle sits, in turn, so consecutive slides don't look the same. */
+/**
+ * Where the circle sits, in turn, so consecutive slides don't look the same.
+ * The dot keeps to the bottom edge, under the slide's padding, clear of text.
+ */
 const SPOTS = [
-  { circle: '-top-20 -right-24 size-64', dot: 'top-28 right-36', from: ['40%', '-40%'] },
-  { circle: '-bottom-24 -left-20 size-72', dot: 'bottom-12 left-56', from: ['-40%', '40%'] },
-  { circle: '-right-24 -bottom-28 size-64', dot: 'right-48 bottom-10', from: ['40%', '40%'] },
+  { circle: '-top-20 -right-24 size-64', dot: 'bottom-3 left-6', from: ['40%', '-40%'] },
+  { circle: '-bottom-24 -left-20 size-72', dot: 'bottom-3 left-60', from: ['-40%', '40%'] },
+  { circle: '-right-24 -bottom-28 size-64', dot: 'right-48 bottom-3', from: ['40%', '40%'] },
 ] as const
 
 export function SlideCircle({ color, index }: { color: Slide['color']; index: number }) {
@@ -31,12 +34,16 @@ export function SlideCircle({ color, index }: { color: Slide['color']; index: nu
         )}
         style={drift}
       />
-      <ColorDot
-        className={cn(
-          'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-250',
-          spot.dot,
-        )}
-      />
+      {/* Not on the first slide (it would read as the hint's bullet), nor on a
+          short screen, where the slide's content reaches the bottom edge. */}
+      {index === 0 ? null : (
+        <ColorDot
+          className={cn(
+            'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-250 short:hidden',
+            spot.dot,
+          )}
+        />
+      )}
     </>
   )
 }

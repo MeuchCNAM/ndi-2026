@@ -590,30 +590,7 @@
 }
 
 /*
- * The hook for a slide kind without a choreography of its own (the project
- * slide, #40): its direct children rise one after the other, 80ms apart.
- * Zero specificity (`:where`), so an animation a child sets itself wins.
+ * Short screens (#46): a story slide never scrolls, so on a phone under
+ * 700px tall (360×640, 375×667) spacing and type step down: `short:gap-3`.
  */
-@utility enter-children {
-  @media (prefers-reduced-motion: no-preference) {
-    :where(& > *) {
-      animation: var(--animate-rise);
-      animation-delay: calc(120ms + var(--enter-i, 0) * 80ms);
-    }
-    :where(& > :nth-child(2)) {
-      --enter-i: 1;
-    }
-    :where(& > :nth-child(3)) {
-      --enter-i: 2;
-    }
-    :where(& > :nth-child(4)) {
-      --enter-i: 3;
-    }
-    :where(& > :nth-child(5)) {
-      --enter-i: 4;
-    }
-    :where(& > :nth-child(n + 6)) {
-      --enter-i: 5;
-    }
-  }
-}
+@custom-variant short (@media (max-height: 700px));

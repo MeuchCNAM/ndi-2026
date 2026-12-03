@@ -1,44 +1,60 @@
-// A project to follow (2026 → 2046, #40): what, who, where, its steps on a
-// timeline with the next one as a calendar tile, and « Suivre ce projet » (#7).
+// A project to follow (2026 → 2046, #40, #46): what, who, where, its steps
+// on a timeline with the next one highlighted, and « Suivre ce projet » (#7).
+// Fits one screen (#46): on a short phone the title shrinks, who keeps to two
+// lines and where to one (screen readers still get them whole).
+// Entrance (#41): the chip pops, the name arrives word by word, the facts
+// rise, the steps rise one after the other down the rail, then the button.
 import { MapPin, Users } from 'lucide-react'
 
 import { Chip } from '@/components/ui/chip'
 import { ColorDot } from '@/components/ui/color-dot'
 import type { Project, Slide } from '@/content/types'
 
+import { afterWords, delay, START } from '../motion/delay'
+import { Words } from '../motion/words'
 import { FollowButton } from './follow-button'
 import { ProjectTimeline } from './project-timeline'
 
 type ProjectSlideProps = { project: Project; color: Slide['color'] }
 
 export function ProjectSlide({ project, color }: ProjectSlideProps) {
+  const after = afterWords(project.name, START + 80)
   return (
     <>
-      <Chip className="self-start">
+      <Chip className="self-start motion-safe:animate-pop" style={delay(START)}>
         <ColorDot />
         Projet à suivre
       </Chip>
-      <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance motion-safe:animate-bounce-in">
-        {project.name}
+      <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
+        <Words text={project.name} at={START + 80} />
       </h2>
-      <dl className="flex flex-col gap-2 text-base/snug font-semibold">
+      <dl
+        className="flex flex-col gap-1.5 text-base/snug font-semibold motion-safe:animate-rise short:text-sm/snug"
+        style={delay(after)}
+      >
         <div className="flex gap-2">
           <dt className="pt-0.5">
-            <Users aria-hidden className="size-5" />
+            <Users aria-hidden className="size-5 short:size-4" />
             <span className="sr-only">Qui</span>
           </dt>
-          <dd>{project.who}</dd>
+          <dd className="short:line-clamp-2">{project.who}</dd>
         </div>
         <div className="flex gap-2">
           <dt className="pt-0.5">
-            <MapPin aria-hidden className="size-5" />
+            <MapPin aria-hidden className="size-5 short:size-4" />
             <span className="sr-only">Où</span>
           </dt>
-          <dd>{project.where}</dd>
+          <dd className="short:line-clamp-1">{project.where}</dd>
         </div>
       </dl>
-      <ProjectTimeline milestones={project.milestones} onHighlight={color === 'lime'} />
-      <FollowButton projectId={project.id} />
+      <ProjectTimeline
+        milestones={project.milestones}
+        onHighlight={color === 'lime'}
+        at={after + 50}
+      />
+      <div className="motion-safe:animate-rise" style={delay(after + 220)}>
+        <FollowButton projectId={project.id} />
+      </div>
     </>
   )
 }

@@ -112,6 +112,31 @@ test('fits a narrow phone without horizontal scrolling', async ({ page }) => {
   }
 })
 
+// A story slide never scrolls (#46): every slide fits, from a small phone to a desktop.
+for (const [width, height] of [
+  [360, 640],
+  [375, 667],
+  [390, 844],
+  [430, 932],
+  [1440, 900],
+]) {
+  test(`every slide fits one screen at ${width}×${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    const area = page.getByTestId('slide-area')
+    for (let n = 1; n <= count; n++) {
+      await expect(position(page)).toHaveText(`Page ${n} sur ${count}`)
+      // The area doesn't overflow, and neither does the slide inside it (its padding included).
+      const [scroll, client, slide, slideClient] = await area.evaluate((el) => {
+        const view = el.querySelector('[data-kind]')!
+        return [el.scrollHeight, el.clientHeight, view.scrollHeight, view.clientHeight]
+      })
+      expect(scroll, `slide ${n}`).toBe(client)
+      expect(slide, `slide ${n}, inside`).toBe(slideClient)
+      await page.keyboard.press('ArrowRight')
+    }
+  })
+}
+
 test('follows a project from its slide, and keeps it after a reload', async ({ page }) => {
   const first = wrap.slides.findIndex((slide) => slide.kind === 'project')
   const slide = wrap.slides[first]

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { calendarPage, countdown, dayLabel, timeline } from './timeline'
+import { countdown, dayLabel, timeline } from './timeline'
 
 const TODAY = '2026-12-03'
 const m = (date: string) => ({ id: date, date })
@@ -45,17 +45,6 @@ describe('dayLabel', () => {
   it('shows a deadline as its year', () => {
     expect(dayLabel('2030-12-31')).toBe('d’ici fin 2030')
     expect(dayLabel('2025-12-31', true)).toBe('fin 2025')
-  })
-})
-
-describe('calendarPage', () => {
-  it('has the short month and year on the band, the day big', () => {
-    expect(calendarPage('2027-01-11')).toEqual({ band: 'janv. 2027', big: '11' })
-    expect(calendarPage('2026-05-01')).toEqual({ band: 'mai 2026', big: '1' })
-  })
-
-  it('shows the year big for a deadline', () => {
-    expect(calendarPage('2030-12-31')).toEqual({ band: 'fin', big: '2030' })
   })
 })
 
