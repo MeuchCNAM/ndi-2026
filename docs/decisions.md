@@ -227,7 +227,7 @@ _Built in #37:_ roles in `app/globals.css`, each with its WCAG ratio:
 ring), `on-ink` #fdfaff, `paper` #fffafc, `line` #8676c0 (borders, 3.58:1
 on the ground), muted text #5a5080 (5.86:1 on raised); accents `pink`
 #ffc4dc, `blue` #bcd6ff, `pop` #f7a8d0 (the highlight: the main button, the
-current nav item, ticks), `lilac` #d8caff; eight theme pastels spread in
+current nav item; ticks are ink discs), `lilac` #d8caff; eight theme pastels spread in
 lightness as well as hue (relative luminance .32 to .79) so none reads as
 another, ink on each 5.33:1 to 12.01:1. Every colour block takes the ink;
 nothing takes white text. **The `pop` pink is a fill behind ink, never a

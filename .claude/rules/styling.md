@@ -28,7 +28,7 @@ Tailwind v4 utilities only. **All design values live in `app/globals.css`.**
 - Every colour block takes the ink (`text-<colour>-foreground`), never white
   text; ratios sit next to each token in `globals.css`. Text reaches 4.5:1
   (body text 7:1 where it can), lines and focus rings 3:1.
-- `pop` is a fill behind ink (the main button, the current item, a tick),
+- `pop` is a fill behind ink (the main button, the current nav item),
   never a ring, a border or text on the light ground (1.68:1). As text, only
   on an ink block.
 - Focus rings are the ink, at full strength (`focus-ring`, or `outline-2
