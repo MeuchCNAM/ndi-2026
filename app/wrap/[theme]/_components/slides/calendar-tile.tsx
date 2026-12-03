@@ -14,11 +14,11 @@ export function CalendarTile({ date, onHighlight }: CalendarTileProps) {
     <div aria-hidden className="relative w-26 shrink-0 motion-safe:animate-bounce-in">
       <div
         className={cn(
-          'flex flex-col overflow-hidden rounded-card border-3 border-night text-night',
-          onHighlight ? 'bg-cream' : 'bg-lime',
+          'flex flex-col overflow-hidden rounded-card border-3 border-ink text-ink',
+          onHighlight ? 'bg-paper' : 'bg-pop',
         )}
       >
-        <span className="bg-night px-1 pt-2.5 pb-1 text-center text-sm font-bold whitespace-nowrap text-cream">
+        <span className="bg-ink px-1 pt-2.5 pb-1 text-center text-sm font-bold whitespace-nowrap text-on-ink">
           {band}
         </span>
         <span
@@ -30,8 +30,8 @@ export function CalendarTile({ date, onHighlight }: CalendarTileProps) {
           {big}
         </span>
       </div>
-      <span className="absolute -top-2 left-5 h-4 w-2.5 rounded-full border-2 border-night bg-cream" />
-      <span className="absolute -top-2 right-5 h-4 w-2.5 rounded-full border-2 border-night bg-cream" />
+      <span className="absolute -top-2 left-5 h-4 w-2.5 rounded-full border-2 border-ink bg-paper" />
+      <span className="absolute -top-2 right-5 h-4 w-2.5 rounded-full border-2 border-ink bg-paper" />
     </div>
   )
 }

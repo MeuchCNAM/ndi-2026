@@ -32,7 +32,7 @@ function Stop({ item }: { item: Item }) {
     )
   }
   if (item.state === 'passed')
-    return <Tick label="Étape franchie" className="size-8 bg-night text-cream" />
+    return <Tick label="Étape franchie" className="size-8 bg-ink text-on-ink" />
   return (
     <span className="size-8 shrink-0 rounded-full border-4 border-current">
       <span className="sr-only">À venir</span>
@@ -56,7 +56,7 @@ function NextStep({
         <p className="text-sm font-bold">Prochaine étape</p>
         <p className="text-lg/snug font-bold text-balance">{milestone.label}</p>
         <p className="sr-only">{dayLabel(milestone.date)}</p>
-        <Chip variant="solid" className="bg-night text-cream">
+        <Chip variant="solid" className="bg-ink text-on-ink">
           {countdown(milestone.date, today)}
         </Chip>
       </div>
