@@ -15,6 +15,10 @@
     {
       "file": "components/ui/**",
       "exports": ["*"]
+    },
+    {
+      "file": "app/**/route.{ts,tsx}",
+      "exports": ["generateStaticParams"]
     }
   ],
   "ignoreDependencies": ["@tailwindcss/turbopack"]
