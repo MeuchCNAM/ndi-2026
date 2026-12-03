@@ -351,6 +351,9 @@
    * gone (its only state that moves to hidden); the future comes in. */
   --animate-pass: pass 0.8s var(--ease-settle) both;
   --animate-in-right: in-right 0.6s var(--ease-bounce) both;
+  /* The ending card (#41): slapped down like a sticker; « Ça marche. » stamped. */
+  --animate-slap: slap 0.8s var(--ease-bounce) both;
+  --animate-stamp: stamp 0.6s var(--ease-bounce) both;
 
   @keyframes rise {
     from {
@@ -419,6 +422,18 @@
     100% {
       opacity: 0;
       transform: translateX(-100%);
+    }
+  }
+  @keyframes slap {
+    from {
+      opacity: 0;
+      transform: translateY(3rem) rotate(-10deg) scale(1.08);
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.8);
     }
   }
   @keyframes in-right {

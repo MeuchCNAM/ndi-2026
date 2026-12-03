@@ -19,11 +19,12 @@ import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'r
 import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
+import type { WrittenWrap } from './card-content'
 import { Backdrop, type Origin } from './motion/backdrop'
 import { buzz, finishEntrance, isWipe } from './motion/entrance'
 import { PlayerHeader } from './player-header'
 import { SlideCircle } from './slide-circle'
-import { slideBlock } from './slide-colors'
+import { slideBlock, slideToken } from './slide-colors'
 import { SlideView } from './slide-view'
 import { TapZones } from './tap-zones'
 
@@ -32,7 +33,9 @@ type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
 /** The keyboard and the tap-zone buttons turn the page from the side they point to. */
 const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0%', y: '50%' } }
 
-export function Player({ wrap }: { wrap: Wrap }) {
+type PlayerProps = { wrap: Wrap; written: readonly WrittenWrap[] }
+
+export function Player({ wrap, written }: PlayerProps) {
   const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
   const root = useRef<HTMLDivElement>(null)
   const wentBack = useRef(false)
@@ -48,6 +51,19 @@ export function Player({ wrap }: { wrap: Wrap }) {
     setNav({ index: next, from: slide.color, origin })
     buzz()
   }
+
+  // On a desktop, the blurred sides around the column (#47, app-frame.tsx)
+  // take the slide's colour and crossfade with it; back to the blobs on close.
+  const tint = slideToken(slide.color, wrap.theme)
+  useEffect(() => {
+    document.documentElement.style.setProperty('--backdrop', tint)
+  }, [tint])
+  useEffect(
+    () => () => {
+      document.documentElement.style.removeProperty('--backdrop')
+    },
+    [],
+  )
 
   // Back: the slide is there at once; only the colour still grows from the tap.
   useLayoutEffect(() => {
@@ -110,7 +126,7 @@ export function Player({ wrap }: { wrap: Wrap }) {
             <p className="sr-only">
               Page {index + 1} sur {count}
             </p>
-            <SlideView key={index} slide={slide} wrap={wrap} index={index} />
+            <SlideView key={index} slide={slide} wrap={wrap} index={index} written={written} />
           </div>
         </div>
         <TapZones

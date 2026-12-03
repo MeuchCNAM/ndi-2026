@@ -21,5 +21,9 @@ export default async function WrapPage({ params }: PageProps<'/wrap/[theme]'>) {
   const wrap = getWrap((await params).theme)
   if (!wrap) notFound()
 
-  return <Player wrap={wrap} />
+  // For « Wrap suivant » (#8): every written wrap, in catalogue order.
+  const written = catalogue
+    .filter((entry) => entry.wrap)
+    .map((entry) => ({ id: entry.theme.id, name: entry.theme.name }))
+  return <Player wrap={wrap} written={written} />
 }

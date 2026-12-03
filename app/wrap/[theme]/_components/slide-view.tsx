@@ -12,12 +12,13 @@ import { cn } from '@/lib/utils'
 
 import { FigureSlide } from './slides/figure-slide'
 import { ProjectSlide } from './slides/project-slide'
+import type { WrittenWrap } from './card-content'
 import { RecapSlide } from './slides/recap-slide'
 import { RemainsSlide } from './slides/remains-slide'
 import { SwitchSlide } from './slides/switch-slide'
 import { TextSlide } from './slides/text-slide'
 
-function SlideContent({ slide, wrap }: { slide: Slide; wrap: Wrap }) {
+function SlideContent({ slide, wrap, written }: Omit<SlideViewProps, 'index'>) {
   switch (slide.kind) {
     case 'figure':
       return <FigureSlide slide={slide} />
@@ -33,13 +34,13 @@ function SlideContent({ slide, wrap }: { slide: Slide; wrap: Wrap }) {
     case 'remains':
       return <RemainsSlide slide={slide} />
     case 'recap':
-      return <RecapSlide slide={slide} />
+      return <RecapSlide slide={slide} wrap={wrap} written={written} />
   }
 }
 
-type SlideViewProps = { slide: Slide; wrap: Wrap; index: number }
+type SlideViewProps = { slide: Slide; wrap: Wrap; index: number; written: readonly WrittenWrap[] }
 
-export function SlideView({ slide, wrap, index }: SlideViewProps) {
+export function SlideView({ slide, wrap, index, written }: SlideViewProps) {
   return (
     <div
       data-kind={slide.kind}
@@ -49,7 +50,7 @@ export function SlideView({ slide, wrap, index }: SlideViewProps) {
         index === 0 ? 'pb-16' : 'pb-6 short:pb-4',
       )}
     >
-      <SlideContent slide={slide} wrap={wrap} />
+      <SlideContent slide={slide} wrap={wrap} written={written} />
       {index === 0 ? (
         // Screen readers get the named buttons instead. Worded for the pointer
         // in hand: a mouse doesn't « touch », a finger has no arrow key.
