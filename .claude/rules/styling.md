@@ -18,13 +18,20 @@ Tailwind v4 utilities only. **All design values live in `app/globals.css`.**
   needs a colour that has no token, add one to `app/globals.css` on `:root`,
   then map it in `@theme inline` (`--color-<name>: var(--<name>)`). Then it
   is `bg-<name>` everywhere.
-- One theme (D-011): the night-blue background, coral, bright blue, lime,
-  lavender, and a colour per app theme (`bg-theme-oceans`…). No light/dark
-  variants, no gradients, no shadows for depth: flat blocks, borders, round
-  shapes.
-- Text on every colour block reaches 4.5:1 (body text 7:1 where it can).
-  When a colour is too light for white text, use the night blue on it.
-- Focus rings at full strength (`ring-2 ring-ring` or `outline-2
+- One theme, Aube pastel (D-015, replacing D-011's palette): the light
+  `ground`, `raised` surfaces, the deep-plum `ink` for all text, `pink`,
+  `blue`, `lilac`, the `pop` pink highlight, and a pastel per app theme
+  (`bg-theme-oceans`…). New code uses these role names; D-011's names
+  (`night`, `cream`, `coral`, `lime`, `lavender`) still work as aliases. No
+  light/dark variants, no gradients, no shadows for depth: flat blocks,
+  borders, round shapes.
+- Every colour block takes the ink (`text-<colour>-foreground`), never white
+  text; ratios sit next to each token in `globals.css`. Text reaches 4.5:1
+  (body text 7:1 where it can), lines and focus rings 3:1.
+- `pop` is a fill behind ink (the main button, the current nav item),
+  never a ring, a border or text on the light ground (1.68:1). As text, only
+  on an ink block.
+- Focus rings are the ink, at full strength (`focus-ring`, or `outline-2
   outline-ring`), never a faded `ring-ring/50`: it drops under 3:1.
 
 ## Layout

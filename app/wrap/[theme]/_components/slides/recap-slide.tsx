@@ -1,4 +1,4 @@
-// The last slide: the wrap in 3 figures, each on a night-blue block.
+// The last slide: the wrap in 3 figures, each on an ink block.
 import type { SlideOf } from './types'
 
 export function RecapSlide({ slide }: { slide: SlideOf<'recap'> }) {

@@ -23,7 +23,7 @@ recipe. **Prefer adding a file to growing one.**
 ## Stack
 
 Next.js 16 (App Router, React 19, Cache Components on), TypeScript strict,
-Tailwind v4 + shadcn/ui (Radix, `nova`), one night-blue theme (D-011), lucide
+Tailwind v4 + shadcn/ui (Radix, `nova`), one light pastel theme (D-011, D-015), lucide
 icons. oxlint + oxfmt, fallow (unused code), Vitest, Playwright.
 
 ## Layout

@@ -1,6 +1,6 @@
 // One theme of the chooser: a big chip that toggles (aria-pressed). Chosen,
 // it fills with the theme's colour and wears a tick; not chosen, it stays on
-// the night blue with the colour as a dot, so the two states differ by far
+// the raised surface with the colour as a dot, so the two states differ by far
 // more than a tick.
 import { Chip } from '@/components/ui/chip'
 import { Tick } from '@/components/ui/tick'
@@ -27,7 +27,7 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
         'relative min-h-14 w-full tap gap-2 py-2 pr-2 pl-1.5 text-base whitespace-normal transition-[transform,background-color,border-color,color] [@media(max-height:760px)]:min-h-12',
         pressed
           ? colors.block
-          : 'border-border bg-night-raised text-cream hover:border-muted-foreground active:border-cream',
+          : 'border-border bg-card text-card-foreground hover:border-muted-foreground active:border-foreground',
       )}
     >
       <button type="button" aria-pressed={pressed} onClick={() => onToggle(theme.id)}>
@@ -35,14 +35,14 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
           aria-hidden
           className={cn(
             'flex size-8 shrink-0 items-center justify-center rounded-full text-lg',
-            pressed ? 'bg-night/15' : colors.dot,
+            pressed ? 'bg-paper/50' : colors.dot,
           )}
         >
           {theme.emoji}
         </span>
         <span className="min-w-0 text-left leading-tight hyphens-auto">{theme.name}</span>
         {pressed ? (
-          <Tick className="absolute -top-2 -right-1 size-7 border-2 border-cream bg-night text-cream motion-safe:animate-bounce-in" />
+          <Tick className="absolute -top-2 -right-1 size-7 border-2 border-on-ink motion-safe:animate-bounce-in" />
         ) : null}
       </button>
     </Chip>

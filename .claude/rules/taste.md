@@ -11,7 +11,7 @@ Every UI or content change loads the skill `design-taste-frontend`
 (`.claude/skills/design-taste-frontend/`) and applies its taste to our
 screens. It was written for marketing websites; this app is a full-screen
 story player in a phone column, so only part of it applies. **The subject
-(`docs/subject.md`) and D-011 win every clash.**
+(`docs/subject.md`) and D-011 (with D-015, the team's palette) win every clash.**
 
 ## Apply (read these references)
 
@@ -36,7 +36,7 @@ story player in a phone column, so only part of it applies. **The subject
 
 | The skill says                                                                         | Here                                                                                                                   |
 | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Never violet or lavender                                                               | Lavender is one of the subject's five colours (D-011): keep it                                                         |
+| Never violet or lavender                                                               | The lavender family stays, as `lilac` and the lilac ground of Aube pastel (D-015)                                      |
 | No bounce, no overshoot                                                                | Wrapped entrances bounce (« qui rebondissent »), `motion-safe:` only                                                   |
 | No strip of figures                                                                    | The recap is 3 figures (subject); a figure slide is one huge number                                                    |
 | No questions as headlines, no "Learn more"                                             | « Qu’est-ce qui te fait vibrer ? », « Et maintenant ? », « En savoir plus » are the subject's words                    |

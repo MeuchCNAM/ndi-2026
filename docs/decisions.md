@@ -17,10 +17,11 @@ needs.
 | D-008 | GitHub issues for the work, PRs that merge themselves when CI passes; no GitHub Project                             | agreed   |
 | D-009 | No backend: preferences, saved projects, streak and seen milestones in localStorage, behind one typed store         | agreed   |
 | D-010 | Content is typed data in `content/`, one folder per theme; the editorial rule is a unit test                        | agreed   |
-| D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | agreed   |
+| D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | amended  |
 | D-012 | Hosting for the demo URL                                                                                            | open     |
 | D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
 | D-014 | The design-taste-frontend skill guides every UI and copy change, in scope: our subject wins, its scripts removed    | agreed   |
+| D-015 | Aube pastel palette: a light lilac ground, plum ink, pastel blocks; replaces D-011's night-blue palette             | agreed   |
 
 ---
 
@@ -135,7 +136,10 @@ non-breaking spaces).
 
 ### D-011 Cute-alism, one theme
 
-**Agreed 2026-12-03.** Replaces "both themes are first-class" in the
+**Agreed 2026-12-03. Its palette is replaced by D-015** (the night blue,
+coral, lime and their ratios below are history); the rest holds: one theme,
+a colour per app theme, Fraunces + Geist, flat blocks, the phone column,
+bouncing entrances, `on-color`. Replaces "both themes are first-class" in the
 styling rules: the subject's palette is a night-blue background with
 coral, bright blue, lime green and lavender, so there is one theme and no
 light/dark switch. Each app theme (Océans, Énergie…) has a colour token
@@ -206,3 +210,31 @@ tailwind-merge drops as a text colour) and `rounded-card` (the one radius
 of cards and panels; controls are `rounded-full`). `Button` and `Chip`
 already carry them. Buttons are a verb and what you get (« Lancer le
 wrap », « Enregistrer mes thèmes »); no text under 14px.
+
+### D-015 Aube pastel palette
+
+**Agreed 2026-12-03.** Replaces D-011's palette, and **departs from the
+subject's** (night-blue background, coral, bright blue, lime, lavender) by
+the team's choice: on the design canvas the team picked « Aube pastel », a
+soft blue → lilac → pink palette on a light ground, as calmer and closer to
+the anti-eco-anxiety intent than a night-blue screen with neon accents.
+Everything else in D-011 stands (one theme, no light/dark switch, a colour
+per app theme, flat blocks, the phone column). If a jury reads the subject's
+palette as a requirement, this is the entry to revisit.
+_Built in #37:_ roles in `app/globals.css`, each with its WCAG ratio:
+`ground` #f7f3ff (the page), `raised` #ebe3ff (cards, nav, unchosen chips),
+`ink` #2a1f4d (deep plum: all text, ink blocks and buttons, every focus
+ring), `on-ink` #fdfaff, `paper` #fffafc, `line` #8676c0 (borders, 3.58:1
+on the ground), muted text #5a5080 (5.86:1 on raised); accents `pink`
+#ffc4dc, `blue` #bcd6ff, `pop` #f7a8d0 (the highlight: the main button, the
+current nav item; ticks are ink discs), `lilac` #d8caff; eight theme pastels spread in
+lightness as well as hue (relative luminance .32 to .79) so none reads as
+another, ink on each 5.33:1 to 12.01:1. Every colour block takes the ink;
+nothing takes white text. **The `pop` pink is a fill behind ink, never a
+focus ring, a border or text on the light ground** (1.68:1 there); as text
+it only goes on ink (8.18:1). Focus rings are the ink everywhere (`--ring`),
+≥ 5.33:1 on every block, so `on-color` is now a no-op kept for the hook.
+D-011's token names still work as aliases (`night` → ink, `night-raised` →
+raised, `cream` → on-ink, `coral` → pink, `lime` → pop, `lavender` → lilac),
+so screens built on them keep their meaning; new code uses the role names.
+Renaming the old ones away can come later.

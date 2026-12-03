@@ -1,5 +1,5 @@
 // The app's frame (D-011): a phone-width column (30rem), full width on a
-// phone, centred on the night-blue page on larger screens, where frank
+// phone, centred on the pastel ground on larger screens, where frank
 // borders make it read as a deliberate screen rather than a stranded strip.
 import { cn } from '@/lib/utils'
 
