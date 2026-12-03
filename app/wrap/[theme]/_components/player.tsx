@@ -4,8 +4,8 @@
 // rest forward), arrow keys, a segmented progress bar. No auto-advance
 // timer: people read the figures, and a timer fails WCAG 2.2.1.
 //
-// Taps: the slide area handles them itself (by where the tap lands), so it
-// can also scroll when a slide is taller than a short phone. A tap on a link
+// Taps: the slide area handles them itself (by where the tap lands). It
+// never scrolls (#46): every slide fits one screen, as a story does. A tap on a link
 // or button inside a slide (« En savoir plus », « Suivre », « Partager »)
 // is that control's, not a page turn: slide renderers just render buttons.
 // The named tap-zone buttons under it are for the keyboard and screen readers.
@@ -35,7 +35,6 @@ const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0
 export function Player({ wrap }: { wrap: Wrap }) {
   const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
   const root = useRef<HTMLDivElement>(null)
-  const scroller = useRef<HTMLDivElement>(null)
   const wentBack = useRef(false)
   const count = wrap.slides.length
   const { index } = nav
@@ -71,11 +70,6 @@ export function Player({ wrap }: { wrap: Wrap }) {
     return () => window.removeEventListener('keydown', onKeyDown)
   })
 
-  // A long slide scrolled to its end: the next one starts at its top.
-  useEffect(() => {
-    scroller.current?.scrollTo({ top: 0 })
-  }, [index])
-
   function onTap(event: MouseEvent<HTMLDivElement>) {
     if (event.target instanceof Element && event.target.closest('a, button')) return
     const { left, width } = event.currentTarget.getBoundingClientRect()
@@ -108,9 +102,9 @@ export function Player({ wrap }: { wrap: Wrap }) {
       <main className="relative flex min-h-0 flex-1 flex-col">
         {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
         <div
-          ref={scroller}
+          data-testid="slide-area"
           onClick={onTap}
-          className="relative z-10 flex flex-1 cursor-pointer touch-manipulation flex-col overflow-y-auto overscroll-contain"
+          className="relative z-10 flex flex-1 cursor-pointer touch-manipulation flex-col overflow-hidden"
         >
           <div aria-live="polite" className="flex flex-1 flex-col">
             <p className="sr-only">

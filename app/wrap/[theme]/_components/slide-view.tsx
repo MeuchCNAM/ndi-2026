@@ -2,9 +2,9 @@
 // the first slide) and the switch to its renderer, one file per kind in slides/.
 // A new kind, or a new control on one kind, is one file, not a change here.
 //
-// Motion (#41): each renderer stages its own entrance (motion/). A kind
-// without one (the project slide, #40) gets `enter-children`: its direct
-// children rise one after the other. `data-kind` names the kind for styling.
+// Motion (#41): each renderer stages its own entrance (motion/).
+// One screen (#46): a slide never scrolls; each kind sizes itself to fit
+// from 360×640 up (the `short` variant, dvh clamps), never by scrolling.
 import { ArrowRight } from 'lucide-react'
 
 import type { Slide, Wrap } from '@/content/types'
@@ -44,10 +44,9 @@ export function SlideView({ slide, wrap, index }: SlideViewProps) {
     <div
       data-kind={slide.kind}
       className={cn(
-        'relative flex shrink-0 grow flex-col justify-center gap-5 px-6 pt-2 [@media(max-height:700px)]:gap-3',
-        slide.kind === 'project' && 'enter-children',
+        'relative flex min-h-0 grow flex-col justify-center gap-5 px-6 pt-2 short:gap-3',
         // Room for the hint on the first slide only: short phones need the rest.
-        index === 0 ? 'pb-16' : 'pb-6',
+        index === 0 ? 'pb-16' : 'pb-6 short:pb-4',
       )}
     >
       <SlideContent slide={slide} wrap={wrap} />
