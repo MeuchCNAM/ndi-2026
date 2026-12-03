@@ -9,7 +9,9 @@ type SourceLineProps = { sources: readonly Source[]; className?: string }
 export function SourceLine({ sources, className }: SourceLineProps) {
   const [first, ...rest] = sources
   if (!first) return null
-  const more = rest.length === 0 ? '' : ` et ${rest.length} autre${rest.length > 1 ? 's' : ''}`
+  // In brackets, not « et »: a publisher can hold an « et » itself
+  // (« UICN et PNUE-WCMC, 2026 (+ 1 autre) »).
+  const more = rest.length === 0 ? '' : ` (+ ${rest.length} autre${rest.length > 1 ? 's' : ''})`
 
   return (
     <p className={cn('text-sm font-medium', className)}>

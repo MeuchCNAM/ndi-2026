@@ -18,7 +18,7 @@ export function PlayerHeader({ title, index, count }: PlayerHeaderProps) {
             key={i}
             data-testid="progress-segment"
             data-done={i <= index}
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-current/50"
+            className="h-1.5 flex-1 overflow-hidden rounded-full bg-current/30"
           >
             <span
               className={cn(

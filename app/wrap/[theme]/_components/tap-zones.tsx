@@ -15,7 +15,7 @@ type TapZonesProps = {
 }
 
 const zone =
-  'group flex touch-manipulation items-center px-0.5 outline-none select-none aria-disabled:cursor-default'
+  'group flex touch-manipulation items-center px-2 outline-none select-none aria-disabled:cursor-default'
 
 // Shown on keyboard focus only, at once (no fade), and carrying the focus
 // ring: a ring round the whole zone would cut through the text. On a phone
