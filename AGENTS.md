@@ -23,7 +23,7 @@ recipe. **Prefer adding a file to growing one.**
 ## Stack
 
 Next.js 16 (App Router, React 19, Cache Components on), TypeScript strict,
-Tailwind v4 + shadcn/ui (Radix, `nova`), next-themes (light/dark), lucide
+Tailwind v4 + shadcn/ui (Radix, `nova`), one night-blue theme (D-011), lucide
 icons. oxlint + oxfmt, fallow (unused code), Vitest, Playwright.
 
 ## Layout
@@ -38,13 +38,15 @@ app/
     _sections/           # one file per page section (or a folder if it needs several)
     _components/         # pieces shared by several sections of this page only
     _content/            # static content for this page, one file per section
+content/                 # the wraps: typed data, one file per theme, + the editorial test (D-010)
 components/
   ui/                    # primitives: shadcn-generated + our own
   layout/                # page structure (container, header, footer)
   sections/              # sections used by more than one page
   theme/                 # theme provider + toggle
 hooks/                   # client hooks
-lib/                     # framework-free code (cn, game rules, validation…)
+lib/                     # framework-free code (cn, dates, wrap of the day…)
+  storage/               # the one owner of localStorage (D-009)
   server/                # server-only code (data, storage): import 'server-only'
 public/                  # static files, images under public/img/<section>/
 e2e/                     # Playwright specs (behaviour and accessibility)
@@ -124,7 +126,8 @@ pnpm ui:add <component>   # shadcn add, with the cn import fixed for our lint
 Git hooks (lefthook, installed by `pnpm install`): commitlint checks every
 commit message; oxlint + oxfmt fix staged files on commit; typecheck, unit
 tests and fallow run on push. CI (`.github/workflows/`, D-007) runs it all
-again plus the production build and Playwright: a PR merges only when its
+again plus the production build (not Playwright: run it yourself, D-013):
+a PR merges only when its
 `CI passed` check is green. Don't bypass them
 (`--no-verify` and `LEFTHOOK=0` are denied, D-004); fix what they report. A
 suppression (`oxlint-disable-next-line`) names the rule and says why after
@@ -134,13 +137,14 @@ suppression (`oxlint-disable-next-line`) names the rule and says why after
 
 1. `pnpm check` passes (a Stop hook runs typecheck + lint for you; the commit
    hook formats and fixes what it can, and blocks on the rest).
-2. UI changes are looked at in a browser at phone (390), tablet (1024) and
-   desktop (1440) widths, light and dark: the `visual-check` subagent does it
+2. UI changes are looked at in a browser at phone (390) and desktop (1440)
+   widths (D-011: one theme, a phone-width column): the `visual-check` subagent does it
    with the Playwright MCP server (headless). The `ux-review` subagent then
    reviews it. Apply its musts and in-scope shoulds without asking, then run
    it once more (once only). Out-of-scope items become issues.
 3. The main user flow, and any behaviour a challenge is judged on, has a
-   Playwright spec in `e2e/`.
+   Playwright spec in `e2e/`, and `pnpm test:e2e` passes locally before the
+   PR when the change touches a flow: CI doesn't run it (D-013).
 4. `pnpm build` still passes when the change touches routing, data, config
    or dependencies: the demo runs the production build.
 

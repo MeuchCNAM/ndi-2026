@@ -15,19 +15,24 @@ Tailwind v4 utilities only. **All design values live in `app/globals.css`.**
   `text-primary-foreground`, `bg-secondary`, `bg-accent`, `bg-destructive`,
   `border-border`, `ring-ring`, `chart-1…5`.
 - Never hex/rgb/oklch in a class (`bg-[#fff]` fails lint). If the design
-  needs a colour that has no token, add one to `app/globals.css`: light value
-  on `:root`, dark override in `.dark`, then map it in `@theme inline`
-  (`--color-<name>: var(--<name>)`). Then it is `bg-<name>` everywhere.
-- Both themes are first-class: every screen is checked in light and dark.
+  needs a colour that has no token, add one to `app/globals.css` on `:root`,
+  then map it in `@theme inline` (`--color-<name>: var(--<name>)`). Then it
+  is `bg-<name>` everywhere.
+- One theme (D-011): the night-blue background, coral, bright blue, lime,
+  lavender, and a colour per app theme (`bg-theme-oceans`…). No light/dark
+  variants, no gradients, no shadows for depth: flat blocks, borders, round
+  shapes.
+- Text on every colour block reaches 4.5:1 (body text 7:1 where it can).
+  When a colour is too light for white text, use the night blue on it.
 - Focus rings at full strength (`ring-2 ring-ring` or `outline-2
-  outline-ring`), never a faded `ring-ring/50`: under 3:1 on light
-  backgrounds.
+  outline-ring`), never a faded `ring-ring/50`: it drops under 3:1.
 
 ## Layout
 
-Mobile-first: write the phone layout first, then add `sm:`/`md:`/`lg:`
-overrides (Tailwind's default breakpoints). Check at 390, 1024 and 1440
-wide. One-off widths (`min-[560px]:`) sparingly.
+Mobile-first, and the app is a phone-width column (max 30rem) centred on
+larger screens (D-011): design for 360–430 wide, one hand, thumb reach.
+Touch targets at least 44×44px. Check at 390 and 1440 wide (the column must
+look intentional, not stranded).
 
 ## Typography
 

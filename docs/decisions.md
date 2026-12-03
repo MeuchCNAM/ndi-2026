@@ -5,16 +5,21 @@ contract: when the night shows a better way, add an entry that supersedes the
 old one, so the history stays readable. Only decide what the current task
 needs.
 
-| ID    | Decision                                                                                                  | Status   |
-| ----- | --------------------------------------------------------------------------------------------------------- | -------- |
-| D-001 | One Next.js app at the repo root; no separate backend unless the subject needs one                        | agreed   |
-| D-002 | Agent-driven workflow: backlog tasks, one worktree and branch per task, squash-merged (replaced by D-008) | replaced |
-| D-003 | Structure enforced by lint (file and component size, tokens only, import direction)                       | agreed   |
-| D-004 | Agent guardrails are deny rules plus lint and git hooks, not PreToolUse hooks                             | agreed   |
-| D-005 | UI copy in French                                                                                         | agreed   |
-| D-006 | Local only for now: no remote, CI or hosting until a deliverable needs one (replaced by D-008)            | replaced |
-| D-007 | GitHub Actions CI: `pnpm check`, commit messages, production build and Playwright                         | agreed   |
-| D-008 | GitHub issues for the work, PRs that merge themselves when CI passes; no GitHub Project                   | agreed   |
+| ID    | Decision                                                                                                            | Status   |
+| ----- | ------------------------------------------------------------------------------------------------------------------- | -------- |
+| D-001 | One Next.js app at the repo root; no separate backend unless the subject needs one                                  | agreed   |
+| D-002 | Agent-driven workflow: backlog tasks, one worktree and branch per task, squash-merged (replaced by D-008)           | replaced |
+| D-003 | Structure enforced by lint (file and component size, tokens only, import direction)                                 | agreed   |
+| D-004 | Agent guardrails are deny rules plus lint and git hooks, not PreToolUse hooks                                       | agreed   |
+| D-005 | UI copy in French                                                                                                   | agreed   |
+| D-006 | Local only for now: no remote, CI or hosting until a deliverable needs one (replaced by D-008)                      | replaced |
+| D-007 | GitHub Actions CI: `pnpm check`, commit messages, production build (Playwright dropped by D-013)                    | agreed   |
+| D-008 | GitHub issues for the work, PRs that merge themselves when CI passes; no GitHub Project                             | agreed   |
+| D-009 | No backend: preferences, saved projects, streak and seen milestones in localStorage, behind one typed store         | agreed   |
+| D-010 | Content is typed data in `content/`, one file per theme; the editorial rule is a unit test                          | agreed   |
+| D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | agreed   |
+| D-012 | Hosting for the demo URL                                                                                            | open     |
+| D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
 
 ---
 
@@ -66,6 +71,7 @@ push is checked (amends D-006 for CI; hosting is still open). Two parallel
 jobs: `static` (what `pnpm check` runs, the commit messages pushed, and
 fallow's audit on PRs) and `e2e` (`pnpm build`, then Playwright against
 `pnpm start`). `gate` sums them up: once on GitHub, require it on `main`.
+_Amended by D-013: the `e2e` job is now `build`, without Playwright._
 A PR's title is checked by commitlint too, since squash-merging makes it
 the commit. No path filters or draft gating: the whole run is a few
 minutes and the repo lives for one night.
@@ -87,3 +93,60 @@ _No GitHub Project:_ agents don't need it (issues, labels and PRs say what
 is open, taken and done), and editing Project fields from `gh` is
 error-prone. A board can be added later for people without changing this.
 _Still open:_ hosting, decided when a deliverable needs a URL.
+
+### D-009 No backend: everything in localStorage
+
+**Agreed 2026-12-03.** The subject says no account; the content ships with
+the app (D-010), so nothing needs a server. One module, `lib/storage/`,
+owns every key the app stores (chosen themes, saved projects, streak days,
+milestones seen), under one versioned key (`ndi:v1`), validated on read
+(anything unexpected falls back to defaults: a broken value must never
+crash the app). Components read it through one hook built on
+`useSyncExternalStore`, so every part of the screen updates together and
+the server render shows the empty state without a hydration mismatch.
+Nothing else touches `localStorage`.
+
+### D-010 Content is typed data; the editorial rule is a test
+
+**Agreed 2026-12-03.** Wraps are TypeScript data in `content/`, one file
+per theme (`content/oceans.ts`), typed by `content/types.ts`: a theme, its
+wrap as an ordered list of slides (a union by `kind`: big figure, text,
+"Et maintenant ?" switch, project, what remains to be done, recap), the
+projects with dated milestones, and sources (title, publisher, year, URL).
+Static data needs no server, is reviewed in PRs like code, and lets a test
+enforce the editorial rule: `content/content.test.ts` fails when a figure
+has no source, a source has no URL, a wrap has no "what remains to be done"
+slide, or a recap doesn't have exactly 3 figures. A project's "Nouvelle
+étape" is a milestone whose date has passed and that the user hasn't seen
+(D-009). Content issues research real facts (with web search) and never
+invent a figure, a date or a project.
+
+### D-011 Cute-alism, one theme
+
+**Agreed 2026-12-03.** Replaces "both themes are first-class" in the
+styling rules: the subject's palette is a night-blue background with
+coral, bright blue, lime green and lavender, so there is one theme and no
+light/dark switch. Each app theme (Océans, Énergie…) has a colour token
+(`--theme-oceans`…), and each slide of a wrap is a flat block of colour;
+text on each colour reaches 4.5:1 (7:1 for body text where it can). Titles
+in Fraunces (heavy serif, its soft axis for the round, "cute" side),
+everything else in Geist. No gradients, no shadows to fake depth: borders,
+blocks and round shapes. The app is a phone-width column (max 30rem),
+centred on larger screens; visual checks run at 390 and 1440 wide only.
+Animations bounce in (`motion-safe:` only) and stop under reduced motion.
+
+### D-012 Hosting
+
+**Open.** Needed for a demo URL if the deliverables ask for one. Vercel is
+the shortest path for Next.js (a person connects the repo; previews per PR
+come free). Decide with the deliverables (`docs/subject.md`).
+
+### D-013 Playwright runs locally only
+
+**Agreed 2026-12-03.** CI's Playwright step (browser install, then the
+specs against the production build) was the slowest part of every PR, and
+with agents merging all night, speed wins. CI keeps the static checks and
+`pnpm build`, in parallel. Specs are still written (definition of done) and
+run locally with `pnpm test:e2e` before a PR that touches a flow. The risk:
+a PR can break a flow and merge green; #21 (the 60-second path) runs the
+whole flow before the demo.
