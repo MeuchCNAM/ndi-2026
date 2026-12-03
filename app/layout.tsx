@@ -1,29 +1,33 @@
-import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Fraunces, Geist } from 'next/font/google'
 
-import { ThemeProvider } from '@/components/theme/theme-provider'
+import { AppFrame } from '@/components/layout/app-frame'
 
 import './globals.css'
 
-const geistSans = Geist({ variable: '--font-sans', subsets: ['latin'] })
-const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] })
+const geist = Geist({ variable: '--font-geist', subsets: ['latin'] })
+// Variable font with its SOFT axis: globals.css turns it up for the round,
+// "cute" titles (D-011).
+const fraunces = Fraunces({
+  variable: '--font-fraunces',
+  subsets: ['latin'],
+  axes: ['SOFT', 'WONK', 'opsz'],
+})
 
 export const metadata: Metadata = {
-  title: "Nuit de l'Info 2026",
-  description: "Notre projet pour la Nuit de l'Info 2026.",
+  title: 'Ça marche. Le musée vivant des réussites',
+  description: 'Contre l’éco-anxiété, pas des bonnes nouvelles : des preuves que ça marche.',
+}
+
+export const viewport: Viewport = {
+  themeColor: '#0b1033',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    // suppressHydrationWarning: next-themes sets the theme class on <html>
-    // before React hydrates.
-    <html
-      lang="fr"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      suppressHydrationWarning
-    >
-      <body className="flex min-h-full flex-col">
-        <ThemeProvider>{children}</ThemeProvider>
+    <html lang="fr" className={`${geist.variable} ${fraunces.variable} h-full antialiased`}>
+      <body className="min-h-full">
+        <AppFrame>{children}</AppFrame>
       </body>
     </html>
   )
