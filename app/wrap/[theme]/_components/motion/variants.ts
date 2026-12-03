@@ -29,6 +29,10 @@ export const ENTRANCES = {
   remains: ['cascade', 'sides', 'stamp'],
   project: ['rail', 'cascade', 'side'],
   recap: ['pop', 'deal', 'drop'],
+  // #52's kinds: named for now, wired with the others (#50).
+  photo: ['rise', 'zoom', 'side'],
+  compare: ['cascade', 'sides', 'stamp'],
+  year: ['roll', 'drop', 'stamp'],
 } as const satisfies Record<Kind, readonly string[]>
 
 /** How the decorative circle comes in. */

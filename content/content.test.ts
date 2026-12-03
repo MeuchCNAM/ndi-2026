@@ -1,18 +1,24 @@
 /*
  * The editorial rule as a test (D-010): no figure without a source, every
  * wrap says what remains to be done, the recap has 3 figures, ids are unique,
- * milestones are dated. Runs over every written wrap, so a new theme is
- * checked as soon as its folder exports a wrap.
+ * milestones are dated. And a wrap tells time (#52): the first half in year
+ * order, the projects by their next milestone, no kind twice in a row, every
+ * photograph credited and in public/ (D-017), every link https. Runs over
+ * every written wrap, so a new theme is checked as soon as its folder exports one.
  */
+import { existsSync, statSync } from 'node:fs'
+import path from 'node:path'
+
 import { catalogue } from '.'
-import type { Figure, Project, Slide, Source, Wrap } from './types'
+import type { Figure, Image, Project, Slide, Source, Wrap } from './types'
 
 const wraps = catalogue.flatMap(({ wrap }) => (wrap ? [wrap] : []))
 
-/** Every figure of a wrap: figure slides, « what remains » items, the recap. */
+/** Every figure of a wrap: figure slides, comparisons, « what remains » items, the recap. */
 function figuresOf(wrap: Wrap): Figure[] {
   return wrap.slides.flatMap((slide) => {
     if (slide.kind === 'figure') return [slide]
+    if (slide.kind === 'compare') return [slide.past, slide.now]
     if (slide.kind === 'remains') return slide.items
     if (slide.kind === 'recap') return slide.figures
     return []
@@ -21,9 +27,11 @@ function figuresOf(wrap: Wrap): Figure[] {
 
 /** Every source a wrap cites, from its slides and its projects. */
 function sourcesOf(wrap: Wrap): Source[] {
-  const fromSlides = wrap.slides.flatMap((slide) =>
-    slide.kind === 'text' ? (slide.sources ?? []) : [],
-  )
+  const fromSlides = wrap.slides.flatMap((slide) => {
+    if (slide.kind === 'text') return slide.sources ?? []
+    if (slide.kind === 'photo') return slide.sources
+    return []
+  })
   const fromProjects = wrap.projects.flatMap((project) => [
     ...project.sources,
     ...project.milestones.flatMap((milestone) => milestone.sources),
@@ -31,15 +39,29 @@ function sourcesOf(wrap: Wrap): Source[] {
   return [...figuresOf(wrap).flatMap((figure) => figure.sources), ...fromSlides, ...fromProjects]
 }
 
-/** The French copy shown to people: every string but ids, keys, dates and sources. */
+/** Keys that hold ids, keys, dates, URLs or names as their owners write them. */
+const NOT_COPY = [
+  'id',
+  'projectId',
+  'kind',
+  'color',
+  'theme',
+  'date',
+  'sources',
+  'src',
+  'url',
+  'sourceUrl',
+  'credit',
+  'licence',
+]
+
+/** The French copy shown to people: every string but ids, keys, dates, URLs and sources. */
 function copyOf(value: unknown): string[] {
   if (typeof value === 'string') return [value]
   if (Array.isArray(value)) return value.flatMap(copyOf)
   if (value && typeof value === 'object') {
     return Object.entries(value).flatMap(([key, item]) =>
-      ['id', 'projectId', 'kind', 'color', 'theme', 'date', 'sources'].includes(key)
-        ? []
-        : copyOf(item),
+      NOT_COPY.includes(key) ? [] : copyOf(item),
     )
   }
   return []
@@ -51,10 +73,82 @@ const STATES_A_FIGURE = /%|\d\s\d{3}\b/
 const indexOf = (slides: Slide[], kind: Slide['kind']) =>
   slides.findIndex((slide) => slide.kind === kind)
 
+/** The year a slide tells about: its own, or a comparison's « now ». */
+function yearOf(slide: Slide): number | undefined {
+  if (slide.kind === 'compare') return slide.year ?? slide.now.year
+  return 'year' in slide ? slide.year : undefined
+}
+
+/** A project's next milestone from today (`YYYY-MM-DD`); one with none left sorts last. */
+function nextMilestone(wrap: Wrap, projectId: string): string {
+  const today = new Date().toISOString().slice(0, 10)
+  const project = wrap.projects.find((p) => p.id === projectId)
+  return project?.milestones.find((m) => m.date >= today)?.date ?? '9999-12-31'
+}
+
+/** Every photograph of a wrap: photo slides and project headers. */
+function imagesOf(wrap: Wrap): Image[] {
+  return [
+    ...wrap.slides.flatMap((slide) => (slide.kind === 'photo' ? [slide.image] : [])),
+    ...wrap.projects.flatMap((project) => (project.image ? [project.image] : [])),
+  ]
+}
+
 describe.each(wraps.map((wrap) => [wrap.theme, wrap] as const))('the %s wrap', (_, wrap) => {
-  it('has 10 to 14 slides', () => {
-    expect(wrap.slides.length).toBeGreaterThanOrEqual(10)
-    expect(wrap.slides.length).toBeLessThanOrEqual(14)
+  it('has 14 to 18 slides', () => {
+    expect(wrap.slides.length).toBeGreaterThanOrEqual(14)
+    expect(wrap.slides.length).toBeLessThanOrEqual(18)
+  })
+
+  it('never shows the same kind twice in a row', () => {
+    const kinds = wrap.slides.map((slide) => slide.kind)
+    const repeats = kinds.filter((kind, at) => at > 0 && kind === kinds[at - 1])
+    expect(repeats, kinds.join(', ')).toEqual([])
+  })
+
+  it('tells the first half in year order, every slide dated, none after this year', () => {
+    const years = wrap.slides.slice(0, indexOf(wrap.slides, 'switch')).map(yearOf)
+    for (const year of years) {
+      expect(Number.isInteger(year), years.join(', ')).toBe(true)
+      expect(year).toBeGreaterThanOrEqual(2006)
+      expect(year).toBeLessThanOrEqual(new Date().getFullYear())
+    }
+    expect(years).toEqual(years.toSorted())
+  })
+
+  it('shows its projects in the order of their next milestone', () => {
+    const next = wrap.slides.flatMap((slide) =>
+      slide.kind === 'project' ? [nextMilestone(wrap, slide.projectId)] : [],
+    )
+    expect(next).toEqual(next.toSorted())
+  })
+
+  it('credits every photograph: alt, author, licence, its page, a light file in public/', () => {
+    for (const image of imagesOf(wrap)) {
+      expect(image.src.startsWith(`/img/${wrap.theme}/`), image.src).toBe(true)
+      expect(image.src, 'WebP or AVIF').toMatch(/\.(webp|avif)$/)
+      for (const text of [image.alt, image.credit, image.licence]) expect(text.trim()).not.toBe('')
+      expect(new URL(image.sourceUrl).protocol, image.sourceUrl).toBe('https:')
+      const file = path.join(import.meta.dirname, '../public', image.src)
+      expect(existsSync(file), `${image.src} is not in public/`).toBe(true)
+      expect(statSync(file).size, `${image.src} is over 200 KB`).toBeLessThanOrEqual(200 * 1024)
+    }
+  })
+
+  it('links only to https pages, each with a label', () => {
+    const links = [...wrap.slides, ...wrap.projects].flatMap((item) =>
+      'link' in item && item.link ? [item.link] : [],
+    )
+    for (const link of links) {
+      expect(link.label.trim()).not.toBe('')
+      expect(new URL(link.url).protocol, link.url).toBe('https:')
+    }
+  })
+
+  it('cites sources for every photograph’s line', () => {
+    for (const slide of wrap.slides) {
+      if (slide.kind === 'photo') expect(slide.sources, slide.line).not.toHaveLength(0)
+    }
   })
 
   it('cites at least one source for every figure', () => {
@@ -68,6 +162,8 @@ describe.each(wraps.map((wrap) => [wrap.theme, wrap] as const))('the %s wrap', (
       if (slide.kind === 'text' && STATES_A_FIGURE.test(`${slide.title} ${slide.body ?? ''}`)) {
         expect(slide.sources ?? [], slide.title).not.toHaveLength(0)
       }
+      // A year marker has nowhere to cite a source: no figure in its line.
+      if (slide.kind === 'year') expect(slide.line ?? '').not.toMatch(STATES_A_FIGURE)
     }
   })
 

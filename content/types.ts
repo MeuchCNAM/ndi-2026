@@ -2,6 +2,11 @@
  * The shape of every wrap (D-010). The player, home, Mon musée and the eight
  * theme files all read these types: change them only with every consumer.
  *
+ * A wrap tells time (#52): its first half runs 2006 → today, one dated win
+ * after another (`year`), then « Et maintenant ? », then the projects in the
+ * order of their next milestone. Photographs (`Image`, D-017) and official
+ * links (`Link`) are optional, and always carry their credit or https URL.
+ *
  * Content is plain data: no JSX, no class names, no colours. Where a slide
  * needs a look, it stores a key (`color: 'coral'`) that the player maps to
  * the design tokens of app/globals.css.
@@ -60,10 +65,49 @@ export interface Figure {
   sources: Source[]
 }
 
-/** The slides of a wrap, by `kind`. The player has one renderer per kind. */
+/**
+ * A photograph (D-017): a real one, of the real subject, under an open
+ * licence, stored in `public/img/<theme>/` (WebP or AVIF, at most 1200px on
+ * its long side and 200 KB). Its credit is shown on the slide in small print.
+ */
+export interface Image {
+  /** The path under `public/`: `/img/oceans/tortue-verte-kona.webp`. */
+  src: `/img/${ThemeId}/${string}`
+  /** What the photograph shows, written for its meaning, in French. */
+  alt: string
+  /** The author as the file page names them: « Brocken Inaglory ». */
+  credit: string
+  /** As the file page states it: « CC BY-SA 3.0 », « Domaine public ». */
+  licence: string
+  /** The file's own page, where the licence was checked (https). */
+  sourceUrl: string
+  /** Where the subject is, so a tall crop keeps it (`center` if unset). */
+  focus?: 'left' | 'center' | 'right'
+}
+
+/** The official page of a success or a project: « Site officiel ↗ » (https). */
+export interface Link {
+  /** What it opens, short: « Site officiel ». */
+  label: string
+  url: string
+}
+
+/** One side of a `compare` slide: a sourced value at a year. */
+interface Dated extends Figure {
+  year: number
+}
+
+/**
+ * The slides of a wrap, by `kind`. The player has one renderer per kind.
+ * `year`: the year a slide of the first half (2006 → today) tells about; that
+ * half runs in year order, and every slide of it carries one (the test checks).
+ */
 export type Slide = { color: SlideColor } & (
-  | ({ kind: 'figure'; detail?: string } & Figure)
-  | { kind: 'text'; title: string; body?: string; sources?: Source[] }
+  | ({ kind: 'figure'; year?: number; detail?: string; link?: Link } & Figure)
+  | { kind: 'text'; year?: number; title: string; body?: string; sources?: Source[]; link?: Link }
+  | { kind: 'photo'; year: number; image: Image; line: string; sources: Source[]; link?: Link }
+  | { kind: 'compare'; year?: number; title: string; past: Dated; now: Dated }
+  | { kind: 'year'; year: number; line?: string }
   | { kind: 'switch'; title: string; body: string }
   | { kind: 'project'; projectId: string }
   | { kind: 'remains'; title: string; items: Figure[] }
@@ -73,10 +117,18 @@ export type Slide = { color: SlideColor } & (
 //   (a few sentences of context; the panel lists `sources` under it).
 // `text`: a title card, or a sentence without a figure. If it states a fact,
 //   it cites `sources` like a figure.
+// `photo`: a full-bleed photograph, its year and one line on a solid band,
+//   the credit in small print. The line states a fact, so it cites `sources`.
+// `compare`: then (`past`) and `now`, two sourced values side by side (« 2010 → 2026 »).
+//   Without its own `year`, it counts as `now.year`.
+// `year`: a year marker, the year huge, that opens the slides of that year.
+//   `line`, if any, says what the year holds; no figure in it (it has no source).
+// `link` (figure, text, photo): the official page, shown next to the sources.
 // `switch`: the « Et maintenant ? » pivot from 2006 → 2026 to 2026 → 2046.
 // `project`: a project to follow, by id (it must be in the wrap's `projects`).
 // `remains`: what is left to do, honestly: the editorial rule asks for one.
 // `recap`: the last slide, exactly 3 figures.
+// No two neighbouring slides share a kind (the test checks it).
 
 /**
  * A dated step of a project. Once its date has passed and the user hasn't
@@ -110,14 +162,21 @@ export interface Project {
   /** In date order, some passed and some to come. */
   milestones: Milestone[]
   sources: Source[]
+  /** A photograph of it (a site, a species), shown on the project slide's header. */
+  image?: Image
+  /** Its official page: the programme, the treaty, the agency. */
+  link?: Link
 }
 
-/** One theme's wrap: 10 to 14 slides, then its projects. */
+/** One theme's wrap: 14 to 18 slides, then its projects. */
 export interface Wrap {
   theme: ThemeId
   /** Shown on home and shared: « Océans : 2006 → 2046 ». */
   title: string
-  /** Ordered: wins, a `switch`, projects, `remains`, and a `recap` last. */
+  /**
+   * Ordered: the wins of 2006 → today in year order, a `switch`, the projects
+   * in the order of their next milestone, `remains`, and a `recap` last.
+   */
   slides: Slide[]
   projects: Project[]
 }

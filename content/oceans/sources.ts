@@ -6,6 +6,43 @@
 import type { Source } from '../types'
 
 export const s = {
+  noaaPapahanaumokuakea: {
+    title: 'Celebrating 10 Years of Ocean Conservation',
+    publisher: 'NOAA, National Ocean Service',
+    year: 2016,
+    url: 'https://oceanservice.noaa.gov/news/first-marine-monument',
+  },
+  iucnOceanNow2010: {
+    title: 'Protect Planet Ocean Now',
+    publisher: 'UICN',
+    year: 2010,
+    url: 'https://iucn.org/content/protect-planet-ocean-now',
+  },
+  iucnRossSea2016: {
+    title:
+      'Antarctic Ocean breakthrough: Ross Sea to become world’s largest marine protection area',
+    publisher: 'UICN',
+    year: 2016,
+    url: 'https://iucn.org/news/marine-and-polar/201611/antarctic-ocean-breakthrough-ross-sea-become-worlds-largest-marine-protection-area',
+  },
+  unescoBelize2018: {
+    title: 'Decision 42 COM 7A.43: Belize Barrier Reef Reserve System (Belize)',
+    publisher: 'UNESCO, Comité du patrimoine mondial',
+    year: 2018,
+    url: 'https://whc.unesco.org/en/decisions/7216',
+  },
+  iucnBelize2018: {
+    title: 'Second largest reef on Earth off ‘danger list’, following IUCN’s advice',
+    publisher: 'UICN',
+    year: 2018,
+    url: 'https://iucn.org/news/iucn-42whc/201806/second-largest-reef-earth-%E2%80%98danger-list%E2%80%99-following-iucn%E2%80%99s-advice',
+  },
+  noaaCoral2026: {
+    title: 'World’s Fourth Mass Coral Bleaching Event Likely Ended in 2025',
+    publisher: 'NOAA, NESDIS',
+    year: 2026,
+    url: 'https://www.nesdis.noaa.gov/news/worlds-fourth-mass-coral-bleaching-event-likely-ended-2025',
+  },
   iucnOcean10: {
     title: 'World reaches milestone for nature: 10% of ocean now officially protected',
     publisher: 'UICN et PNUE-WCMC',
@@ -17,12 +54,6 @@ export const s = {
     publisher: 'UICN et PNUE-WCMC',
     year: 2024,
     url: 'https://iucn.org/press-release/202410/world-must-act-faster-protect-30-planet-protected-and-conserved-areas-need',
-  },
-  cbdAichi11: {
-    title: 'Aichi Biodiversity Target 11: technical rationale',
-    publisher: 'Convention sur la diversité biologique (ONU)',
-    year: 2010,
-    url: 'https://www.cbd.int/sp/targets/rationale/target-11',
   },
   cbdTarget3: {
     title: 'Kunming-Montreal Global Biodiversity Framework, Target 3',
