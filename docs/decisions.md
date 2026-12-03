@@ -23,6 +23,7 @@ needs.
 | D-014 | The design-taste-frontend skill guides every UI and copy change, in scope: our subject wins, its scripts removed    | agreed   |
 | D-015 | Aube pastel palette: a light lilac ground, plum ink, pastel blocks; replaces D-011's night-blue palette             | agreed   |
 | D-016 | Wrap motion: CSS keyframes that end on the resting style, finished by the Web Animations API; no motion library     | agreed   |
+| D-017 | Photographs allowed: real, openly licensed, credited on the slide, light files (amends D-011)                       | agreed   |
 
 ---
 
@@ -134,10 +135,16 @@ point at projects by id, which Mon musée stores. Each slide carries a
 maps to tokens. The test also checks 10–14 slides, 2+ projects with 2+
 dated, sourced milestones, unique ids, and French typography (`’`,
 non-breaking spaces).
+_Amended 2026-12-04 (#52):_ a wrap tells time. 14 to 18 slides; the first
+half (2006 → today) dated (`year`) and in year order, the projects in the
+order of their next milestone, no kind twice in a row. New kinds `photo`,
+`compare` (then and now), `year` (a year marker); `link` (https) on
+figure, text and photo slides and on projects; `image` (D-017) on photo
+slides and projects. The test checks all of it.
 
 ### D-011 Cute-alism, one theme
 
-**Agreed 2026-12-03. Its palette is replaced by D-015** (the night blue,
+**Agreed 2026-12-03. Its palette is replaced by D-015, and D-017 allows photographs** (the night blue,
 coral, lime and their ratios below are history); the rest holds: one theme,
 a colour per app theme, Fraunces + Geist, flat blocks, the phone column,
 bouncing entrances, `on-color`. Replaces "both themes are first-class" in the
@@ -283,3 +290,26 @@ _Amended by #46:_ a slide never scrolls. Every slide fits one screen from
 that can't fit is cut by design (the project timeline folds older passed
 steps into « + n étapes », facts keep to one line), checked by e2e at five
 sizes.
+
+### D-017 Photographs, real and openly licensed
+
+**Agreed 2026-12-04 (#52).** Amends D-011 (« flat colour, no photographs »)
+and the photographs row of `.claude/rules/taste.md`: the team wants wraps
+that show the real thing (a species that came back, a reef, a site), so a
+wrap may carry photographs: `photo` slides and a project's `image`. The
+rest of D-011 holds: words never sit on a photograph, they sit on a solid
+band of the slide's colour (ink on pastel, D-015's ratios), and the slides
+around stay flat blocks.
+_The licence rule:_ only real photographs of the real subject, from openly
+licensed sources (Wikimedia Commons under CC0, CC BY, CC BY-SA or public
+domain; NASA, NOAA, ESA, UN or EU media under an open licence), checked on
+the file's own page, never stock passed off as the subject and never an
+AI-generated image. Each `Image` in `content/` records `alt` (written for
+meaning, in French), `credit` (the author as the file page names them),
+`licence` (as stated there) and `sourceUrl` (that page); the slide shows
+« Photo : author, licence » in small print, linked to the page. The
+editorial test fails on a missing field.
+_Weight:_ files in `public/img/<theme>/`, WebP or AVIF, at most 1200px on
+the long side and 200 KB each (the test checks size and place), shown with
+`next/image` and a `sizes` that matches the phone column
+(`(max-width: 30rem) 100vw, 30rem` full-bleed). Three to six per wrap.

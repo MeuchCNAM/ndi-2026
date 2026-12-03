@@ -34,16 +34,16 @@ story player in a phone column, so only part of it applies. **The subject
 
 ## Our subject overrides it
 
-| The skill says                                                                         | Here                                                                                                                   |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Never violet or lavender                                                               | The lavender family stays, as `lilac` and the lilac ground of Aube pastel (D-015)                                      |
-| No bounce, no overshoot                                                                | Wrapped entrances bounce (« qui rebondissent »), `motion-safe:` only                                                   |
-| No strip of figures                                                                    | The recap is 3 figures (subject); a figure slide is one huge number                                                    |
-| No questions as headlines, no "Learn more"                                             | « Qu’est-ce qui te fait vibrer ? », « Et maintenant ? », « En savoir plus » are the subject's words                    |
-| Figures only from the brief                                                            | Figures from sources we opened, every one cited (D-010)                                                                |
-| Hero, one section per screen, nav, footer, photographs, effects, scenes, dealt moments | None: our screens are the player, home, onboarding, Mon musée, in the phone column; flat colour blocks, no photographs |
-| Its `system.css` kit, `starter.html`, static export                                    | Our stack: Tailwind tokens in `app/globals.css`, shadcn, Next.js as is                                                 |
-| Its `<html data-*>` and meta declarations                                              | None                                                                                                                   |
+| The skill says                                                                         | Here                                                                                                                                                                                                           |
+| -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Never violet or lavender                                                               | The lavender family stays, as `lilac` and the lilac ground of Aube pastel (D-015)                                                                                                                              |
+| No bounce, no overshoot                                                                | Wrapped entrances bounce (« qui rebondissent »), `motion-safe:` only                                                                                                                                           |
+| No strip of figures                                                                    | The recap is 3 figures (subject); a figure slide is one huge number                                                                                                                                            |
+| No questions as headlines, no "Learn more"                                             | « Qu’est-ce qui te fait vibrer ? », « Et maintenant ? », « En savoir plus » are the subject's words                                                                                                            |
+| Figures only from the brief                                                            | Figures from sources we opened, every one cited (D-010)                                                                                                                                                        |
+| Hero, one section per screen, nav, footer, photographs, effects, scenes, dealt moments | None: our screens are the player, home, onboarding, Mon musée, in the phone column; flat colour blocks. Photographs only per D-017: real, openly licensed, credited, words on a solid band, never on the photo |
+| Its `system.css` kit, `starter.html`, static export                                    | Our stack: Tailwind tokens in `app/globals.css`, shadcn, Next.js as is                                                                                                                                         |
+| Its `<html data-*>` and meta declarations                                              | None                                                                                                                                                                                                           |
 
 ## Never
 

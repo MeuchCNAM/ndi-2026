@@ -6,30 +6,86 @@
 // One screen (#46): a slide never scrolls; each kind sizes itself to fit
 // from 360×640 up (the `short` variant, dvh clamps), never by scrolling.
 import { ArrowRight } from 'lucide-react'
+import type { ReactNode } from 'react'
 
 import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
+import { delay, START } from './motion/delay'
+import { CompareSlide } from './slides/compare-slide'
 import { FigureSlide } from './slides/figure-slide'
+import { OfficialLink } from './slides/official-link'
+import { PhotoSlide } from './slides/photo-slide'
 import { ProjectSlide } from './slides/project-slide'
 import type { WrittenWrap } from './card-content'
 import { RecapSlide } from './slides/recap-slide'
 import { RemainsSlide } from './slides/remains-slide'
 import { SwitchSlide } from './slides/switch-slide'
 import { TextSlide } from './slides/text-slide'
+import type { SlideOf } from './slides/types'
+import { YearSlide } from './slides/year-slide'
+import { YearTag } from './slides/year-tag'
+
+/**
+ * A figure or a text of the first half shows its year above it and its
+ * official link under its sources (#52), without either renderer knowing.
+ */
+function Dated({ slide, children }: { slide: SlideOf<'figure' | 'text'>; children: ReactNode }) {
+  return (
+    <>
+      {slide.year ? <YearTag year={slide.year} /> : null}
+      {children}
+      {slide.link ? (
+        <OfficialLink
+          link={slide.link}
+          className="-mt-3 motion-safe:animate-rise short:-mt-2"
+          style={delay(START + 800)}
+        />
+      ) : null}
+    </>
+  )
+}
 
 function SlideContent({ slide, wrap, written }: Omit<SlideViewProps, 'index'>) {
   switch (slide.kind) {
     case 'figure':
-      return <FigureSlide slide={slide} />
+      return (
+        <Dated slide={slide}>
+          <FigureSlide slide={slide} />
+        </Dated>
+      )
     case 'text':
-      return <TextSlide slide={slide} />
+      return (
+        <Dated slide={slide}>
+          <TextSlide slide={slide} />
+        </Dated>
+      )
+    case 'photo':
+      return <PhotoSlide slide={slide} />
+    case 'compare':
+      return <CompareSlide slide={slide} />
+    case 'year':
+      return <YearSlide slide={slide} />
     case 'switch':
       return <SwitchSlide slide={slide} />
     case 'project': {
       const project = wrap.projects.find((p) => p.id === slide.projectId)
       // The content test guarantees it; a stale id shows an empty slide, not a crash.
-      return project ? <ProjectSlide project={project} color={slide.color} /> : null
+      if (!project) return null
+      return (
+        <>
+          <ProjectSlide project={project} color={slide.color} />
+          {/* Under 700px tall the timeline needs the room (#46): the link
+              waits for the « En savoir plus » panel there (#6). */}
+          {project.link ? (
+            <OfficialLink
+              link={project.link}
+              className="-mt-3 motion-safe:animate-rise short:hidden"
+              style={delay(START + 1100)}
+            />
+          ) : null}
+        </>
+      )
     }
     case 'remains':
       return <RemainsSlide slide={slide} />
