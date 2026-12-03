@@ -30,7 +30,7 @@ icons. oxlint + oxfmt, fallow (unused code), Vitest, Playwright.
 
 ```
 app/
-  layout.tsx             # html/body, fonts, theme provider. Nothing page-specific.
+  layout.tsx             # html/body, fonts, the app frame. Nothing page-specific.
   globals.css            # ALL design tokens (colours, radii, fonts, keyframes)
   <route>/
     page.tsx             # composition only: imports sections, renders them in order
@@ -41,9 +41,8 @@ app/
 content/                 # the wraps: typed data, one file per theme, + the editorial test (D-010)
 components/
   ui/                    # primitives: shadcn-generated + our own
-  layout/                # page structure (container, header, footer)
+  layout/                # page structure (app frame, header, footer)
   sections/              # sections used by more than one page
-  theme/                 # theme provider + toggle
 hooks/                   # client hooks
 lib/                     # framework-free code (cn, dates, wrap of the day…)
   storage/               # the one owner of localStorage (D-009)

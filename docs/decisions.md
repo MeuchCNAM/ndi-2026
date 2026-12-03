@@ -134,6 +134,19 @@ everything else in Geist. No gradients, no shadows to fake depth: borders,
 blocks and round shapes. The app is a phone-width column (max 30rem),
 centred on larger screens; visual checks run at 390 and 1440 wide only.
 Animations bounce in (`motion-safe:` only) and stop under reduced motion.
+_Built in #2:_ palette tokens `night`, `night-raised`, `cream`, `coral`,
+`blue`, `lime`, `lavender` (each bright one with a `-foreground`), theme
+pairs `bg-theme-<slug> text-theme-<slug>-foreground`, full class strings per
+slug in `lib/theme-colors.ts` (slugs: `oceans`, `energie`, `sante`,
+`nature`, `climat`, `espace`, `alimentation`, `villes`). Every bright colour
+takes night-blue text (≥ 7:1, ratios in `globals.css`). A colour block gets
+the `on-color` class so focus rings inside it turn night blue (lime drops
+under 3:1 there). Titles: `font-heading` (Fraunces, SOFT 100). Entrance:
+`motion-safe:animate-bounce-in`. Primitives in `components/ui/`: `Button`
+(pills: `default` lime, `secondary` cream, `ink` night, `outline` and
+`ghost` in the current text colour; default height 48px), `Chip`,
+`ColorDot`, `Tick`. The frame is `components/layout/app-frame.tsx`, set
+once in the root layout.
 
 ### D-012 Hosting
 

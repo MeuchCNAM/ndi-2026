@@ -1,22 +1,17 @@
-// Placeholder home page until the subject is revealed: it proves the
-// stack (tokens, both themes, shadcn) and gives e2e something to load.
-import { ThemeToggle } from '@/components/theme/theme-toggle'
+// Design showcase (issue #2): the tokens, fonts and primitives every screen
+// builds on, until the real home replaces this page.
+import { Buttons } from './_sections/buttons'
+import { Hero } from './_sections/hero'
+import { SampleSlide } from './_sections/sample-slide'
+import { Themes } from './_sections/themes'
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-16">
-      <header className="flex items-center justify-between gap-4">
-        <p className="text-sm font-medium text-muted-foreground">Nuit de l’Info 2026</p>
-        <ThemeToggle />
-      </header>
-      <section className="flex flex-col gap-4">
-        <h1 className="text-4xl font-semibold tracking-tight text-balance">
-          Le sujet arrive au coucher du soleil.
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          Le dépôt est prêt : les agents attendent leurs tickets sur GitHub.
-        </p>
-      </section>
+    <main className="flex flex-1 flex-col">
+      <Hero />
+      <SampleSlide />
+      <Themes />
+      <Buttons />
     </main>
   )
 }

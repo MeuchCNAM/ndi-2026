@@ -2,142 +2,187 @@
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
 
+/*
+ * One theme (D-011): nothing ever sets `.dark`, so the `dark:` classes that
+ * shadcn generates stay inert instead of following the OS setting (Tailwind's
+ * default `dark` variant is the prefers-color-scheme media query).
+ */
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens. Every colour, radius and font in the app comes from here
- * (shadcn's semantic names, so generated components work unchanged).
- * Components use the utilities these generate (`bg-card`,
- * `text-muted-foreground`), never raw colours: lint rejects them (D-003).
- * A new token: light value on :root, dark override on .dark (set by
- * next-themes), then `--color-<name>: var(--<name>)` in @theme inline.
+ * Design tokens. Every colour, radius, font and keyframe in the app comes
+ * from here. Components use the utilities these generate (`bg-coral`,
+ * `text-theme-oceans-foreground`, `bg-card`), never raw colours: lint
+ * rejects them (D-003). A new token: its value on :root, then
+ * `--color-<name>: var(--<name>)` in @theme inline. Every colour that
+ * carries text has a `-foreground` partner and its WCAG contrast ratio.
  */
 
 @theme inline {
+  /* The cute-alism palette and its text colours. */
+  --color-night: var(--night);
+  --color-night-raised: var(--night-raised);
+  --color-cream: var(--cream);
+  --color-coral: var(--coral);
+  --color-coral-foreground: var(--coral-foreground);
+  --color-blue: var(--blue);
+  --color-blue-foreground: var(--blue-foreground);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+  --color-lavender: var(--lavender);
+  --color-lavender-foreground: var(--lavender-foreground);
+
+  /* One colour per app theme: `bg-theme-oceans text-theme-oceans-foreground`. */
+  --color-theme-oceans: var(--theme-oceans);
+  --color-theme-oceans-foreground: var(--theme-foreground);
+  --color-theme-energie: var(--theme-energie);
+  --color-theme-energie-foreground: var(--theme-foreground);
+  --color-theme-sante: var(--theme-sante);
+  --color-theme-sante-foreground: var(--theme-foreground);
+  --color-theme-nature: var(--theme-nature);
+  --color-theme-nature-foreground: var(--theme-foreground);
+  --color-theme-climat: var(--theme-climat);
+  --color-theme-climat-foreground: var(--theme-foreground);
+  --color-theme-espace: var(--theme-espace);
+  --color-theme-espace-foreground: var(--theme-foreground);
+  --color-theme-alimentation: var(--theme-alimentation);
+  --color-theme-alimentation-foreground: var(--theme-foreground);
+  --color-theme-villes: var(--theme-villes);
+  --color-theme-villes-foreground: var(--theme-foreground);
+
+  /* shadcn's semantic names, mapped onto the palette below. */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Fraunces for titles and huge figures, at full softness (the "cute"
+   * side); Geist for everything else. Set by next/font in app/layout.tsx. */
+  --font-sans: var(--font-geist);
+  --font-heading: var(--font-fraunces);
+  --font-heading--font-variation-settings: 'SOFT' 100, 'WONK' 0;
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
+  --radius-4xl: calc(var(--radius) * 4);
 }
 
+/* Bouncy entrance: `motion-safe:animate-bounce-in` (never without the
+ * variant: under reduced motion the element simply appears). */
+@theme {
+  --animate-bounce-in: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  @keyframes bounce-in {
+    0% {
+      opacity: 0;
+      transform: translateY(1.5rem) scale(0.9);
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/*
+ * Ratios are WCAG 2 contrast, text colour on the colour it sits on. Every
+ * bright colour is too light for cream text (≈2:1), so they all carry the
+ * night blue, at 7:1 or more: body text is fine on any of them.
+ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --night: #0b1033;
+  --night-raised: #1a2257; /* cream on it 14.12:1, muted-foreground 8.20:1 */
+  --cream: #fff8ee; /* on night 17.53:1 */
+
+  --coral: #ff7a66;
+  --coral-foreground: var(--night); /* 7.24:1 */
+  --blue: #7aa6ff;
+  --blue-foreground: var(--night); /* 7.68:1 */
+  --lime: #c6f432;
+  --lime-foreground: var(--night); /* 14.42:1 */
+  --lavender: #c3b5ff;
+  --lavender-foreground: var(--night); /* 10.01:1 */
+
+  --theme-oceans: #3fc5e8; /* night on it 9.12:1 */
+  --theme-energie: #ffc83d; /* 11.95:1 */
+  --theme-sante: var(--coral); /* 7.24:1 */
+  --theme-nature: #8fe36b; /* 11.77:1 */
+  --theme-climat: var(--blue); /* 7.68:1 */
+  --theme-espace: var(--lavender); /* 10.01:1 */
+  --theme-alimentation: #ff9f45; /* 9.06:1 */
+  --theme-villes: #ff8fcb; /* 8.84:1 */
+  --theme-foreground: var(--night);
+
+  --background: var(--night);
+  --foreground: var(--cream); /* 17.53:1 */
+  --card: var(--night-raised);
+  --card-foreground: var(--cream); /* 14.12:1 */
+  --popover: var(--night-raised);
+  --popover-foreground: var(--cream); /* 14.12:1 */
+  --primary: var(--lime);
+  --primary-foreground: var(--night); /* 14.42:1 */
+  --secondary: var(--cream);
+  --secondary-foreground: var(--night); /* 17.53:1 */
+  --muted: var(--night-raised);
+  --muted-foreground: #b9bee6; /* on night 10.18:1, on night-raised 8.20:1 */
+  --accent: var(--lavender);
+  --accent-foreground: var(--night); /* 10.01:1 */
+  --destructive: var(--coral); /* as text on night 7.24:1 */
+  --border: #5a66b0; /* on night 3.49:1 (non-text, needs 3:1) */
+  --input: var(--border);
+  --ring: var(--lime); /* on night 14.42:1, on night-raised 11.62:1 */
+  --chart-1: var(--coral);
+  --chart-2: var(--blue);
+  --chart-3: var(--lime);
+  --chart-4: var(--lavender);
+  --chart-5: var(--theme-energie);
+  --radius: 1rem;
 }
 
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+/*
+ * Put on a flat colour block (a slide, a theme card): the lime focus ring
+ * drops under 3:1 on coral, lime or yellow, so inside it rings are night
+ * blue (≥ 7.24:1 on every bright colour above).
+ */
+@utility on-color {
+  --ring: var(--night);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring;
   }
-  body {
-    @apply bg-background text-foreground;
+  html {
+    @apply bg-background font-sans text-foreground;
   }
   button:not(:disabled),
   [role='button']:not(:disabled) {
     cursor: pointer;
-  }
-  html {
-    @apply font-sans;
   }
 }
