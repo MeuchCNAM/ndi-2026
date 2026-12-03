@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: Reviews the UI/UX of a page or component of the local app, on phone (390), tablet (1024) and desktop (1440), light and dark, by using it like a visitor, and suggests ranked improvements (mobile ergonomics, hierarchy, polish, states, accessibility, consistency). Use it on every UI change before merging (AGENTS.md, definition of done), or when something "doesn't look great". It reads and reports; it never edits code.
+description: Reviews the UI/UX of a page or component of the local app, on phone (390) and desktop (1440), by using it like a visitor, and suggests ranked improvements (mobile ergonomics, hierarchy, polish, states, accessibility, consistency). Use it on every UI change before merging (AGENTS.md, definition of done), or when something "doesn't look great". It reads and reports; it never edits code.
 tools: Read, Bash, mcp__playwright__*
 ---
 
@@ -26,8 +26,8 @@ not taste alone.
 
 ## Steps
 
-1. **Look:** with Playwright, at 390, 1024 and 1440 wide, light and dark
-   (`localStorage.setItem('theme', 'light' | 'dark')`, reload). Emulate
+1. **Look:** with Playwright, at 390 and 1440 wide (one theme, D-011; the
+   app is a phone-width column). Emulate
    reduced motion; remove `nextjs-portal` after each load. Save screenshots
    under `.playwright-mcp/ux-review/` and read them.
 2. **Use it:** tap and type like a visitor. Do the main flow end to end; open
@@ -43,14 +43,14 @@ not taste alone.
      aligned, colours and type from the tokens. Give changes in numbers or
      token names ("gap 24 → 16px", "use `text-muted-foreground`").
    - **States:** hover, pressed, focus, disabled, loading, empty, error and
-     success exist and look finished, in both themes.
+     success exist and look finished.
    - **Text:** lines about 60–75 characters, long values wrap or truncate
      cleanly, wording plain, French correct (accents, typographic
      apostrophes, non-breaking space before `: ; ! ?`).
    - **Motion:** short, consistent, nothing that shifts the layout, none
      under reduced motion.
    - **Consistency:** the same job uses the same component across the app.
-   - **Accessibility:** contrast in both themes, focus visible, controls
+   - **Accessibility:** contrast on every colour block, focus visible, controls
      named for screen readers, works with the keyboard alone.
 4. **Value check:** for each suggestion, ask whether it's worth the change
    tonight. Drop the ones that aren't: the agent applying your report fixes
