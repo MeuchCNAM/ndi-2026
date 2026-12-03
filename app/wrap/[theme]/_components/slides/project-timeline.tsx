@@ -121,6 +121,45 @@ function fold(items: Item[]): Item[] {
   return [...before, items[at], ...after]
 }
 
+/** « + n étapes », read « 2 étapes franchies » or « à venir ». */
+function Fold({ count, done }: { count: number; done: boolean }) {
+  return (
+    <p className="pt-1 text-sm font-semibold">
+      <span aria-hidden>
+        +&nbsp;{count} étape{count > 1 ? 's' : ''}
+      </span>
+      <span className="sr-only">
+        {count} {plural(count, 'étape', 'étapes')}{' '}
+        {done ? plural(count, 'franchie', 'franchies') : 'à venir'}
+      </span>
+    </p>
+  )
+}
+
+type RowProps = {
+  item: Item
+  today: string
+  onHighlight: boolean
+  done: boolean
+  allPassed: boolean
+}
+
+/** One row's stop and text. `done`: before the next step, or every step passed. */
+function Row({ item, today, onHighlight, done, allPassed }: RowProps) {
+  if (item.kind === 'step' && item.state === 'next')
+    return <NextStep milestone={item.milestone} today={today} onHighlight={onHighlight} />
+  return (
+    <>
+      <Stop item={item} />
+      {item.kind === 'more' ? (
+        <Fold count={item.count} done={done} />
+      ) : (
+        <Step item={item} allPassed={allPassed} />
+      )}
+    </>
+  )
+}
+
 export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimelineProps) {
   const today = useSyncExternalStore(noSubscription, todayIso, () => null)
   if (!today) return <div aria-hidden className="h-48" />
@@ -132,7 +171,6 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
     <ol aria-label="Les étapes du projet" className="flex flex-col">
       {items.map((item, i) => {
         const last = i === items.length - 1
-        // Before the next step (or all, once every step has passed): done.
         const done = nextAt === -1 || i < nextAt
         return (
           <li
@@ -154,27 +192,13 @@ export function ProjectTimeline({ milestones, onHighlight, at }: ProjectTimeline
                 )}
               />
             )}
-            {item.kind === 'more' ? (
-              <>
-                <Stop item={item} />
-                <p className="pt-1 text-sm font-semibold">
-                  <span aria-hidden>
-                    +&nbsp;{item.count} étape{item.count > 1 ? 's' : ''}
-                  </span>
-                  <span className="sr-only">
-                    {item.count} {plural(item.count, 'étape', 'étapes')}{' '}
-                    {done ? plural(item.count, 'franchie', 'franchies') : 'à venir'}
-                  </span>
-                </p>
-              </>
-            ) : item.state === 'next' ? (
-              <NextStep milestone={item.milestone} today={today} onHighlight={onHighlight} />
-            ) : (
-              <>
-                <Stop item={item} />
-                <Step item={item} allPassed={next === null && last} />
-              </>
-            )}
+            <Row
+              item={item}
+              today={today}
+              onHighlight={onHighlight}
+              done={done}
+              allPassed={next === null && last}
+            />
           </li>
         )
       })}
