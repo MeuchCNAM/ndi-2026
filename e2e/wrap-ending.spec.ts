@@ -59,9 +59,7 @@ test('shares the card as an image where the phone can', async ({ page }) => {
 test('elsewhere, downloads the card and copies the link, and says so', async ({
   page,
   context,
-  browserName,
 }) => {
-  test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium’s')
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.addInitScript(() => {
     navigator.canShare = () => false

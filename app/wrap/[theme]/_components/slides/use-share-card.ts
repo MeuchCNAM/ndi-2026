@@ -36,6 +36,26 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
+/**
+ * Shares the image where the browser can share files. 'done' also when the
+ * share sheet was closed (a choice, not a failure); 'unsupported' otherwise.
+ */
+async function shareFile(file: File, title: string, url: string): Promise<'done' | 'unsupported'> {
+  if (!navigator.canShare?.({ files: [file] })) return 'unsupported'
+  try {
+    await navigator.share({ files: [file], title, text: `Ça marche. ${url}` })
+    return 'done'
+  } catch (error) {
+    return error instanceof DOMException && error.name === 'AbortError' ? 'done' : 'unsupported'
+  }
+}
+
+/** What the fallback did, said plainly. */
+function fallbackMessage(downloaded: boolean, copied: boolean, url: string): string {
+  if (downloaded) return copied ? 'Carte téléchargée, lien copié.' : 'Carte téléchargée.'
+  return copied ? 'Lien copié.' : `Le lien : ${url}`
+}
+
 export function useShareCard(theme: ThemeId, name: string) {
   const card = useRef<File | null>(null)
   const [message, setMessage] = useState('')
@@ -54,23 +74,10 @@ export function useShareCard(theme: ThemeId, name: string) {
     setMessage('')
     const url = new URL(`/wrap/${theme}`, window.location.href).href
     const file = card.current ?? (await fetchCard(theme))
-    if (file && navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({
-          files: [file],
-          title: `Ma carte ${name}`,
-          text: `Ça marche. ${url}`,
-        })
-        return
-      } catch (error) {
-        // Closing the share sheet is a choice, not a failure.
-        if (error instanceof DOMException && error.name === 'AbortError') return
-      }
-    }
+    const shared = file ? await shareFile(file, `Ma carte ${name}`, url) : 'unsupported'
+    if (shared !== 'unsupported') return
     if (file) download(file)
-    const copied = await copy(url)
-    if (file) setMessage(copied ? 'Carte téléchargée, lien copié.' : 'Carte téléchargée.')
-    else setMessage(copied ? 'Lien copié.' : `Le lien : ${url}`)
+    setMessage(fallbackMessage(Boolean(file), await copy(url), url))
   }
 
   return { share, message }
