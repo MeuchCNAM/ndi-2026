@@ -81,6 +81,8 @@ export interface Image {
   licence: string
   /** The file's own page, where the licence was checked (https). */
   sourceUrl: string
+  /** Where the subject is, so a tall crop keeps it (`center` if unset). */
+  focus?: 'left' | 'center' | 'right'
 }
 
 /** The official page of a success or a project: « Site officiel ↗ » (https). */

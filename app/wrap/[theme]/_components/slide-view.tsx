@@ -61,7 +61,7 @@ function SlideContent({ slide, wrap, written }: Omit<SlideViewProps, 'index'>) {
         </Dated>
       )
     case 'photo':
-      return <PhotoSlide slide={slide} />
+      return <PhotoSlide slide={slide} theme={wrap.theme} />
     case 'compare':
       return <CompareSlide slide={slide} />
     case 'year':

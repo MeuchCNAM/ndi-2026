@@ -1,19 +1,28 @@
 // A photograph (#52, D-017): full-bleed at the top, then a solid band in the
 // slide's colour with the year, one line, the sources, the official link and
 // the credit in small print. The words sit on the band, never on the photo,
-// so the ink keeps its ratio on the pastel (D-015) whatever the picture.
+// so the ink keeps its ratio on the pastel (D-015) whatever the picture. The
+// band is filled (not see-through), so the decorative circle and dot behind
+// the slide never run under the words.
 // Entrance (#41): the photo rises with the slide, the year pops, then the
 // line, the sources and the credit rise in turn.
 import Image from 'next/image'
 
+import type { ThemeId } from '@/content/types'
 import { cn } from '@/lib/utils'
 
 import { delay, START } from '../motion/delay'
+import { slideFill } from '../slide-colors'
 import { OfficialLink } from './official-link'
 import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
 
-export function PhotoSlide({ slide }: { slide: SlideOf<'photo'> }) {
+/** Where the crop keeps the subject (`Image['focus']`). */
+const FOCUS = { left: 'object-left', center: 'object-center', right: 'object-right' } as const
+
+type PhotoSlideProps = { slide: SlideOf<'photo'>; theme: ThemeId }
+
+export function PhotoSlide({ slide, theme }: PhotoSlideProps) {
   const { image } = slide
   return (
     <>
@@ -28,10 +37,16 @@ export function PhotoSlide({ slide }: { slide: SlideOf<'photo'> }) {
           fill
           // The player is the phone column: the viewport's width up to 30rem.
           sizes="(max-width: 30rem) 100vw, 30rem"
-          className="object-cover"
+          className={cn('object-cover', image.focus && FOCUS[image.focus])}
         />
       </div>
-      <div className="flex flex-col gap-2">
+      {/* Bleeds over slide-view's gap above, sides and padding below (gap-5 px-6 pb-6). */}
+      <div
+        className={cn(
+          'relative -mx-6 -mt-5 -mb-6 flex flex-col gap-3 px-6 pt-4 pb-6 short:-mt-3 short:-mb-4 short:gap-2 short:pt-3 short:pb-4',
+          slideFill(slide.color, theme),
+        )}
+      >
         <p
           className="origin-left font-heading text-5xl/none font-black tracking-tight motion-safe:animate-pop short:text-4xl/none"
           style={delay(START)}
@@ -44,31 +59,31 @@ export function PhotoSlide({ slide }: { slide: SlideOf<'photo'> }) {
         >
           {slide.line}
         </p>
+        <div
+          className={cn(
+            'flex flex-col motion-safe:animate-rise',
+            // Sources and link on one line when they fit.
+            'gap-x-4 min-[22rem]:flex-row min-[22rem]:flex-wrap min-[22rem]:items-center',
+          )}
+          style={delay(START + 400)}
+        >
+          <SourceLine sources={slide.sources} />
+          {slide.link ? <OfficialLink link={slide.link} /> : null}
+        </div>
+        {/* The credit links to the file's page, where its licence stands (CC BY asks for it). */}
+        <a
+          href={image.sourceUrl}
+          target="_blank"
+          rel="noopener"
+          className="-mt-2 inline-flex min-h-11 tap items-center self-start rounded-sm text-sm focus-ring motion-safe:animate-rise short:-mt-1"
+          style={delay(START + 500)}
+        >
+          <span>
+            Photo&nbsp;: {image.credit}, <span className="link-line">{image.licence}</span>
+            <span className="sr-only"> (nouvel onglet)</span>
+          </span>
+        </a>
       </div>
-      <div
-        className={cn(
-          'flex flex-col motion-safe:animate-rise',
-          // Sources and link on one line when they fit.
-          'gap-x-4 min-[22rem]:flex-row min-[22rem]:flex-wrap min-[22rem]:items-center',
-        )}
-        style={delay(START + 400)}
-      >
-        <SourceLine sources={slide.sources} />
-        {slide.link ? <OfficialLink link={slide.link} /> : null}
-      </div>
-      {/* The credit links to the file's page, where its licence stands (CC BY asks for it). */}
-      <a
-        href={image.sourceUrl}
-        target="_blank"
-        rel="noopener"
-        className="-mt-3 inline-flex min-h-11 tap items-center self-start rounded-sm text-sm focus-ring motion-safe:animate-rise short:-mt-2"
-        style={delay(START + 500)}
-      >
-        <span>
-          Photo&nbsp;: {image.credit}, <span className="link-line">{image.licence}</span>
-          <span className="sr-only"> (nouvel onglet)</span>
-        </span>
-      </a>
     </>
   )
 }

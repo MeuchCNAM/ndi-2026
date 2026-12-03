@@ -1,7 +1,8 @@
 // Then and now (#52): two sourced values side by side, an arrow between
 // them, each under its year (« 2010 → 2026 »).
 // Entrance (#41): the title word by word, then the past rises and rolls,
-// the arrow slides in, then the present pops and rolls, larger: it is the news.
+// the arrow slides in, then the present pops and rolls. Same size on both
+// sides, so the labels and sources line up.
 import { ArrowRight } from 'lucide-react'
 
 import type { Figure } from '@/content/types'
@@ -14,9 +15,9 @@ import { SourceLine } from './source-line'
 import { titleSize } from './title-size'
 import type { SlideOf } from './types'
 
-type SideProps = { side: Figure & { year: number }; at: number; now?: boolean }
+type SideProps = { side: Figure & { year: number }; at: number }
 
-function Side({ side, at, now }: SideProps) {
+function Side({ side, at }: SideProps) {
   return (
     <div className="flex min-w-0 flex-1 flex-col gap-1.5">
       <p
@@ -28,7 +29,7 @@ function Side({ side, at, now }: SideProps) {
       <p
         className={cn(
           'origin-left font-heading leading-none font-black tracking-tight whitespace-nowrap motion-safe:animate-pop',
-          now ? 'text-6xl short:text-5xl' : 'text-5xl short:text-4xl',
+          'text-6xl short:text-5xl',
         )}
         style={delay(at + 60)}
       >
@@ -66,7 +67,7 @@ export function CompareSlide({ slide }: { slide: SlideOf<'compare'> }) {
           className="mt-12 size-8 shrink-0 motion-safe:animate-in-right short:mt-10"
           style={delay(after + 300)}
         />
-        <Side side={slide.now} at={after + 450} now />
+        <Side side={slide.now} at={after + 450} />
       </div>
     </>
   )

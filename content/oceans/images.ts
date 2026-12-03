@@ -29,5 +29,7 @@ export const img = {
     licence: 'CC BY-SA 3.0',
     sourceUrl:
       'https://commons.wikimedia.org/wiki/File:Green_turtle_swimming_over_coral_reefs_in_Kona.jpg',
+    // Its head is on the left: a tall crop keeps it.
+    focus: 'left',
   },
 } satisfies Record<string, Image>
