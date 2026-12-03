@@ -195,3 +195,14 @@ prompt injection through fetched pages); neither file nor URL is in the
 pinned commit, and with the scripts gone agents only read its text. A note
 at the top of its `SKILL.md` points here. `npx skills update` would undo
 all this: re-apply it after any update.
+_Built in #32 (the taste pass):_ the skill's feedback and system rules are
+utilities in `app/globals.css`, so every new control gets them by class:
+`tap` (hover steps 1px up on a fine pointer, press sinks 1px and scales
+.985, nothing moves under reduced motion; pair it with a hover and an
+`active:` colour step, which is what reduced motion keeps), `tap-lift` (a
+linked card steps 2px), `focus-ring` (2px in `--ring`, 2px off, never
+animated), `link-line` (the one link look; not `text-link`, which
+tailwind-merge drops as a text colour) and `rounded-card` (the one radius
+of cards and panels; controls are `rounded-full`). `Button` and `Chip`
+already carry them. Buttons are a verb and what you get (« Lancer le
+wrap », « Enregistrer mes thèmes »); no text under 14px.

@@ -65,7 +65,7 @@ export function ThemeChooser({ labelledBy, submitLabel, pinned = false }: ThemeC
         className={cn(
           'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6',
           pinned &&
-            'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+            'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:border-t-2 [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
         )}
       >
         <p id={statusId} aria-live="polite" className="text-center text-sm text-muted-foreground">

@@ -18,7 +18,7 @@ export function Streak() {
     <Chip
       variant="solid"
       data-testid="streak"
-      className="mt-1 shrink-0 bg-coral text-base text-coral-foreground motion-safe:animate-bounce-in"
+      className="shrink-0 bg-coral text-base text-coral-foreground motion-safe:animate-bounce-in"
     >
       <span aria-hidden>🔥</span>
       <span className="sr-only">Série&nbsp;:</span>

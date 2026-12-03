@@ -1,6 +1,8 @@
 // A pill label (cute-alism, D-011): a theme name with its colour dot, a tag,
 // a small status. `asChild` puts the chip's look on a button or link
-// (onboarding's theme picker), which then needs its own 44px height.
+// (onboarding's theme picker), which then needs its own 44px height and the
+// `tap` utility for its hover and press. Text never goes under 14px (taste:
+// nothing under 13px), so there is one chip size.
 import * as React from 'react'
 import { cva, type VariantProps } from 'class-variance-authority'
 import { Slot } from 'radix-ui'
@@ -8,7 +10,7 @@ import { Slot } from 'radix-ui'
 import { cn } from '@/lib/utils'
 
 const chipVariants = cva(
-  'inline-flex items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid',
+  'inline-flex items-center gap-2 rounded-full border-2 px-3 py-1 text-sm font-semibold whitespace-nowrap focus-ring transition-colors',
   {
     variants: {
       variant: {

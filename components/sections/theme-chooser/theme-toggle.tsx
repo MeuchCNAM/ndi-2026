@@ -21,8 +21,13 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
       asChild
       variant={pressed ? 'solid' : 'outline'}
       className={cn(
-        'relative min-h-14 w-full gap-2 rounded-3xl py-2 pr-2 pl-1.5 text-base whitespace-normal transition-[background-color,color,transform] active:scale-95',
-        pressed ? colors.block : 'border-border bg-night-raised text-cream',
+        // A pill like every control; `tap` steps on hover and sinks on press
+        // (D-014), and the border brightens, which is what reduced motion keeps.
+        // The transition list replaces the Chip's colours-only one.
+        'relative min-h-14 w-full tap gap-2 py-2 pr-2 pl-1.5 text-base whitespace-normal transition-[transform,background-color,border-color,color] [@media(max-height:760px)]:min-h-12',
+        pressed
+          ? colors.block
+          : 'border-border bg-night-raised text-cream hover:border-muted-foreground active:border-cream',
       )}
     >
       <button type="button" aria-pressed={pressed} onClick={() => onToggle(theme.id)}>

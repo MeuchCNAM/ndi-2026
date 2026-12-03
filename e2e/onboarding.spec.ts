@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('first launch: choose themes, then « C’est parti » saves them and goes home', async ({
+test('first launch: choose themes, then « Voir mon wrap du jour » saves them and goes home', async ({
   page,
 }) => {
   await page.goto('/bienvenue')
@@ -20,7 +20,7 @@ test('first launch: choose themes, then « C’est parti » saves them and goes 
 
   const group = page.getByRole('group')
   await expect(group.getByRole('button')).toHaveCount(8)
-  const start = page.getByRole('button', { name: 'C’est parti' })
+  const start = page.getByRole('button', { name: 'Voir mon wrap du jour' })
   await expect(start).toBeDisabled()
 
   const oceans = group.getByRole('button', { name: 'Océans' })
@@ -38,7 +38,7 @@ test('first launch: choose themes, then « C’est parti » saves them and goes 
 test('unchoosing the last theme disables the button again', async ({ page }) => {
   await page.goto('/bienvenue')
   const climat = page.getByRole('button', { name: 'Climat' })
-  const start = page.getByRole('button', { name: 'C’est parti' })
+  const start = page.getByRole('button', { name: 'Voir mon wrap du jour' })
   await climat.click()
   await expect(start).toBeEnabled()
   await climat.click()
@@ -52,7 +52,7 @@ test('works with the keyboard alone', async ({ page }) => {
   await sante.focus()
   await page.keyboard.press('Space')
   await expect(sante).toHaveAttribute('aria-pressed', 'true')
-  await page.getByRole('button', { name: 'C’est parti' }).focus()
+  await page.getByRole('button', { name: 'Voir mon wrap du jour' }).focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL('/')
   expect(await storedThemes(page)).toEqual(['sante'])
