@@ -107,6 +107,11 @@
   /* One radius for every card and panel (`rounded-card`); controls are pills
    * (`rounded-full`). One scale, so a screen never mixes three corners. */
   --radius-card: calc(var(--radius) * 2);
+
+  /* The phone column's soft edge on wider screens (`sm:shadow-column`):
+   * outside the app, over the blurred backdrop, never inside the design
+   * (D-015's one shadow). */
+  --shadow-column: 0 0 4rem 0 color-mix(in oklab, var(--ink) 16%, transparent);
 }
 
 /* Bouncy entrance: `motion-safe:animate-bounce-in` (never without the
@@ -117,6 +122,23 @@
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   --animate-bounce-in: bounce-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+  /* The desktop backdrop's drift (issue #47): the blurred blob field turns
+   * and slides a little over two minutes, then back. Linear, like every loop;
+   * `motion-safe:` only, so it rests under reduced motion. */
+  --animate-backdrop-drift: backdrop-drift 120s linear infinite alternate;
+
+  @keyframes backdrop-drift {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(4%, -3%, 0) rotate(8deg);
+    }
+    100% {
+      transform: translate3d(-3%, 3%, 0) rotate(-6deg);
+    }
+  }
 
   @keyframes bounce-in {
     0% {

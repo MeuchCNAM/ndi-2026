@@ -239,6 +239,19 @@ D-011's token names still work as aliases (`night` → ink, `night-raised` →
 raised, `cream` → on-ink, `coral` → pink, `lime` → pop, `lavender` → lilac),
 so screens built on them keep their meaning; new code uses the role names.
 Renaming the old ones away can come later.
+_Built in #47 (the desktop sides):_ wider than the column (`sm` and up),
+`components/layout/backdrop.tsx` fills the sides with three large `blue`,
+`lilac` and `pink` blobs under one heavy blur, drifting over two minutes
+(`motion-safe:animate-backdrop-drift`, still under reduced motion), and the
+column takes `sm:shadow-column` and a faint `ring-ink/10`. **This is the one
+exception to "no shadows, no gradients"**, at the team's request: blur and
+shadow live outside the column only, never inside the design. A page tints
+the sides with one colour by setting `--backdrop` on `<html>` (it crossfades
+over the blobs; remove it to go back); the how-to sits at the top of
+`app-frame.tsx`. Cost: the blur sits on a still child of the one moving
+(`will-change: transform`) layer, so Chrome draws it once into that layer
+and only slides it; blurring the moving layer itself re-ran the blur every
+frame (10 fps in a 4× CPU-throttled headless run, 60 fps this way).
 
 ### D-016 Wrap motion: CSS that ends at rest, no library
 
