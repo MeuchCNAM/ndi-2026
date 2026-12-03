@@ -15,5 +15,3 @@ export const themeColors = {
   },
   villes: { block: 'bg-theme-villes text-theme-villes-foreground', dot: 'bg-theme-villes' },
 } as const
-
-export type ThemeColor = keyof typeof themeColors

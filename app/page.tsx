@@ -1,17 +1,18 @@
-// Design showcase (issue #2): the tokens, fonts and primitives every screen
-// builds on, until the real home replaces this page.
-import { Buttons } from './_sections/buttons'
-import { Hero } from './_sections/hero'
-import { SampleSlide } from './_sections/sample-slide'
-import { Themes } from './_sections/themes'
+// Home (#10): the screen people come back to. The wrap of the day first,
+// the streak, then every wrap by theme. The page is a Server Component; the
+// parts that read the saved state (D-009) are small client sections.
+import { AllWraps } from './_sections/all-wraps'
+import { FirstVisit } from './_sections/first-visit'
+import { Header } from './_sections/header'
+import { TodayWrap } from './_sections/today-wrap'
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
-      <Hero />
-      <SampleSlide />
-      <Themes />
-      <Buttons />
+    <main className="flex flex-1 flex-col gap-8 pb-12">
+      <FirstVisit />
+      <Header />
+      <TodayWrap />
+      <AllWraps />
     </main>
   )
 }
