@@ -38,7 +38,7 @@ export function EndActions({ theme, name, written }: EndActionsProps) {
       <div className="flex flex-col motion-safe:animate-rise" style={delay(START + 1850)}>
         <Button asChild size="lg" variant="secondary" className={WRAPS}>
           <Link href={next ? `/wrap/${next.id}` : '/'}>
-            {next ? `Wrap suivant : ${next.name}` : 'Retour à l’accueil'}
+            {next ? `Wrap suivant : ${next.name}` : 'Retour à l’accueil'}
             <ArrowRight aria-hidden />
           </Link>
         </Button>
