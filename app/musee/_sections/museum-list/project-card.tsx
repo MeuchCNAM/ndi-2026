@@ -26,6 +26,7 @@ import { cn } from '@/lib/utils'
 
 import { CardActions } from './card-actions'
 import { CardBand } from './card-band'
+import { CardCredit } from './card-credit'
 import { CardHead } from './card-head'
 import { CardPhoto } from './card-photo'
 import { CardSummary } from './card-summary'
@@ -104,7 +105,16 @@ export function ProjectCard({ project, next, fresh, today, onUnfollow, onSeen }:
         {project.link ? (
           <OfficialLink link={project.link} className={cn('-my-2', !open && 'md:hidden')} />
         ) : null}
-        <CardActions open={open} panelId={panelId} onToggle={toggle} onUnfollow={onUnfollow} />
+        <CardActions
+          name={project.name}
+          open={open}
+          panelId={panelId}
+          onToggle={toggle}
+          onUnfollow={onUnfollow}
+        />
+        {project.image ? (
+          <CardCredit image={project.image} className="-mt-1 -mb-3 hidden md:inline-flex" />
+        ) : null}
       </div>
     </article>
   )
