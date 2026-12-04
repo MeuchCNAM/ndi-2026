@@ -1,21 +1,16 @@
-// First launch (feature 1): the pitch, then « Qu’est-ce qui te fait
-// vibrer ? » and the theme chooser. Home sends first-time visitors here;
-// « Voir mon wrap du jour » saves the themes and goes home, where it waits.
+// First launch, step 1 of 2 (#82): what the app is, and one button to step 2
+// (/bienvenue/themes), where the themes are chosen. Home sends first-time
+// visitors here. Two routes, so the browser's back button walks the steps.
 import type { Metadata } from 'next'
-
-import { ThemeChooser } from '@/components/sections/theme-chooser'
 
 import { Intro } from './_sections/intro'
 
 export const metadata: Metadata = { title: 'Bienvenue · Ça marche.' }
 
-const QUESTION_ID = 'bienvenue-question'
-
 export default function Bienvenue() {
   return (
-    <main className="flex flex-1 flex-col gap-4 px-4">
-      <Intro questionId={QUESTION_ID} />
-      <ThemeChooser labelledBy={QUESTION_ID} submitLabel="Voir mon wrap du jour" pinned />
+    <main className="flex flex-1 flex-col gap-6 px-6 short:gap-3 short:px-4">
+      <Intro />
     </main>
   )
 }

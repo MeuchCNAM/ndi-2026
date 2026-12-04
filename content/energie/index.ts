@@ -32,7 +32,7 @@ export const energie: Wrap = {
     },
     {
       kind: 'figure',
-      color: 'lime',
+      color: 'blue',
       year: 2019,
       value: '−80 %',
       label: 'sur le prix des panneaux solaires, de 2010 à 2019.',
