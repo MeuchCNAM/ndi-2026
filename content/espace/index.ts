@@ -53,7 +53,7 @@ export const espace: Wrap = {
     },
     {
       kind: 'photo',
-      color: 'coral',
+      color: 'lavender',
       year: 2015,
       image: img.falconStage,
       line: '21 décembre 2015 : pour la première fois, un étage de fusée qui a lancé des satellites revient se poser debout.',
@@ -61,7 +61,7 @@ export const espace: Wrap = {
     },
     {
       kind: 'text',
-      color: 'lavender',
+      color: 'coral',
       year: 2021,
       title: 'Webb s’envole',
       body: '25 décembre 2021 : une Ariane 5 lance le télescope James Webb. Il va voir les premières galaxies.',
@@ -89,19 +89,19 @@ export const espace: Wrap = {
     },
     {
       kind: 'figure',
-      color: 'coral',
+      color: 'lavender',
       year: 2025,
       value: '1 000',
       label:
         'activations de la Charte « Espace et catastrophes majeures » : ses satellites cartographient les sinistres pour les secours.',
       detail:
-        'Fondée par l’ESA, le CNES et l’Agence spatiale canadienne, la Charte fonctionne depuis le 1er novembre 2000. Sa 1 000e activation, le 3 novembre 2025, suit un séisme en Afghanistan. 17 agences, plus de 270 satellites, 146 pays aidés.',
+        'Fondée par l’ESA, le CNES et l’Agence spatiale canadienne, la Charte fonctionne depuis le 1ᵉʳ novembre 2000. Sa 1 000e activation, le 3 novembre 2025, suit un séisme en Afghanistan. 17 agences, plus de 270 satellites, 146 pays aidés.',
       sources: [s.charter1000],
       link: { label: 'Site officiel', url: 'https://disasterscharter.org' },
     },
     {
       kind: 'photo',
-      color: 'lavender',
+      color: 'coral',
       year: 2026,
       image: img.earthset,
       line: '6 avril 2026 : les quatre d’Artemis II vont plus loin de la Terre que personne avant eux.',
@@ -126,10 +126,10 @@ export const espace: Wrap = {
       title: 'Et maintenant ?',
       body: '2026 → 2046 : ce qui se prépare. Trois chantiers, dans l’ordre du calendrier.',
     },
-    { kind: 'project', color: 'lime', projectId: co2m.id },
+    { kind: 'project', color: 'lavender', projectId: co2m.id },
     {
       kind: 'year',
-      color: 'lavender',
+      color: 'lime',
       year: 2029,
       line: 'L’astéroïde Apophis frôle la Terre. Une sonde européenne l’attend.',
     },
@@ -143,10 +143,10 @@ export const espace: Wrap = {
         'Des États, des agences, des entreprises et des associations. L’Espagne est devenue le 21e État signataire en 2025. Tous visent le même cap : plus aucun nouveau débris en 2030.',
       sources: [s.esaZeroDebris200],
     },
-    { kind: 'project', color: 'lime', projectId: zeroDebris.id },
+    { kind: 'project', color: 'lavender', projectId: zeroDebris.id },
     {
       kind: 'remains',
-      color: 'lavender',
+      color: 'lime',
       title: 'Ce qui reste à faire',
       items: [
         {
