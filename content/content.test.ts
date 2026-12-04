@@ -214,6 +214,7 @@ describe.each(wraps.map((wrap) => [wrap.theme, wrap] as const))('the %s wrap', (
       expect(text, 'non-breaking space before : ; ! ? % »').not.toMatch(/ [:;!?%»]/)
       expect(text, 'non-breaking space after «').not.toMatch(/« /)
       expect(text, 'non-breaking space between thousands').not.toMatch(/\d \d{3}\b/)
+      expect(text, 'write « 1ᵉʳ » with a superscript').not.toMatch(/\b1er\b/)
     }
   })
 })
