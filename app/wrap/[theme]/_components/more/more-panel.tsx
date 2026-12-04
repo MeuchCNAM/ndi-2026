@@ -26,7 +26,10 @@ import { useDragClose } from './use-drag-close'
 
 type MorePanelProps = {
   more: More
-  /** The pill is its icon only (named for screen readers), so it shares the project slide's row with « Suivre ce projet ». */
+  /**
+   * The pill is its icon only, so it shares the project slide's row with
+   * « Suivre ce projet »; its label slides out on hover and keyboard focus.
+   */
   compact?: boolean
   className?: string
   style?: CSSProperties
@@ -38,9 +41,25 @@ export function MorePanel({ more, compact = false, className, style }: MorePanel
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="secondary" size="sm" className={className} style={style}>
+        <Button
+          variant="secondary"
+          size="sm"
+          className={cn(compact && 'group/more gap-0', className)}
+          style={style}
+        >
           <BookOpen aria-hidden />
-          <span className={cn(compact && 'sr-only')}>En savoir plus</span>
+          {compact ? (
+            // Compact: the icon alone, the label slid out on hover or keyboard
+            // focus. A 0fr → 1fr column eases its width without a fixed size;
+            // the words stay in the DOM, so the button keeps its name.
+            <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-300 ease-out group-hover/more:grid-cols-[1fr] group-focus-visible/more:grid-cols-[1fr] motion-reduce:transition-none">
+              <span className="overflow-hidden whitespace-nowrap">
+                <span className="pl-1.5">En savoir plus</span>
+              </span>
+            </span>
+          ) : (
+            'En savoir plus'
+          )}
         </Button>
       </SheetTrigger>
       <SheetContent
