@@ -47,11 +47,13 @@ const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0
  * The whole screen on a phone; from `md` a card on the stage (#132): the
  * story's 9:16, as tall as the stage leaves room for, but never narrower
  * than the phone the slides are made for (390px): a short window gives
- * up the ratio, not the slide.
+ * up the ratio, not the slide. The card is the `slide-card` container, so
+ * slides go compact when it is short (the `short` variant, #146), whatever
+ * the window's height. Only from `md`: the phone keeps the window rule.
  */
 const CARD = cn(
   'relative isolate flex h-dvh flex-col overflow-hidden on-color',
-  'md:aspect-9/16 md:h-full md:max-w-[calc(100vw-12rem)] md:min-w-[min(24.375rem,calc(100vw-12rem))] md:shrink-0 md:rounded-card md:border-3 md:border-ink xl:max-h-192',
+  'md:@container-size/slide-card md:aspect-9/16 md:h-full md:max-w-[calc(100vw-12rem)] md:min-w-[min(24.375rem,calc(100vw-12rem))] md:shrink-0 md:rounded-card md:border-3 md:border-ink xl:max-h-192',
 )
 
 type PlayerProps = { wrap: Wrap; written: readonly WrittenWrap[] }

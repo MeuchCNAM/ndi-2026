@@ -707,8 +707,19 @@
 /*
  * Short screens (#46): a story slide never scrolls, so on a phone under
  * 700px tall (360×640, 375×667) spacing and type step down: `short:gap-3`.
+ * On the wrap stage (#146) the card is shorter than the window, so the
+ * same step also applies when the card itself (the `slide-card` size
+ * container, from `md`) is under 700px tall. Outside the card, only the
+ * window counts.
  */
-@custom-variant short (@media (max-height: 700px));
+@custom-variant short {
+  @media (max-height: 700px) {
+    @slot;
+  }
+  @container slide-card (max-height: 700px) {
+    @slot;
+  }
+}
 
 /*
  * Shorter still (#139): under 500px tall, a desktop at 200 % zoom (1440×900
