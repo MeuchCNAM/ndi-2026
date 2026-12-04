@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: 'Page introuvable · Munch' }
 
 export default function NotFound() {
   return (
-    <main className="flex flex-1 flex-col items-start justify-center gap-6 px-6">
+    <main className="page-wide flex flex-1 flex-col items-start justify-center gap-6 px-6 md:px-0">
       <h1 className="font-heading text-5xl/tight font-black text-balance">
         Cette page n’existe pas
       </h1>

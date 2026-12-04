@@ -3,8 +3,12 @@
 // D-015), with a faint ring and a soft shadow outside it so the column reads
 // as the app.
 //
-// From `lg`, a screen with the navigation (home, Mon musée, Mes thèmes, 404)
-// widens to 64rem (#106); the wrap player and first launch stay the column.
+// From `md` (D-023) there is no column: no ring, no shadow, no blobs. A
+// screen with the navigation (home, Mon musée, Mes thèmes, 404) fills the
+// window and puts its content in the `page-wide` container (globals.css).
+// The wrap player and the first launch keep a centred story width,
+// edge-free over a plain ground or the slide's colour, until their own
+// redesigns (#129, #132) give them a wide layout.
 //
 // Tinting the backdrop (for the wrap player, or any full-screen page): set
 // one colour in the `--backdrop` custom property on <html>; the sides fill
@@ -18,7 +22,7 @@
 //   }, [])
 //
 // Phones never see it (the column fills the screen), and it never touches
-// the column's own ground or text.
+// the column's own ground or text. From `md` it is the solid colour alone.
 import { cn } from '@/lib/utils'
 
 import { Backdrop } from './backdrop'
@@ -30,7 +34,7 @@ export function AppFrame({ className, ...props }: React.ComponentProps<'div'>) {
       <div
         data-slot="app-frame"
         className={cn(
-          'relative mx-auto flex min-h-dvh w-full max-w-120 flex-col overflow-x-clip bg-background sm:shadow-column sm:ring-1 sm:ring-ink/10 lg:has-data-[slot=top-nav]:max-w-5xl',
+          'relative mx-auto flex min-h-dvh w-full max-w-120 flex-col overflow-x-clip bg-background sm:shadow-column sm:ring-1 sm:ring-ink/10 md:shadow-none md:ring-0 md:has-data-[slot=bottom-nav]:max-w-none',
           className,
         )}
         {...props}

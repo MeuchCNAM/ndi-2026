@@ -29,6 +29,7 @@ needs.
 | D-020 | No CI: local checks only, PRs merged by their author (replaces D-007)                                               | agreed   |
 | D-021 | Production on Vercel from the `release` branch only, moved by `pnpm release` with a `prod-*` tag                    | agreed   |
 | D-022 | The app is called Munch, tagline « Le musée vivant des réussites, 2006 → 2046 »                                     | agreed   |
+| D-023 | No phone column from `md`: full-width frame, one shared container, top bar at `lg`, pill bar at `md`                | agreed   |
 
 ---
 
@@ -197,6 +198,8 @@ beside the bento, Mon musée and Mes thèmes use grids (container queries, so
 first launch keeps its column). The wrap player stays a story column, with
 previous / next arrows beside it for the mouse; first launch stays a column
 too. Visual checks add 1024 wide.
+_Amended by D-023 (#128):_ from `md` (768px) there is no phone column at
+all, and the 64rem width above is gone. Visual checks run at 390, 820 and 1440.
 
 ### D-012 Hosting
 
@@ -418,3 +421,36 @@ deployment list.
 tagline « Le musée vivant des réussites, 2006 → 2046 » (non-breaking
 spaces around the arrow). It replaces « Ça marche. » wherever that was the
 app's name; « des preuves que ça marche », the pitch's sentence, stays.
+
+### D-023 Wide screens drop the phone column
+
+**Agreed 2026-12-04 (#128).** Amends D-011's phone column (and #106's 64rem
+frame) and D-015's desktop sides. At 1440 the column was a thin strip in a
+blur, and a jury may well open the app on a laptop. Mobile first stays: the
+phone is the reference, and wider screens are designed on top of it.
+
+- **Under `md` (768px): unchanged.** The column, its ring, shadow and
+  blurred blobs still apply between `sm` and `md`.
+- **From `md`: no column, ring, shadow or blobs.** The ground fills the
+  window. A screen with the navigation puts its content in the `page-wide`
+  container from `app/globals.css`, so every screen shares the top bar's
+  edges: 756px at `md`, 1216px at `lg` (the 1280px container less its 32px
+  gutters). Below `md` it does nothing; from `md` it centres and keeps a
+  2rem gutter, so a section inside takes `md:px-0` instead of its phone
+  padding. The widths are also tokens (`max-w-page-md`, `max-w-page-lg`),
+  for a block that keeps the tablet width on a desktop. From `lg` the top
+  bar carries the wordmark, so home's own « Munch » title is `lg:sr-only`.
+- **Navigation.** Phone: the bottom bar. `md` to `lg`: the same bar floats
+  as a pill bar, centred and sticky 24px above the bottom, 52px pills, the
+  current one in `pop`. From `lg`: a top bar (`components/layout/top-nav.tsx`)
+  with the « Munch » wordmark and tagline on the left, the pills on the
+  right. Mon musée shows a dot on the phone and the count of new steps from
+  `md`. The links, and the screens that hide them, live in
+  `components/layout/nav-items.ts`.
+- **Wrap player and first launch** still own the viewport and hide the nav.
+  Until their own redesigns (#129, #132) they keep a centred story width
+  (30rem) with no ring or shadow, over the plain ground or, for the player,
+  the slide colour (`--backdrop`), now solid, without the blobs.
+
+Each screen's wide layout is its own issue (#129 to #133); container
+queries still serve components that go into columns.

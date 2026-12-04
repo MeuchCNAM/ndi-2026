@@ -22,7 +22,7 @@ export function AllWraps() {
     .toSorted((a, b) => Number(isFavourite(b.theme.id)) - Number(isFavourite(a.theme.id)))
 
   return (
-    <section aria-labelledby="all-title" className="flex flex-col gap-3 px-5">
+    <section aria-labelledby="all-title" className="flex flex-col gap-3 px-5 md:px-0">
       <div className="flex items-center justify-between gap-4">
         <h2 id="all-title" className="font-heading text-2xl font-bold">
           Tous les wraps

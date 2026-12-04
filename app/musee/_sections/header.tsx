@@ -4,7 +4,7 @@ export const TITLE_ID = 'musee-title'
 
 export function Header() {
   return (
-    <header className="flex flex-col gap-1 px-5 pt-10">
+    <header className="flex flex-col gap-1 px-5 pt-10 md:px-0">
       <h1
         id={TITLE_ID}
         tabIndex={-1}

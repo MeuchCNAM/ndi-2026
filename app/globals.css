@@ -304,6 +304,31 @@
   }
 }
 
+/*
+ * The page container (D-023): every wide screen uses the same two widths,
+ * 756px at `md` and 1216px at `lg` (the 1280px container less its 32px
+ * gutters), so their edges line up with the top bar's. Below `md` they do nothing (the
+ * phone column keeps each section's own padding); from `md` they centre the
+ * content and keep a 2rem (32px) gutter on each side, so a section inside
+ * drops its own side padding (`md:px-0`).
+ * The widths are tokens too (`max-w-page-md`, `max-w-page-lg`), for a block
+ * that keeps the tablet width on a desktop.
+ */
+@theme {
+  --container-page-md: 47.25rem; /* 756px */
+  --container-page-lg: 76rem; /* 1216px */
+}
+
+@utility page-wide {
+  @variant md {
+    width: min(100% - 4rem, var(--container-page-md));
+    margin-inline: auto;
+  }
+  @variant lg {
+    width: min(100% - 4rem, var(--container-page-lg));
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring;

@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: 'Mon musée · Munch' }
 
 export default function Musee() {
   return (
-    <main className="flex flex-1 flex-col gap-5 pb-12">
+    <main className="page-wide flex flex-1 flex-col gap-5 pb-12">
       <Header />
       <MuseumList />
     </main>
