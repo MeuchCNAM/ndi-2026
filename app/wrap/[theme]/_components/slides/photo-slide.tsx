@@ -16,9 +16,6 @@ import { cn } from '@/lib/utils'
 import { delay, START } from '../motion/delay'
 import type { SlideMotion } from '../motion/variants'
 import { slideFill } from '../slide-colors'
-import { OfficialLink } from '@/components/ui/official-link'
-import type { More } from '../more/more-content'
-import { MorePanel } from '../more/more-panel'
 import { PhotoCredit } from './photo-credit'
 import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
@@ -36,11 +33,10 @@ const PHOTO: Record<SlideMotion<'photo'>['entrance'], { frame: string; image: st
 type PhotoSlideProps = {
   slide: SlideOf<'photo'>
   theme: ThemeId
-  more: More | null
   motion: SlideMotion<'photo'>
 }
 
-export function PhotoSlide({ slide, theme, more, motion }: PhotoSlideProps) {
+export function PhotoSlide({ slide, theme, motion }: PhotoSlideProps) {
   const photo = PHOTO[motion.entrance]
   const { image } = slide
   return (
@@ -86,13 +82,6 @@ export function PhotoSlide({ slide, theme, more, motion }: PhotoSlideProps) {
           className="motion-safe:animate-rise"
           style={delay(START + 400)}
         />
-        <div
-          className="-mt-1 flex flex-wrap items-center gap-x-5 motion-safe:animate-rise"
-          style={delay(START + 450)}
-        >
-          {more ? <MorePanel more={more} /> : null}
-          {slide.link ? <OfficialLink link={slide.link} /> : null}
-        </div>
         <PhotoCredit
           image={image}
           className="-mt-3 motion-safe:animate-rise short:-mt-2"

@@ -56,7 +56,7 @@ export const nature: Wrap = {
       color: 'lavender',
       year: 2022,
       title: '30 % de la planète à protéger',
-      body: '19 décembre 2022, à Montréal : le monde adopte 23 cibles pour 2030, dont 30 % des terres et des mers protégées.',
+      body: 'À Montréal, le monde adopte 23 cibles pour 2030, dont 30 % des terres et des mers protégées.',
       sources: [s.cbdDecision15_4],
       link: { label: 'Site officiel', url: 'https://www.cbd.int/gbf' },
     },
