@@ -23,7 +23,7 @@ import { SourceList } from './source-list'
 
 type MorePanelProps = {
   more: More
-  /** On short phones, the pill is its icon only, so it shares the project slide's row with « Suivre ce projet ». */
+  /** The pill is its icon only (named for screen readers), so it shares the project slide's row with « Suivre ce projet ». */
   compact?: boolean
   className?: string
   style?: CSSProperties
@@ -35,7 +35,7 @@ export function MorePanel({ more, compact = false, className, style }: MorePanel
       <SheetTrigger asChild>
         <Button variant="secondary" size="sm" className={className} style={style}>
           <BookOpen aria-hidden />
-          <span className={cn(compact && 'short:sr-only')}>En savoir plus</span>
+          <span className={cn(compact && 'sr-only')}>En savoir plus</span>
         </Button>
       </SheetTrigger>
       <SheetContent
