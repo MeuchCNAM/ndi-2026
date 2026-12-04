@@ -448,9 +448,11 @@ phone is the reference, and wider screens are designed on top of it.
   `md`. The links, and the screens that hide them, live in
   `components/layout/nav-items.ts`.
 - **Wrap player and first launch** still own the viewport and hide the nav.
-  Until their own redesigns (#129, #132) they keep a centred story width
-  (30rem) with no ring or shadow, over the plain ground or, for the player,
-  the slide colour (`--backdrop`), now solid, without the blobs.
+  By default they keep a centred story width (30rem) with no ring or shadow,
+  over the plain ground or, for the player, the slide colour
+  (`--backdrop`), now solid, without the blobs. A screen opts in to the
+  full window by putting `data-frame="wide"` on its `<main>` (#137); the
+  frame is never edited for one screen.
 
 Each screen's wide layout is its own issue (#129 to #133); container
 queries still serve components that go into columns.

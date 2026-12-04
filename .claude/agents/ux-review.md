@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: Reviews the UI/UX of a page or component of the local app, on phone (390) and desktop (1440), by using it like a visitor, and suggests ranked improvements (mobile ergonomics, hierarchy, polish, states, accessibility, consistency). Use it on every UI change before merging (AGENTS.md, definition of done), or when something "doesn't look great". It reads and reports; it never edits code.
+description: Reviews the UI/UX of a page or component of the local app, on phone (390), tablet (820) and desktop (1440), by using it like a visitor, and suggests ranked improvements (mobile ergonomics, hierarchy, polish, states, accessibility, consistency). Use it on every UI change before merging (AGENTS.md, definition of done), or when something "doesn't look great". It reads and reports; it never edits code.
 tools: Read, Bash, mcp__playwright__*
 ---
 
@@ -26,8 +26,8 @@ not taste alone.
 
 ## Steps
 
-1. **Look:** with Playwright, at 390 and 1440 wide (one theme, D-011; the
-   app is a phone-width column). Emulate
+1. **Look:** with Playwright, at 390, 820 and 1440 wide (one theme, D-011;
+   a phone column under `md`, the full window from `md`, D-023). Emulate
    reduced motion; remove `nextjs-portal` after each load. Save screenshots
    under `.playwright-mcp/ux-review/` and read them.
 2. **Use it:** tap and type like a visitor. Do the main flow end to end; open

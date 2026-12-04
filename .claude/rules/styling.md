@@ -37,20 +37,31 @@ Tailwind v4 utilities only. **All design values live in `app/globals.css`.**
 ## Layout
 
 Mobile-first: design for 360–430 wide, one hand, thumb reach. Touch targets
-at least 44×44px. Up to `lg` (1024px) the app is a phone-width column (max
-30rem) centred on larger screens (D-011).
+at least 44×44px. The phone is the reference; wider screens are designed on
+top of it (D-023).
 
-From `lg`, screens with the navigation (home, Mon musée, Mes thèmes, 404)
-widen to 64rem (`components/layout/app-frame.tsx`): the navigation moves to
-the top and content may take columns. The wrap player and the first launch
-stay the column.
+- **Under `md` (768px):** the app is a phone-width column (max 30rem),
+  centred over the blurred backdrop between `sm` and `md` (D-011).
+- **From `md`:** no column. The ground fills the window and content sits in
+  the shared container `page-wide` (`app/globals.css`): 756px at `md`,
+  1216px at `lg`, centred with a 2rem gutter. Sections inside it take
+  `md:px-0` instead of their phone padding. For a block that keeps the
+  tablet width on a desktop, use `max-w-page-md` or `max-w-page-lg`.
+  Never invent another page width.
+- **Navigation:** the bottom bar on a phone, a floating pill bar from `md`,
+  and the top bar with the wordmark from `lg`
+  (`components/layout/nav-items.ts`, `top-nav.tsx`, `bottom-nav.tsx`).
+- **Screens without the nav** (first launch, wrap player) fill the window
+  only when their `<main>` carries `data-frame="wide"`. Without it they stay
+  a centred story column. Never edit the frame for one screen.
 
 - A component that goes into columns asks its container (`@container`,
-  `@2xl:grid-cols-2`), not the viewport; page composition may use `lg:`.
+  `@2xl:grid-cols-2`), not the viewport; page composition uses `md:` and
+  `lg:`.
 - Anything made for the mouse (the player's side arrows) is `hidden
-  lg:inline-flex`: phones keep taps and swipes.
-- Check at 360×640, 390, 1024 and 1440 wide: no sideways scroll, and the
-  column must look intentional, not stranded.
+  lg:inline-flex`: phones and tablets keep taps and swipes.
+- Check at 360×640, 390, 820 and 1440 wide: no sideways scroll, and no wide
+  screen that looks like a stretched phone layout.
 
 ## Typography
 

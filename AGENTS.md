@@ -142,8 +142,9 @@ suppression (`oxlint-disable-next-line`) names the rule and says why after
 
 1. `pnpm check` passes (a Stop hook runs typecheck + lint for you; the commit
    hook formats and fixes what it can, and blocks on the rest).
-2. UI changes are looked at in a browser at phone (390) and desktop (1440)
-   widths (D-011: one theme, a phone-width column): the `visual-check` subagent does it
+2. UI changes are looked at in a browser at phone (390), tablet (820) and
+   desktop (1440) widths (D-011: one theme; D-023: no phone column from
+   `md`): the `visual-check` subagent does it
    with the Playwright MCP server (headless). The `ux-review` subagent then
    reviews it. Apply its musts and in-scope shoulds without asking, then run
    it once more (once only). Out-of-scope items become issues.
