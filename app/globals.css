@@ -294,7 +294,11 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
   text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
-  transition: text-decoration-color 150ms var(--ease-ui);
+  /* Zero specificity, so `tap` (whose list already eases the underline
+     colour) keeps its transform transition on a `tap link-line` link (#60). */
+  :where(&) {
+    transition: text-decoration-color 150ms var(--ease-ui);
+  }
   &:hover {
     text-decoration-color: currentColor;
   }
