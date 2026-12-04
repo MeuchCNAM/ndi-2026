@@ -14,6 +14,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 
 import { StepMark } from '../_components/step-mark'
+import { Wordmark } from '../_components/wordmark'
 import { intro } from '../_content/intro'
 import { IntroText } from './intro-text'
 import { at, LETTER_STEP, TITLE_AT } from './intro-timing'
@@ -25,13 +26,7 @@ export function Intro() {
   return (
     <>
       <div className="flex items-center justify-end pt-5 md:justify-between md:py-7 max-md:short:pt-3">
-        {/* The h1 already says « dans Munch. »: the wordmark is the picture. */}
-        <span
-          aria-hidden
-          className="hidden font-heading text-3xl font-black tracking-tight md:block"
-        >
-          Munch
-        </span>
+        <Wordmark />
         <StepMark step={1} />
       </div>
       <div className="flex flex-1 flex-col gap-6 md:gap-8 md:pb-8 lg:grid lg:grid-cols-12 lg:content-center lg:items-center lg:gap-6 lg:pb-12 max-md:short:gap-3">
