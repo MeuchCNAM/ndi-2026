@@ -4,6 +4,13 @@
 // by /themes to change them later. The choice is a draft until the pill is
 // pressed, so leaving /themes without saving changes nothing; it starts from
 // the stored themes once the store is ready (D-009).
+//
+// Wide (#130): from the tablet width the chips become colour tiles
+// (ThemeTile), and from the desktop width the page's intro, the count and
+// the button take a left column beside a 4 × 2 grid of tiles. That is why the
+// intro is passed in: it has to sit in the chooser's grid. The widths ask the
+// form's container (@2xl from `md`, @4xl from `lg`, in page-wide).
+import { ArrowRight } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useId, useState } from 'react'
 
@@ -12,9 +19,12 @@ import { themes } from '@/content'
 import { useStore } from '@/hooks/use-store'
 import { cn } from '@/lib/utils'
 
+import { ThemeTile } from './theme-tile'
 import { ThemeToggle } from './theme-toggle'
 
 type ThemeChooserProps = {
+  /** The page's title (and its intro line): above the chips, in the left column on a desktop. */
+  intro: React.ReactNode
   /** Id of the heading that asks the question: it names the group of chips. */
   labelledBy: string
   submitLabel: string
@@ -38,6 +48,7 @@ function statusText(count: number): string {
 }
 
 export function ThemeChooser({
+  intro,
   labelledBy,
   submitLabel,
   pinned = false,
@@ -61,35 +72,64 @@ export function ThemeChooser({
   }
 
   return (
-    <form onSubmit={save} className="@container flex flex-1 flex-col gap-4">
-      <fieldset aria-labelledby={labelledBy} className="min-w-0">
-        <ul className="grid grid-cols-2 gap-3 pt-2 @2xl:grid-cols-4 [@media(max-height:760px)]:gap-2">
-          {themes.map((theme, i) => (
-            <li
-              key={theme.id}
-              className={cn(entrance && 'motion-safe:animate-pop')}
-              style={entrance ? { animationDelay: `${CHIPS_AT + i * CHIP_STEP}ms` } : undefined}
-            >
-              <ThemeToggle theme={theme} pressed={chosen.includes(theme.id)} onToggle={toggle} />
-            </li>
-          ))}
-        </ul>
-      </fieldset>
-      {/* mt-auto: at the bottom of a short page, in thumb reach; pinned, whatever the scroll. */}
-      <div
-        className={cn(
-          // Wide: the button follows the chips instead of sinking to the screen's foot.
-          'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6 @2xl:mt-6 @2xl:w-96 @2xl:self-center',
-          pinned &&
-            'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
-        )}
-      >
-        <p id={statusId} aria-live="polite" className="text-center text-sm text-muted-foreground">
-          {statusText(chosen.length)}
-        </p>
-        <Button type="submit" size="lg" disabled={chosen.length === 0} aria-describedby={statusId}>
-          {submitLabel}
-        </Button>
+    <form onSubmit={save} className="@container flex flex-1 flex-col">
+      <div className="flex flex-1 flex-col gap-4 @4xl:grid @4xl:grid-cols-12 @4xl:grid-rows-[1fr_auto_auto_1fr] @4xl:gap-x-6 @4xl:gap-y-0">
+        <div className="@4xl:col-span-4 @4xl:row-start-2 @4xl:pr-4">{intro}</div>
+        <fieldset
+          aria-labelledby={labelledBy}
+          className="min-w-0 @4xl:col-span-8 @4xl:col-start-5 @4xl:row-span-4 @4xl:row-start-1 @4xl:self-center"
+        >
+          <ul className="grid grid-cols-2 gap-3 pt-2 @2xl:gap-4 @2xl:pt-4 @4xl:grid-cols-4 @4xl:pt-0 [@media(max-height:760px)]:gap-2">
+            {themes.map((theme, i) => (
+              <li
+                key={theme.id}
+                className={cn(entrance && 'motion-safe:animate-pop')}
+                style={entrance ? { animationDelay: `${CHIPS_AT + i * CHIP_STEP}ms` } : undefined}
+              >
+                <ThemeToggle
+                  theme={theme}
+                  pressed={chosen.includes(theme.id)}
+                  onToggle={toggle}
+                  className="@2xl:hidden"
+                />
+                <ThemeTile
+                  theme={theme}
+                  pressed={chosen.includes(theme.id)}
+                  onToggle={toggle}
+                  className="hidden @2xl:flex"
+                />
+              </li>
+            ))}
+          </ul>
+        </fieldset>
+        {/* mt-auto: at the bottom of a short page, in thumb reach; pinned, whatever the scroll. */}
+        <div
+          className={cn(
+            'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6 @2xl:gap-3 @2xl:pt-6',
+            pinned &&
+              'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+            // Desktop: under the intro, in the left column, never pinned.
+            '@4xl:static @4xl:col-span-4 @4xl:row-start-3 @4xl:mt-9 @4xl:py-0 @4xl:pr-4',
+          )}
+        >
+          <p
+            id={statusId}
+            aria-live="polite"
+            className="text-center text-sm text-muted-foreground @2xl:text-base @2xl:font-bold @2xl:text-foreground @4xl:text-left"
+          >
+            {statusText(chosen.length)}
+          </p>
+          <Button
+            type="submit"
+            size="lg"
+            disabled={chosen.length === 0}
+            aria-describedby={statusId}
+            className="@2xl:h-16 @4xl:h-15"
+          >
+            {submitLabel}
+            <ArrowRight aria-hidden className="hidden @2xl:block" />
+          </Button>
+        </div>
       </div>
     </form>
   )

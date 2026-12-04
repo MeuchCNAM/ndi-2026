@@ -14,24 +14,29 @@ const TITLE_ID = 'themes-title'
 export default function Themes() {
   return (
     <main className="page-wide flex flex-1 flex-col gap-4 px-4 md:px-0 lg:pt-4">
-      <header className="flex flex-col items-start gap-3 pt-4">
-        <Button asChild variant="ghost" size="sm" className="-ml-4">
-          <Link href="/">
-            <ArrowLeft aria-hidden />
-            Retour
-          </Link>
-        </Button>
-        <h1
-          id={TITLE_ID}
-          className="font-heading text-4xl/tight font-black tracking-tight text-balance"
-        >
-          Mes thèmes
-        </h1>
-        <p className="text-base/snug text-muted-foreground">
-          Ton wrap du jour est tiré de ces thèmes.
-        </p>
-      </header>
-      <ThemeChooser labelledBy={TITLE_ID} submitLabel="Enregistrer mes thèmes" />
+      <ThemeChooser
+        intro={
+          <header className="flex flex-col items-start gap-3 pt-4 @4xl:pt-0">
+            <Button asChild variant="ghost" size="sm" className="-ml-4">
+              <Link href="/">
+                <ArrowLeft aria-hidden />
+                Retour
+              </Link>
+            </Button>
+            <h1
+              id={TITLE_ID}
+              className="font-heading text-4xl/tight font-black tracking-tight text-balance md:text-7xl/none"
+            >
+              Mes thèmes
+            </h1>
+            <p className="text-base/snug text-muted-foreground md:text-lg/snug">
+              Ton wrap du jour est tiré de ces thèmes.
+            </p>
+          </header>
+        }
+        labelledBy={TITLE_ID}
+        submitLabel="Enregistrer mes thèmes"
+      />
     </main>
   )
 }
