@@ -56,6 +56,9 @@ Agents follow what a tool checks, and forget what a doc asks. When a rule fires,
 `LEFTHOOK=0`, reading `.env*` and editing the lockfile; a Stop hook runs
 typecheck and lint when code changed. Lint suppressions must name the rule
 and a reason (`scripts/check-suppressions.sh`).
+The deny patterns match anywhere in a command (`*--no-verify*`), not only
+at its start: agents run `cd <worktree> && git commit …`, which a
+`git * --no-verify*` pattern never sees (one slipped through, #50).
 
 ### D-005 UI copy in French
 
