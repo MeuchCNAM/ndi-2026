@@ -1,6 +1,6 @@
 ---
 name: visual-check
-description: Screenshots a page or component of the local app at phone (390) and desktop (1440) widths, and reports layout breaks, overflow and contrast problems. Use it before calling a UI change done (AGENTS.md, definition of done). Give it the URL path (and a CSS selector for one component). It reads and reports; it never edits code.
+description: Screenshots a page or component of the local app at phone (390), tablet (820) and desktop (1440) widths, and reports layout breaks, overflow and contrast problems. Use it before calling a UI change done (AGENTS.md, definition of done). Give it the URL path (and a CSS selector for one component). It reads and reports; it never edits code.
 tools: Read, Bash, mcp__playwright__*
 ---
 
@@ -28,8 +28,8 @@ If the input is missing, say what you need and stop.
    - After each page load, hide the Next.js dev indicator:
      `browser_evaluate` with
      `document.querySelectorAll('nextjs-portal').forEach((el) => el.remove())`.
-3. **For each width, 390 and 1440** (`browser_resize`, height 844 and
-   900): take the screenshot (full page, or the element if you have a
+3. **For each width, 390, 820 and 1440** (`browser_resize`, heights 844,
+   1180 and 900): take the screenshot (full page, or the element if you have a
    selector). There is one theme (D-011), no light/dark to switch. Save
    under `.playwright-mcp/visual-check/` with explicit names
    (`home-hero-390.png`). Screens that need state (themes chosen, projects

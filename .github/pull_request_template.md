@@ -14,7 +14,7 @@ reader (or agent) finds why the code looks this way. -->
 ## How it was verified
 
 - [ ] `pnpm check`
-- [ ] UI changes looked at in a browser: 390 and 1440 wide
+- [ ] UI changes looked at in a browser: 390, 820 and 1440 wide
 - [ ] `ux-review` run: musts and in-scope shoulds applied (listed below), out-of-scope ones opened as issues
 - [ ] `pnpm build`, if routing, data, config or dependencies changed
 
