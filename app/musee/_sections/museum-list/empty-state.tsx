@@ -20,8 +20,8 @@ export function EmptyState() {
         Suis un projet depuis un wrap
       </h2>
       <p className="text-base/snug font-semibold">
-        Dans chaque wrap, les projets de 2026 à 2046 ont un bouton «&nbsp;Suivre ce projet&nbsp;».
-        Ceux que tu suis arrivent ici, avec leur prochaine étape.
+        Dans chaque wrap, touche le marque-page d’un projet de 2026 à 2046 pour le suivre. Il arrive
+        ici, avec sa prochaine étape.
       </p>
       {pick ? (
         <Button asChild variant="ink" className="mt-2 self-start">

@@ -43,7 +43,10 @@ test('goes from a first launch to a followed project in Mon musée', async ({ pa
 
   await goTo(projectAt)
   await page.getByRole('button', { name: 'Suivre ce projet' }).click()
-  await expect(page.getByRole('button', { name: 'Suivi' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Suivre ce projet' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 
   await goTo(count - 1)
   await page.goto('/musee')
