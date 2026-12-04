@@ -108,7 +108,7 @@ export const sante: Wrap = {
     },
     {
       kind: 'figure',
-      color: 'coral',
+      color: 'lavender',
       year: 2026,
       value: '60 M',
       label: 'de vies sauvées par le vaccin contre la rougeole depuis 2000.',
@@ -125,7 +125,7 @@ export const sante: Wrap = {
     { kind: 'project', color: 'lime', projectId: polioEradication.id },
     {
       kind: 'year',
-      color: 'coral',
+      color: 'blue',
       year: 2030,
       line: 'L’échéance fixée pour en finir avec le ver de Guinée et freiner le cancer du col.',
     },
