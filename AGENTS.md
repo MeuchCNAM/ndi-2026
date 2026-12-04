@@ -4,8 +4,8 @@ Our entry for the [Nuit de l'Info](https://www.nuitdelinfo.com) 2026: one
 night (from the subject's reveal at sunset to 8 a.m.) to build an app on a
 subject we don't know yet, plus the partner challenges ("défis") we pick.
 One **Next.js** app, written mostly by coding agents working in parallel.
-Work is tracked in GitHub issues and lands through PRs that merge themselves
-once CI passes (D-008). No hosting yet.
+Work is tracked in GitHub issues and lands through PRs, merged by their
+author once local checks pass (D-008, D-020). No hosting yet.
 
 Everything here exists so that several agents can work at once at 3 a.m.
 without breaking each other's work: small files, tokens only, one checked
@@ -102,12 +102,14 @@ challenge (`gh label create` it when filling `docs/subject.md`).
    open an issue rather than fixing it on the side.
 5. **Open the PR** once `pnpm check` passes and the definition of done is
    met: `gh pr create`, following `.github/pull_request_template.md` (title
-   `type(scope): summary`, body `Fixes #12`). Then
-   `gh pr merge --auto --squash`: it merges itself when CI passes and closes
-   the issue. If CI fails (`gh pr checks`, `gh run view --log-failed`), fix
-   and push. If the PR conflicts with `main`, rebase on `origin/main`,
-   re-run `pnpm check` and push with `--force-with-lease`. If `main`'s own
-   CI run fails after your merge, fixing it comes before anything else.
+   `type(scope): summary`, at most 100 characters, body `Fixes #12`). There
+   is no CI (D-020): merge it yourself right away with
+   `gh pr merge <n> --squash` (auto-merge never fires without a status
+   check). If it conflicts with `main`, rebase on `origin/main`, re-run
+   `pnpm check`, push with `--force-with-lease`, then merge. Remove the
+   `in progress` label once merged. Merging is when your work first meets
+   everyone else's: run `pnpm test` on `main` right after, and fix it at once
+   if it went red.
 6. **Move on:** once it's merged, remove your worktree and take the next
    issue. Waiting for CI is not a reason to stop: claim another issue
    meanwhile.
@@ -128,10 +130,8 @@ pnpm ui:add <component>   # shadcn add, with the cn import fixed for our lint
 
 Git hooks (lefthook, installed by `pnpm install`): commitlint checks every
 commit message; oxlint + oxfmt fix staged files on commit; typecheck, unit
-tests and fallow run on push. CI (`.github/workflows/`, D-007) runs it all
-again plus the production build (Playwright isn't run, D-018):
-a PR merges only when its
-`CI passed` check is green. Don't bypass them
+tests and fallow run on push. There is no CI (D-020): these hooks and
+`pnpm check` are the only gate, so run them. Don't bypass them
 (`--no-verify` and `LEFTHOOK=0` are denied, D-004); fix what they report. A
 suppression (`oxlint-disable-next-line`) names the rule and says why after
 `--`.
