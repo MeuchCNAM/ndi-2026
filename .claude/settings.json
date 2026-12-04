@@ -52,7 +52,12 @@
       "Bash(gh pr merge * --admin*)",
       "Bash(gh api *rulesets*)",
       "Bash(gh repo delete*)",
-      "Bash(gh repo edit*)"
+      "Bash(gh repo edit*)",
+      "Bash(*--no-verify*)",
+      "Bash(*git commit -n *)",
+      "Bash(*git commit*-n -m*)",
+      "Bash(*LEFTHOOK=0*)",
+      "Bash(*gh * --admin*)"
     ]
   },
   "enabledMcpjsonServers": ["playwright"],
