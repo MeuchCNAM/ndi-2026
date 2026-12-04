@@ -39,7 +39,7 @@ test('comes after the page content in the keyboard order', async ({ page }) => {
   await expect(nav(page).getByRole('link', { name: 'Mon musée' })).toBeFocused()
 })
 
-for (const path of ['/bienvenue', '/wrap/oceans']) {
+for (const path of ['/bienvenue', '/bienvenue/themes', '/wrap/oceans']) {
   test(`is absent on the full-screen ${path}`, async ({ page }) => {
     await page.goto(path)
     await expect(page.locator('body')).toBeVisible()

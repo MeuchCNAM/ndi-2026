@@ -21,7 +21,12 @@ const items: NavItem[] = [
 // Screens that own the whole viewport: the wrap player, and the first launch
 // (the onboarding leads to the home on its own).
 function isHidden(pathname: string) {
-  return pathname === '/bienvenue' || pathname === '/wrap' || pathname.startsWith('/wrap/')
+  return (
+    pathname === '/bienvenue' ||
+    pathname.startsWith('/bienvenue/') ||
+    pathname === '/wrap' ||
+    pathname.startsWith('/wrap/')
+  )
 }
 
 function isCurrent(pathname: string, href: string) {
