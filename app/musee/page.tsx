@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 import { Header } from './_sections/header'
 import { MuseumList } from './_sections/museum-list'
 
-export const metadata: Metadata = { title: 'Mon musée · Ça marche.' }
+export const metadata: Metadata = { title: 'Mon musée · Munch' }
 
 export default function Musee() {
   return (

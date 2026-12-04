@@ -355,7 +355,7 @@
    * gone (its only state that moves to hidden); the future comes in. */
   --animate-pass: pass 0.8s var(--ease-settle) both;
   --animate-in-right: in-right 0.6s var(--ease-bounce) both;
-  /* The ending card (#41): slapped down like a sticker; « Ça marche. » stamped. */
+  /* The ending card (#41): slapped down like a sticker; « Munch » stamped. */
   --animate-slap: slap 0.8s var(--ease-bounce) both;
   --animate-stamp: stamp 0.6s var(--ease-bounce) both;
 

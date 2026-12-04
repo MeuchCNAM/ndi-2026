@@ -7,8 +7,8 @@ const GROUND = '#f7f3ff'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Ça marche. Le musée vivant des réussites',
-    short_name: 'Ça marche',
+    name: 'Munch. Le musée vivant des réussites, 2006\u00a0→\u00a02046',
+    short_name: 'Munch',
     description: 'Contre l’éco-anxiété, pas des bonnes nouvelles : des preuves que ça marche.',
     lang: 'fr',
     start_url: '/',

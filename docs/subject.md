@@ -11,7 +11,7 @@ What the juries judge. Every agent reads this before its first issue.
 > et 2046. Ce musée doit être ouvert et accessible à tous, et servir à
 > transmettre et inspirer.
 
-Our team's brief, built on it:
+Our team's brief, built on it (the app is called **Munch**, D-022):
 
 > **Le problème réel : l'éco-anxiété.** Une enquête internationale menée
 > auprès de 10 000 jeunes de 16 à 25 ans (France incluse) montre que 75 %

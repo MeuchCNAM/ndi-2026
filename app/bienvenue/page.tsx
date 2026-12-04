@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 
 import { Intro } from './_sections/intro'
 
-export const metadata: Metadata = { title: 'Bienvenue · Ça marche.' }
+export const metadata: Metadata = { title: 'Bienvenue · Munch' }
 
 export default function Bienvenue() {
   return (

@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button'
 import { StepMark } from '../_components/step-mark'
 import { themesStep } from './_content/question'
 
-export const metadata: Metadata = { title: 'Tes thèmes · Ça marche.' }
+export const metadata: Metadata = { title: 'Tes thèmes · Munch' }
 
 const QUESTION_ID = 'bienvenue-question'
 

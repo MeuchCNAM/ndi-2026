@@ -1,5 +1,5 @@
 // The ending card (#41, #8): « Ta carte Océans », a ticket in ink with the
-// wrap's 3 figures, what remains in one line, and the « Ça marche. » sticker.
+// wrap's 3 figures, what remains in one line, and the « Munch » sticker.
 // The same content as the shareable image (card-content.ts, carte.png/).
 // Entrance, the wrap's biggest: the card slaps down, its title arrives word
 // by word, the figures arrive and roll one after the other, the sticker stamps
@@ -94,7 +94,7 @@ export function EndCard({ card, motion }: EndCardProps) {
         className="absolute right-3 -bottom-4 -rotate-6 rounded-full border-2 border-ink bg-pop px-5 py-1.5 font-heading text-3xl font-black text-pop-foreground motion-safe:animate-stamp short:py-1 short:text-2xl"
         style={delay(AT.stamp)}
       >
-        Ça marche.
+        Munch
       </p>
       {CONFETTI.map((spot) => (
         <ColorDot

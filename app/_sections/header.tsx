@@ -3,7 +3,7 @@ export function Header() {
   return (
     <header className="flex flex-col gap-1 px-5 pt-10">
       <h1 className="font-heading text-4xl/none font-black tracking-tight motion-safe:animate-bounce-in">
-        Ça marche.
+        Munch
       </h1>
       <p className="text-base text-muted-foreground">
         Le musée vivant des réussites, 2006&nbsp;→&nbsp;2046

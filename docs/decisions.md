@@ -28,6 +28,7 @@ needs.
 | D-019 | Touch gestures with Pointer Events, our own drag on the Radix sheet; no gesture library, no vaul                    | agreed   |
 | D-020 | No CI: local checks only, PRs merged by their author (replaces D-007)                                               | agreed   |
 | D-021 | Production on Vercel from the `release` branch only, moved by `pnpm release` with a `prod-*` tag                    | agreed   |
+| D-022 | The app is called Munch, tagline « Le musée vivant des réussites, 2006 → 2046 »                                     | agreed   |
 
 ---
 
@@ -402,3 +403,10 @@ and the tag together. Releases are for big versions, when a person asks:
 merging an issue deploys nothing, and there are no preview deployments.
 `release` is never forced or committed to; roll back from Vercel's
 deployment list.
+
+### D-022 The app is called Munch
+
+**Agreed 2026-12-04 (#104).** Team decision: the app is **Munch**, with the
+tagline « Le musée vivant des réussites, 2006 → 2046 » (non-breaking
+spaces around the arrow). It replaces « Ça marche. » wherever that was the
+app's name; « des preuves que ça marche », the pitch's sentence, stays.

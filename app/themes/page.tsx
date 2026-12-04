@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { ThemeChooser } from '@/components/sections/theme-chooser'
 import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = { title: 'Mes thèmes · Ça marche.' }
+export const metadata: Metadata = { title: 'Mes thèmes · Munch' }
 
 const TITLE_ID = 'themes-title'
 
