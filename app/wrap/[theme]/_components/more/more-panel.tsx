@@ -9,8 +9,10 @@
 // taps that only bubble to it through the portal (player.tsx). Nothing
 // auto-advances, so the story is where it was when the sheet closes.
 // On a desktop it keeps to the phone column (30rem), centred like the player.
+// On a phone it drags down to close (#83, use-drag-close.ts), by its grab
+// handle (decorative: the « Fermer » button is the named way out).
 import { BookOpen } from 'lucide-react'
-import type { CSSProperties } from 'react'
+import { type CSSProperties, useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
@@ -20,6 +22,7 @@ import { OfficialLink } from '@/components/ui/official-link'
 import { PhotoCredit } from '../slides/photo-credit'
 import type { More } from './more-content'
 import { SourceList } from './source-list'
+import { useDragClose } from './use-drag-close'
 
 type MorePanelProps = {
   more: More
@@ -30,8 +33,10 @@ type MorePanelProps = {
 }
 
 export function MorePanel({ more, compact = false, className, style }: MorePanelProps) {
+  const [open, setOpen] = useState(false)
+  const { sheet, body, handlers } = useDragClose(() => setOpen(false))
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
         <Button variant="secondary" size="sm" className={className} style={style}>
           <BookOpen aria-hidden />
@@ -42,17 +47,25 @@ export function MorePanel({ more, compact = false, className, style }: MorePanel
         side="bottom"
         // The title says what it is; a description would only repeat it.
         aria-describedby={undefined}
+        ref={sheet}
+        {...handlers}
         className={cn(
           'max-h-[85dvh] gap-0 rounded-t-card border-t-0 text-base text-ink',
           'data-[side=bottom]:mx-auto data-[side=bottom]:max-w-120',
         )}
       >
-        <SheetHeader className="px-6 pt-6 pb-3">
+        <div data-grab aria-hidden className="flex cursor-grab touch-none justify-center pt-3 pb-2">
+          <span className="h-1.5 w-12 rounded-full bg-ink/50" />
+        </div>
+        <SheetHeader className="px-6 pt-1 pb-3">
           <SheetTitle className="pr-12 text-3xl/tight font-black tracking-tight">
             En savoir plus
           </SheetTitle>
         </SheetHeader>
-        <div className="flex flex-col gap-6 overflow-y-auto overscroll-contain px-6 pb-8">
+        <div
+          ref={body}
+          className="flex flex-col gap-6 overflow-y-auto overscroll-contain px-6 pb-8"
+        >
           {more.detail ? <p className="text-lg/relaxed text-pretty">{more.detail}</p> : null}
           {/* Before the sources: on a short phone a long list would push it out of view. */}
           {more.link || more.image ? (
