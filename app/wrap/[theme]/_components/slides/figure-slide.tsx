@@ -49,7 +49,6 @@ export function FigureSlide({ slide, motion }: FigureSlideProps) {
         className="motion-safe:animate-rise"
         style={delay(labelAt + 150)}
       />
-      {/* TODO(#6): the « En savoir plus » button (slide.detail), with `pointer-events-auto`. */}
     </>
   )
 }

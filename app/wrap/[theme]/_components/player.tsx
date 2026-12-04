@@ -7,7 +7,8 @@
 // Taps: the slide area handles them itself (by where the tap lands). It
 // never scrolls (#46): every slide fits one screen, as a story does. A tap on a link
 // or button inside a slide (« En savoir plus », « Suivre », « Partager »)
-// is that control's, not a page turn: slide renderers just render buttons.
+// is that control's, not a page turn: slide renderers just render buttons;
+// so is anything in the « En savoir plus » panel (#6).
 // The named tap-zone buttons under it are for the keyboard and screen readers.
 //
 // Motion (#41, D-016): the new colour grows from the tap (motion/backdrop),
@@ -39,6 +40,10 @@ type PlayerProps = { wrap: Wrap; written: readonly WrittenWrap[] }
 export function Player({ wrap, written }: PlayerProps) {
   const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
   const root = useRef<HTMLDivElement>(null)
+  const area = useRef<HTMLDivElement>(null)
+  const previousZone = useRef<HTMLButtonElement>(null)
+  const nextZone = useRef<HTMLButtonElement>(null)
+  const refocus = useRef<1 | -1 | null>(null)
   const wentBack = useRef(false)
   const count = wrap.slides.length
   const { index } = nav
@@ -50,6 +55,8 @@ export function Player({ wrap, written }: PlayerProps) {
     const next = Math.min(count - 1, Math.max(0, index + delta))
     if (next === index) return
     wentBack.current = delta === -1
+    // A link or button of the old slide is about to go, and focus with it (#59).
+    refocus.current = area.current?.contains(document.activeElement) ? delta : null
     setNav({ index: next, from: slide.color, origin })
     buzz()
   }
@@ -73,12 +80,20 @@ export function Player({ wrap, written }: PlayerProps) {
     finishEntrance(root.current, { keep: isWipe })
   }, [index])
 
+  // Focus was in the old slide (#59): it lands on the tap zone that goes the
+  // same way, so the next key goes on from there, instead of on <body>.
+  useLayoutEffect(() => {
+    if (refocus.current === null) return
+    ;(refocus.current === 1 ? nextZone : previousZone).current?.focus()
+    refocus.current = null
+  }, [index])
+
   // Re-subscribed on every render, so `go` always sees the current slide.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-      // A panel open over the slide (#6) keeps its arrow keys.
-      if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return
+      // A panel open over the slide (#6) keeps its arrow keys, wherever focus is.
+      if (document.querySelector('[role="dialog"][data-state="open"]')) return
       if (event.key === 'ArrowRight') go(1)
       else if (event.key === 'ArrowLeft') go(-1)
       else return
@@ -89,7 +104,10 @@ export function Player({ wrap, written }: PlayerProps) {
   })
 
   function onTap(event: MouseEvent<HTMLDivElement>) {
-    if (event.target instanceof Element && event.target.closest('a, button')) return
+    // A tap in the « En savoir plus » panel (#6) bubbles here through its
+    // portal, though it is drawn outside the slide: never a page turn.
+    if (!(event.target instanceof Element) || !event.currentTarget.contains(event.target)) return
+    if (event.target.closest('a, button')) return
     const { left, width } = event.currentTarget.getBoundingClientRect()
     const frame = root.current!.getBoundingClientRect()
     const origin = {
@@ -121,6 +139,7 @@ export function Player({ wrap, written }: PlayerProps) {
       <main className="relative flex min-h-0 flex-1 flex-col">
         {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
         <div
+          ref={area}
           data-testid="slide-area"
           onClick={onTap}
           className="relative z-10 flex flex-1 cursor-pointer touch-manipulation flex-col overflow-hidden"
@@ -144,6 +163,8 @@ export function Player({ wrap, written }: PlayerProps) {
           atEnd={index === count - 1}
           onPrevious={() => go(-1)}
           onNext={() => go(1)}
+          previousRef={previousZone}
+          nextRef={nextZone}
         />
       </main>
     </div>

@@ -1,0 +1,62 @@
+'use client'
+// « En savoir plus » (#6): the pill on a slide, and the bottom sheet it opens
+// with the context, every source (a link each, in a new tab), the official
+// link and the photo credit. Every figure can be checked in two taps.
+//
+// The sheet is a Radix dialog: it traps focus, closes on Escape and on the
+// dimmed slide, and gives focus back to the pill. The player turns no page
+// from inside it: its keys skip `role="dialog"`, and its tap handler ignores
+// taps that only bubble to it through the portal (player.tsx). Nothing
+// auto-advances, so the story is where it was when the sheet closes.
+// On a desktop it keeps to the phone column (30rem), centred like the player.
+import { BookOpen } from 'lucide-react'
+import type { CSSProperties } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { cn } from '@/lib/utils'
+
+import { OfficialLink } from '@/components/ui/official-link'
+import { PhotoCredit } from '../slides/photo-credit'
+import type { More } from './more-content'
+import { SourceList } from './source-list'
+
+type MorePanelProps = { more: More; className?: string; style?: CSSProperties }
+
+export function MorePanel({ more, className, style }: MorePanelProps) {
+  return (
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button variant="secondary" size="sm" className={className} style={style}>
+          <BookOpen aria-hidden />
+          En savoir plus
+        </Button>
+      </SheetTrigger>
+      <SheetContent
+        side="bottom"
+        // The title says what it is; a description would only repeat it.
+        aria-describedby={undefined}
+        className={cn(
+          'max-h-[85dvh] gap-0 rounded-t-card border-t-0 text-base text-ink',
+          'data-[side=bottom]:mx-auto data-[side=bottom]:max-w-120',
+        )}
+      >
+        <SheetHeader className="px-6 pt-6 pb-3">
+          <SheetTitle className="pr-12 text-3xl/tight font-black tracking-tight">
+            En savoir plus
+          </SheetTitle>
+        </SheetHeader>
+        <div className="flex flex-col gap-6 overflow-y-auto overscroll-contain px-6 pb-8">
+          {more.detail ? <p className="text-lg/relaxed text-pretty">{more.detail}</p> : null}
+          <SourceList sources={more.sources} />
+          {more.link || more.image ? (
+            <div className="flex flex-col border-t-2 border-dashed border-border pt-3">
+              {more.link ? <OfficialLink link={more.link} className="text-base" /> : null}
+              {more.image ? <PhotoCredit image={more.image} /> : null}
+            </div>
+          ) : null}
+        </div>
+      </SheetContent>
+    </Sheet>
+  )
+}

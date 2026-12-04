@@ -8,6 +8,8 @@ import { cn } from '@/lib/utils'
 
 import { delay, START } from '../motion/delay'
 import { fly, side } from '../motion/fly'
+import type { More } from '../more/more-content'
+import { MorePanel } from '../more/more-panel'
 import { RollingValue } from '../motion/rolling-value'
 import type { SlideMotion } from '../motion/variants'
 import { Words } from '../motion/words'
@@ -17,9 +19,13 @@ import type { SlideOf } from './types'
 /** Between two items. */
 const ITEM_STEP = 120
 
-type RemainsSlideProps = { slide: SlideOf<'remains'>; motion: SlideMotion<'remains'> }
+type RemainsSlideProps = {
+  slide: SlideOf<'remains'>
+  more: More | null
+  motion: SlideMotion<'remains'>
+}
 
-export function RemainsSlide({ slide, motion }: RemainsSlideProps) {
+export function RemainsSlide({ slide, more, motion }: RemainsSlideProps) {
   const { entrance } = motion
   return (
     <>
@@ -67,6 +73,13 @@ export function RemainsSlide({ slide, motion }: RemainsSlideProps) {
           )
         })}
       </ul>
+      {more ? (
+        <MorePanel
+          more={more}
+          className="self-start motion-safe:animate-rise"
+          style={delay(START + 250 + slide.items.length * ITEM_STEP + 250)}
+        />
+      ) : null}
     </>
   )
 }

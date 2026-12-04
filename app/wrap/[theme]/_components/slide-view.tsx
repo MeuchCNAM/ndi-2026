@@ -17,6 +17,8 @@ import { CompareSlide } from './slides/compare-slide'
 import type { SlideMotion } from './motion/variants'
 import { FigureSlide } from './slides/figure-slide'
 import { OfficialLink } from '@/components/ui/official-link'
+import { MorePanel } from './more/more-panel'
+import { type More, moreOf } from './more/more-content'
 import { PhotoSlide } from './slides/photo-slide'
 import { ProjectSlide } from './slides/project-slide'
 import type { WrittenWrap } from './card-content'
@@ -29,20 +31,31 @@ import { YearSlide } from './slides/year-slide'
 import { YearTag } from './slides/year-tag'
 
 /**
- * A figure or a text of the first half shows its year above it and its
- * official link under its sources (#52), without either renderer knowing.
+ * A figure or a text of the first half shows its year above it (#52), and
+ * under its sources « En savoir plus » (#6) next to its official link, on
+ * one line: the link was there already, so the pill costs no height.
  */
-function Dated({ slide, children }: { slide: SlideOf<'figure' | 'text'>; children: ReactNode }) {
+function Dated({
+  slide,
+  more,
+  children,
+}: {
+  slide: SlideOf<'figure' | 'text'>
+  more: More | null
+  children: ReactNode
+}) {
   return (
     <>
       {slide.year ? <YearTag year={slide.year} /> : null}
       {children}
-      {slide.link ? (
-        <OfficialLink
-          link={slide.link}
-          className="-mt-3 motion-safe:animate-rise short:-mt-2"
+      {more || slide.link ? (
+        <div
+          className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 motion-safe:animate-rise short:-mt-1"
           style={delay(START + 800)}
-        />
+        >
+          {more ? <MorePanel more={more} /> : null}
+          {slide.link ? <OfficialLink link={slide.link} /> : null}
+        </div>
       ) : null}
     </>
   )
@@ -57,25 +70,26 @@ type SlideViewProps = {
 }
 
 function SlideContent({ slide, wrap, written, motion }: Omit<SlideViewProps, 'index'>) {
+  const more = moreOf(slide, wrap.projects)
   // `pickMotion` picked from this slide's kind, so its entrance is one of the kind's.
   const of = <K extends Slide['kind']>() => motion as SlideMotion<K>
   switch (slide.kind) {
     case 'figure':
       return (
-        <Dated slide={slide}>
+        <Dated slide={slide} more={more}>
           <FigureSlide slide={slide} motion={of<'figure'>()} />
         </Dated>
       )
     case 'text':
       return (
-        <Dated slide={slide}>
+        <Dated slide={slide} more={more}>
           <TextSlide slide={slide} motion={of<'text'>()} />
         </Dated>
       )
     case 'photo':
-      return <PhotoSlide slide={slide} theme={wrap.theme} motion={of<'photo'>()} />
+      return <PhotoSlide slide={slide} theme={wrap.theme} more={more} motion={of<'photo'>()} />
     case 'compare':
-      return <CompareSlide slide={slide} motion={of<'compare'>()} />
+      return <CompareSlide slide={slide} more={more} motion={of<'compare'>()} />
     case 'year':
       return <YearSlide slide={slide} motion={of<'year'>()} />
     case 'switch':
@@ -84,23 +98,13 @@ function SlideContent({ slide, wrap, written, motion }: Omit<SlideViewProps, 'in
       const project = wrap.projects.find((p) => p.id === slide.projectId)
       // The content test guarantees it; a stale id shows an empty slide, not a crash.
       if (!project) return null
+      // Its official link is in the panel (#6), not hidden on short screens.
       return (
-        <>
-          <ProjectSlide project={project} color={slide.color} motion={of<'project'>()} />
-          {/* Under 700px tall the timeline needs the room (#46): the link
-              waits for the « En savoir plus » panel there (#6). */}
-          {project.link ? (
-            <OfficialLink
-              link={project.link}
-              className="-mt-3 motion-safe:animate-rise short:hidden"
-              style={delay(START + 1100)}
-            />
-          ) : null}
-        </>
+        <ProjectSlide project={project} color={slide.color} more={more} motion={of<'project'>()} />
       )
     }
     case 'remains':
-      return <RemainsSlide slide={slide} motion={of<'remains'>()} />
+      return <RemainsSlide slide={slide} more={more} motion={of<'remains'>()} />
     case 'recap':
       return <RecapSlide slide={slide} wrap={wrap} written={written} motion={of<'recap'>()} />
   }
