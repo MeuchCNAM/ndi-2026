@@ -32,7 +32,8 @@ export default function BienvenueThemes() {
         id={QUESTION_ID}
         className="font-heading text-5xl/none font-black tracking-tight text-balance motion-safe:animate-bounce-in short:text-4xl/none [@media(min-height:800px)]:text-6xl/none"
       >
-        {themesStep.question}
+        <span className="whitespace-nowrap">{themesStep.questionLead}</span>
+        {themesStep.questionRest}
       </h1>
       <ThemeChooser labelledBy={QUESTION_ID} submitLabel={themesStep.submit} pinned entrance />
     </main>
