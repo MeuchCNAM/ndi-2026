@@ -48,13 +48,14 @@ export function MorePanel({ more, className, style }: MorePanelProps) {
         </SheetHeader>
         <div className="flex flex-col gap-6 overflow-y-auto overscroll-contain px-6 pb-8">
           {more.detail ? <p className="text-lg/relaxed text-pretty">{more.detail}</p> : null}
-          <SourceList sources={more.sources} />
+          {/* Before the sources: on a short phone a long list would push it out of view. */}
           {more.link || more.image ? (
-            <div className="flex flex-col border-t-2 border-dashed border-border pt-3">
+            <div className="flex flex-col border-b-2 border-dashed border-border pb-3">
               {more.link ? <OfficialLink link={more.link} className="text-base" /> : null}
               {more.image ? <PhotoCredit image={more.image} /> : null}
             </div>
           ) : null}
+          <SourceList sources={more.sources} />
         </div>
       </SheetContent>
     </Sheet>
