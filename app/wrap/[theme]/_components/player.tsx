@@ -4,8 +4,9 @@
 // rest forward), arrow keys, a segmented progress bar. No auto-advance
 // timer: people read the figures, and a timer fails WCAG 2.2.1.
 //
-// Taps: the slide area handles them itself (by where the tap lands). It
-// never scrolls (#46): every slide fits one screen, as a story does. A tap on a link
+// Taps: the slide area handles them itself (by where the tap lands). Every
+// slide fits one screen, as a story does (#46); the area scrolls only when one
+// can't, at 200 % text or zoom, so nothing is out of reach (#21). A tap on a link
 // or button inside a slide (« En savoir plus », « Suivre », « Partager »)
 // is that control's, not a page turn: slide renderers just render buttons;
 // so is anything in the « En savoir plus » panel (#6).
@@ -142,7 +143,7 @@ export function Player({ wrap, written }: PlayerProps) {
           ref={area}
           data-testid="slide-area"
           onClick={onTap}
-          className="relative z-10 flex flex-1 cursor-pointer touch-manipulation flex-col overflow-hidden"
+          className="relative z-10 flex flex-1 cursor-pointer touch-manipulation flex-col overflow-x-hidden overflow-y-auto"
         >
           <div aria-live="polite" className="flex flex-1 flex-col">
             <p className="sr-only">

@@ -305,6 +305,9 @@ _Amended by #46:_ a slide never scrolls. Every slide fits one screen from
 that can't fit is cut by design (the project timeline folds older passed
 steps into « + n étapes », facts keep to one line), checked by e2e at five
 sizes.
+_Amended by #21:_ fitting is still the rule, but the slide area now
+scrolls when a slide can't (200 % text or zoom) instead of cutting it: an
+accessible museum keeps everything in reach.
 _Amended by #50:_ no two neighbouring slides arrive the same way. Every
 slide's motion (its colour wipe, its kind's entrance, its title style, its
 circle's path) is picked by one pure function, `pickMotion(theme, index,

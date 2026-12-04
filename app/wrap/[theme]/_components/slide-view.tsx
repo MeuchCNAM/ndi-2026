@@ -115,7 +115,8 @@ export function SlideView({ slide, wrap, index, written, motion }: SlideViewProp
     <div
       data-kind={slide.kind}
       className={cn(
-        'relative flex min-h-0 grow flex-col justify-center gap-5 px-6 pt-2 short:gap-3',
+        // `safe`: a slide taller than the screen starts at its top, not cut above it.
+        'relative flex min-h-0 grow flex-col justify-center-safe gap-5 px-6 pt-2 wrap-break-word short:gap-3',
         // Room for the hint on the first slide only: short phones need the rest.
         index === 0 ? 'pb-16' : 'pb-6 short:pb-4',
       )}

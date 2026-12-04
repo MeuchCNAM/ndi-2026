@@ -47,7 +47,7 @@ type EndCardProps = { card: CardContent; motion: SlideMotion<'recap'> }
 
 export function EndCard({ card, motion }: EndCardProps) {
   return (
-    <div className="relative mb-6 short:mb-5">
+    <div className="@container relative mb-6 short:mb-5">
       <article
         className="flex -rotate-2 flex-col gap-3 rounded-card bg-ink px-5 pt-5 pb-11 text-on-ink motion-safe:animate-slap short:gap-2 short:pt-4 short:pb-9"
         style={delay(START)}
@@ -55,14 +55,15 @@ export function EndCard({ card, motion }: EndCardProps) {
         <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
           <Words text={card.label} at={AT.title} title={motion.title} />
         </h2>
-        <ol className="grid grid-cols-[auto_1fr] gap-x-4">
+        {/* One column when the card is narrow for its text (200 %, #21). */}
+        <ol className="grid grid-cols-[auto_1fr] gap-x-4 @max-3xs:grid-cols-1">
           {card.figures.map((figure, i) => {
             const at = AT.figures + i * FIGURE_STEP
             return (
               <li
                 key={figure.value}
                 className={cn(
-                  'col-span-2 grid grid-cols-subgrid items-center border-t-2 border-dashed border-on-ink/40 py-2.5 short:py-1.5',
+                  'col-span-full grid grid-cols-subgrid items-center border-t-2 border-dashed border-on-ink/40 py-2.5 short:py-1.5',
                   FIGURE[motion.entrance],
                 )}
                 style={fly(FROM[motion.entrance](i), at)}
@@ -73,7 +74,7 @@ export function EndCard({ card, motion }: EndCardProps) {
                   small
                   className="font-heading text-4xl/none font-black tracking-tight whitespace-nowrap text-pop short:text-3xl/none"
                 />
-                <span className="text-base/snug font-semibold text-balance short:text-sm/snug">
+                <span className="min-w-0 text-base/snug font-semibold text-balance wrap-break-word short:text-sm/snug">
                   {figure.label}
                 </span>
               </li>
