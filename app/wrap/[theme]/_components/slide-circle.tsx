@@ -3,38 +3,36 @@
 // header included, so the screen's edge cuts it and nothing else does.
 // Entrance (#41, #50), as `pickMotion` chose: the circle drifts in from its
 // corner, spirals in on an arc, grows from its centre, or slides in from the
-// edge it hugs; it overshoots and settles, the dot pops after it. Still from
-// then on.
-import type { CSSProperties } from 'react'
+// edge it hugs; it overshoots and settles, the dot pops after it, once the
+// slide has settled and a clear spot is found (#147, dot/). Still from then on.
+'use client'
+import { type CSSProperties, useRef } from 'react'
 
 import { ColorDot } from '@/components/ui/color-dot'
 import type { Slide } from '@/content/types'
 import { cn } from '@/lib/utils'
 
+import { useDotSpot } from './dot/use-dot-spot'
 import { fly } from './motion/fly'
 import type { SlideMotion } from './motion/variants'
 import { slideDecoration } from './slide-colors'
 
 /**
  * Where the circle sits, in turn, so consecutive slides don't look the same.
- * The dot keeps to the right edge, inside the slide's side padding: clear of
- * text, and of the footer (« En savoir plus », « Suivre ce projet ») at the bottom.
+ * The dot keeps to the right edge, inside the slide's side padding, at the
+ * first of its heights clear of text and boxes (#147): no height is clear on
+ * every slide. Its rounded corners (from `md`) cut the top and bottom quarters.
  * From `md` the slide is a card on a stage (#132): the card's edge cuts it, as
  * the screen's does on a phone.
  */
 const SPOTS = [
-  { circle: '-top-20 -right-24 size-64', dot: 'top-1/3 right-1', from: ['40%', '-40%'] },
-  {
-    circle: '-bottom-24 -left-20 size-72',
-    dot: 'top-1/2 right-1',
-    from: ['-40%', '40%'],
-  },
-  {
-    circle: '-right-24 -bottom-28 size-64',
-    dot: 'top-2/3 right-1',
-    from: ['40%', '40%'],
-  },
+  { circle: '-top-20 -right-24 size-64', dot: [1 / 3, 1 / 2, 2 / 3], from: ['40%', '-40%'] },
+  { circle: '-bottom-24 -left-20 size-72', dot: [1 / 2, 2 / 3, 1 / 3], from: ['-40%', '40%'] },
+  { circle: '-right-24 -bottom-28 size-64', dot: [2 / 3, 1 / 2, 1 / 3], from: ['40%', '40%'] },
 ] as const
+
+/** Then the heights between, before giving up the dot. */
+const FALLBACK = [0.42, 0.58, 0.28, 0.75] as const
 
 const DECOR: Record<SlideMotion['decor'], string> = {
   drift: 'motion-safe:animate-drift',
@@ -47,6 +45,8 @@ type SlideCircleProps = { color: Slide['color']; index: number; decor: SlideMoti
 
 export function SlideCircle({ color, index, decor }: SlideCircleProps) {
   const spot = SPOTS[index % SPOTS.length]
+  const dot = useRef<HTMLSpanElement>(null)
+  const top = useDotSpot(dot, [...spot.dot, ...FALLBACK])
   const [x, y] = spot.from
   const from = {
     '--drift-x': x,
@@ -66,13 +66,16 @@ export function SlideCircle({ color, index, decor }: SlideCircleProps) {
         style={from}
       />
       {/* Not on the first slide (it would read as the hint's bullet), nor on a
-          short screen, where the slide's content reaches the bottom edge. */}
+          short screen, where the slide's content fills the screen. Laid out
+          but unseen while measured: it pops once its spot is found. */}
       {index === 0 ? null : (
         <ColorDot
+          ref={dot}
           className={cn(
-            'pointer-events-none absolute -z-10 size-5 motion-safe:animate-pop motion-safe:delay-in-250 short:hidden',
-            spot.dot,
+            'pointer-events-none absolute right-1 -z-10 size-4 -translate-y-1/2 short:hidden',
+            top === null ? 'invisible' : 'motion-safe:animate-pop',
           )}
+          style={{ top: `${(top ?? 0.5) * 100}%` }}
         />
       )}
     </>
