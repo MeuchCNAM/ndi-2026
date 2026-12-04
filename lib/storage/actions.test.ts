@@ -1,5 +1,6 @@
 import {
   currentStreak,
+  followAt,
   markMilestonesSeen,
   recordVisit,
   setThemes,
@@ -31,6 +32,20 @@ describe('themes and followed projects', () => {
   it('does not mutate the state it is given', () => {
     toggleTheme(DEFAULT_STATE, 'oceans')
     expect(DEFAULT_STATE.themes).toEqual([])
+  })
+})
+
+describe('followAt', () => {
+  const three = { ...DEFAULT_STATE, followed: ['p1', 'p3'] }
+  it('puts a project back at its place', () => {
+    expect(followAt(three, 'p2', 1).followed).toEqual(['p1', 'p2', 'p3'])
+  })
+  it('appends past the end and clamps a negative index', () => {
+    expect(followAt(three, 'p2', 9).followed).toEqual(['p1', 'p3', 'p2'])
+    expect(followAt(three, 'p2', -1).followed).toEqual(['p2', 'p1', 'p3'])
+  })
+  it('returns the same object when already followed', () => {
+    expect(followAt(three, 'p3', 0)).toBe(three)
   })
 })
 

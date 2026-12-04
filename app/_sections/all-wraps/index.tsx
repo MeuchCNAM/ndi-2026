@@ -9,7 +9,7 @@ import { catalogue } from '@/content'
 import { useStore } from '@/hooks/use-store'
 import { cn } from '@/lib/utils'
 
-import { useTodayPick } from '../../_components/use-today-pick'
+import { useTodayPick } from '@/hooks/use-today-pick'
 import { ROW, ThemeRow } from './theme-row'
 
 export function AllWraps() {

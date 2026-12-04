@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 
 import { AppFrame } from '@/components/layout/app-frame'
 import { BottomNav } from '@/components/layout/bottom-nav'
+import { MuseeBadge } from '@/components/layout/musee-badge'
 
 import './globals.css'
 
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
               suspends while prerendering a route with an unknown dynamic param
               (Cache Components); the nav then streams in. */}
           <Suspense>
-            <BottomNav />
+            <BottomNav museeBadge={<MuseeBadge />} />
           </Suspense>
         </AppFrame>
       </body>

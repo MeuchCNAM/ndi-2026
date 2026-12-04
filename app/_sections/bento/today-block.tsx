@@ -11,7 +11,7 @@ import { plural } from '@/lib/plural'
 import { themeColors } from '@/lib/theme-colors'
 import { cn } from '@/lib/utils'
 
-import { useTodayPick } from '../../_components/use-today-pick'
+import { useTodayPick } from '@/hooks/use-today-pick'
 import { BLOCK, LABEL, LINKED } from './block'
 
 const TODAY = cn(BLOCK, 'col-span-2 min-h-57.5 p-5')
