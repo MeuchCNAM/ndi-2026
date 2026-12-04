@@ -72,7 +72,7 @@ export function EndCard({ card, motion }: EndCardProps) {
                   value={figure.value}
                   at={at}
                   small
-                  className="font-heading text-4xl/none font-black tracking-tight whitespace-nowrap text-pop short:text-3xl/none"
+                  className="font-heading text-4xl/none font-black tracking-tight whitespace-nowrap text-pop @max-3xs:text-[min(2.25rem,11.5vw)]/none short:text-3xl/none"
                 />
                 <span className="min-w-0 text-base/snug font-semibold text-balance wrap-break-word short:text-sm/snug">
                   {figure.label}

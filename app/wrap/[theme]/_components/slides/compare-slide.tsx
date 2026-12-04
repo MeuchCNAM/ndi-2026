@@ -28,9 +28,11 @@ type SideProps = {
   entrance: Entrance
   /** Where `sides` brings it from: -1 the left, 1 the right. */
   from: -1 | 1
+  /** A value of six characters or more (« 17,6 % »): both sides step down. */
+  long: boolean
 }
 
-function Side({ side, at, entrance, from }: SideProps) {
+function Side({ side, at, entrance, from, long }: SideProps) {
   return (
     <div
       className={cn(
@@ -49,7 +51,7 @@ function Side({ side, at, entrance, from }: SideProps) {
         className={cn(
           'origin-left font-heading leading-none font-black tracking-tight whitespace-nowrap',
           entrance === 'stamp' ? 'motion-safe:animate-slam' : 'motion-safe:animate-pop',
-          'text-[min(3.75rem,18vw)] short:text-[min(3rem,18vw)]',
+          long ? 'text-[min(3rem,11.5vw)]' : 'text-[min(3.75rem,18vw)] short:text-[min(3rem,18vw)]',
         )}
         style={delay(at + 60)}
       >
@@ -75,6 +77,7 @@ type CompareSlideProps = {
 export function CompareSlide({ slide, motion }: CompareSlideProps) {
   const { entrance } = motion
   const after = afterWords(slide.title, START)
+  const long = Math.max(slide.past.value.length, slide.now.value.length) > 5
   return (
     <>
       <h2
@@ -87,14 +90,14 @@ export function CompareSlide({ slide, motion }: CompareSlideProps) {
       </h2>
       <div className="@container">
         <div className="flex items-start gap-3 @max-3xs:flex-col @max-3xs:items-stretch">
-          <Side side={slide.past} at={after} entrance={entrance} from={-1} />
+          <Side side={slide.past} at={after} entrance={entrance} from={-1} long={long} />
           <ArrowRight
             aria-hidden
             strokeWidth={2.5}
             className="mt-12 size-8 shrink-0 motion-safe:animate-in-right @max-3xs:mt-0 @max-3xs:rotate-90 @max-3xs:self-center short:mt-10"
             style={delay(after + 300)}
           />
-          <Side side={slide.now} at={after + 450} entrance={entrance} from={1} />
+          <Side side={slide.now} at={after + 450} entrance={entrance} from={1} long={long} />
         </div>
       </div>
     </>
