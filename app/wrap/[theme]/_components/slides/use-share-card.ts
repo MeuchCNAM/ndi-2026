@@ -53,7 +53,7 @@ async function shareFile(file: File, title: string, url: string): Promise<'done'
 /** What the fallback did, said plainly. */
 function fallbackMessage(downloaded: boolean, copied: boolean, url: string): string {
   if (downloaded) return copied ? 'Carte téléchargée, lien copié.' : 'Carte téléchargée.'
-  return copied ? 'Lien copié.' : `Le lien : ${url}`
+  return copied ? 'Lien copié.' : `Le lien : ${url}`
 }
 
 export function useShareCard(theme: ThemeId, name: string) {

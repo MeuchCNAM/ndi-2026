@@ -20,7 +20,7 @@ const fraunces = Fraunces({
 
 export const metadata: Metadata = {
   title: 'Munch. Le musée vivant des réussites, 2006\u00a0→\u00a02046',
-  description: 'Contre l’éco-anxiété, pas des bonnes nouvelles : des preuves que ça marche.',
+  description: 'Contre l’éco-anxiété, pas des bonnes nouvelles : des preuves que ça marche.',
 }
 
 export const viewport: Viewport = {
