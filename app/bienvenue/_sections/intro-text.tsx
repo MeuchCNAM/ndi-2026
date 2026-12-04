@@ -38,12 +38,12 @@ export function IntroText() {
         </span>
       </h1>
       <p
-        className="font-heading text-2xl/tight font-bold text-balance motion-safe:animate-rise md:text-3xl/tight lg:max-w-140 lg:text-4xl/tight max-md:short:text-xl/tight"
+        className="font-heading text-2xl/tight font-bold text-balance motion-safe:animate-rise md:max-w-140 md:text-3xl/tight lg:text-4xl/tight max-md:short:text-xl/tight"
         style={at(afterTitle + 60)}
       >
         {lead}
       </p>
-      <ul className="flex flex-col gap-2 text-base/snug text-pretty md:gap-3 md:text-lg/snug lg:max-w-136 max-md:short:gap-1.5 max-md:short:text-sm/snug">
+      <ul className="flex flex-col gap-2 text-base/snug text-pretty md:max-w-136 md:gap-3 md:text-lg/snug max-md:short:gap-1.5 max-md:short:text-sm/snug">
         {lines.map((line, i) => (
           <li
             key={line}

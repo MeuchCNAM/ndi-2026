@@ -6,7 +6,8 @@
 // phones only: `max-md:short:`, so it never beats the `md`/`lg` layout).
 // Tablet (#129): one column, the fan large on top, the button at the bottom
 // with the privacy note under it. Desktop: the words and the button on the
-// left six columns, the fan on the right five, the wordmark above.
+// left six columns, the fan centred in the right six (its tilted back
+// cards would spill past the content edge from five), the wordmark above.
 import { ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
@@ -33,10 +34,10 @@ export function Intro() {
         </span>
         <StepMark step={1} />
       </div>
-      <div className="flex flex-1 flex-col gap-6 md:gap-10 md:pb-12 lg:grid lg:grid-cols-12 lg:content-center lg:items-center lg:gap-6 max-md:short:gap-3">
+      <div className="flex flex-1 flex-col gap-6 md:gap-8 md:pb-8 lg:grid lg:grid-cols-12 lg:content-center lg:items-center lg:gap-6 lg:pb-12 max-md:short:gap-3">
         {/* The fan takes the screen's slack, centred in it, so a tall phone
             gets a bigger picture rather than a gap above the button. */}
-        <div className="grid flex-1 place-items-center lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:h-155">
+        <div className="grid flex-1 place-items-center lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:h-130">
           <WrapFan />
         </div>
         {/* `contents` below `lg`: the words and the button stay children of
@@ -46,7 +47,7 @@ export function Intro() {
           {/* The entrance is on a wrapper: an animation's fill on the button's
               own `transform` would hold over the `tap` hover and press steps. */}
           <div
-            className="flex flex-col pb-[calc(1.5rem+env(safe-area-inset-bottom))] motion-safe:animate-rise md:items-center md:gap-3 md:pb-0 lg:flex-row lg:gap-5 max-md:short:pb-4"
+            className="flex flex-col pb-[calc(1.5rem+env(safe-area-inset-bottom))] motion-safe:animate-rise md:items-center md:gap-3 md:pb-0 lg:items-start xl:flex-row xl:items-center xl:gap-5 max-md:short:pb-4"
             style={at(afterTitle + 260)}
           >
             <Button asChild size="lg" className="md:h-16 md:self-stretch lg:h-15 lg:self-auto">
