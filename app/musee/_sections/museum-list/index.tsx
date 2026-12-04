@@ -80,7 +80,7 @@ export function MuseumList() {
   }
 
   return (
-    <section aria-label="Projets suivis" className="@container flex flex-col gap-3 px-5">
+    <section aria-label="Projets suivis" className="@container flex flex-col gap-3 px-5 md:px-0">
       <p className="text-base font-semibold">
         {cards.length} {plural(cards.length, 'projet suivi', 'projets suivis')}
         {newSteps > 0

@@ -9,7 +9,7 @@ import { Header } from './_sections/header'
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col gap-8 pb-12 lg:grid lg:grid-cols-2 lg:content-start lg:items-start lg:gap-0 lg:px-3">
+    <main className="page-wide flex flex-1 flex-col gap-8 pb-12 lg:grid lg:grid-cols-2 lg:content-start lg:items-start lg:gap-x-10 lg:gap-y-0">
       <FirstVisit />
       <div className="flex flex-col gap-5">
         <Header />

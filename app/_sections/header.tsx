@@ -1,7 +1,7 @@
 // Home's header: the app's name and its promise, on one line each.
 export function Header() {
   return (
-    <header className="flex flex-col gap-1 px-5 pt-10">
+    <header className="flex flex-col gap-1 px-5 pt-10 md:px-0">
       <h1 className="font-heading text-4xl/none font-black tracking-tight motion-safe:animate-bounce-in">
         Munch
       </h1>

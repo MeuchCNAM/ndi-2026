@@ -5,7 +5,7 @@ import { Suspense } from 'react'
 
 import { AppFrame } from '@/components/layout/app-frame'
 import { BottomNav } from '@/components/layout/bottom-nav'
-import { MuseeBadge } from '@/components/layout/musee-badge'
+import { TopNav } from '@/components/layout/top-nav'
 
 import './globals.css'
 
@@ -38,23 +38,25 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   // While the bottom nav shows, scrolling to a focused element leaves room
-  // for it (its 70px, the 5px focus ring, and the safe area), so rings aren't cut off.
+  // for it (its 70px, the 5px focus ring, and the safe area), so rings aren't
+  // cut off; on a tablet, for the floating pill bar and its 24px gap; on a
+  // desktop, for the top bar instead (D-023).
   return (
     <html
       lang="fr"
-      className={`${geist.variable} ${fraunces.variable} h-full antialiased has-data-[slot=bottom-nav]:scroll-pb-[calc(5rem+env(safe-area-inset-bottom))] lg:has-data-[slot=top-nav]:scroll-pt-24 lg:has-data-[slot=top-nav]:scroll-pb-0`}
+      className={`${geist.variable} ${fraunces.variable} h-full antialiased has-data-[slot=bottom-nav]:scroll-pb-[calc(5rem+env(safe-area-inset-bottom))] md:has-data-[slot=bottom-nav]:scroll-pb-[calc(7rem+env(safe-area-inset-bottom))] lg:has-data-[slot=top-nav]:scroll-pt-24 lg:has-data-[slot=top-nav]:scroll-pb-0`}
     >
       <body className="min-h-full">
         <AppFrame>
           <Suspense>
-            <BottomNav placement="top" museeBadge={<MuseeBadge />} />
+            <TopNav />
           </Suspense>
           {children}
           {/* After the page, so Tab reaches the page first. Suspense: usePathname
               suspends while prerendering a route with an unknown dynamic param
               (Cache Components); the nav then streams in. */}
           <Suspense>
-            <BottomNav museeBadge={<MuseeBadge />} />
+            <BottomNav />
           </Suspense>
         </AppFrame>
       </body>
