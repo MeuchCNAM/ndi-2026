@@ -5,7 +5,8 @@ night (from the subject's reveal at sunset to 8 a.m.) to build an app on a
 subject we don't know yet, plus the partner challenges ("défis") we pick.
 One **Next.js** app, written mostly by coding agents working in parallel.
 Work is tracked in GitHub issues and lands through PRs, merged by their
-author once local checks pass (D-008, D-020). No hosting yet.
+author once local checks pass (D-008, D-020). Hosted on Vercel, deployed
+only on a release (D-021).
 
 Everything here exists so that several agents can work at once at 3 a.m.
 without breaking each other's work: small files, tokens only, one checked
@@ -126,6 +127,7 @@ pnpm dev                 # Next.js on :3026 (PORT=N pnpm dev in another worktree
 pnpm check               # lint + suppressions + unused + typecheck + format + unit tests: before every PR
 pnpm lint:fix | format | test | test:watch | test:e2e | build
 pnpm ui:add <component>   # shadcn add, with the cn import fixed for our lint
+pnpm release             # main to production (D-021): only when a person asks
 ```
 
 Git hooks (lefthook, installed by `pnpm install`): commitlint checks every

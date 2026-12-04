@@ -18,7 +18,7 @@ needs.
 | D-009 | No backend: preferences, saved projects, streak and seen milestones in localStorage, behind one typed store         | agreed   |
 | D-010 | Content is typed data in `content/`, one folder per theme; the editorial rule is a unit test                        | agreed   |
 | D-011 | Cute-alism design: one night-blue theme (no light/dark), a colour per theme, Fraunces + Geist, a phone-width column | amended  |
-| D-012 | Hosting for the demo URL                                                                                            | open     |
+| D-012 | Hosting for the demo URL                                                                                            | agreed   |
 | D-013 | Playwright runs locally only, not in CI                                                                             | agreed   |
 | D-014 | The design-taste-frontend skill guides every UI and copy change, in scope: our subject wins, its scripts removed    | agreed   |
 | D-015 | Aube pastel palette: a light lilac ground, plum ink, pastel blocks; replaces D-011's night-blue palette             | agreed   |
@@ -27,6 +27,7 @@ needs.
 | D-018 | Ship fast: Playwright is not run, neither in CI nor locally (amends D-013)                                          | agreed   |
 | D-019 | Touch gestures with Pointer Events, our own drag on the Radix sheet; no gesture library, no vaul                    | agreed   |
 | D-020 | No CI: local checks only, PRs merged by their author (replaces D-007)                                               | agreed   |
+| D-021 | Production on Vercel from the `release` branch only, moved by `pnpm release` with a `prod-*` tag                    | agreed   |
 
 ---
 
@@ -191,9 +192,7 @@ once in the root layout.
 
 ### D-012 Hosting
 
-**Open.** Needed for a demo URL if the deliverables ask for one. Vercel is
-the shortest path for Next.js (a person connects the repo; previews per PR
-come free). Decide with the deliverables (`docs/subject.md`).
+**Agreed 2026-12-04:** Vercel. When it deploys is D-021.
 
 ### D-013 Playwright runs locally only
 
@@ -390,3 +389,16 @@ the author merges their own PR with `gh pr merge <n> --squash`.
 _The risk, already met once:_ PRs merged side by side are never tested
 together (the Espace wrap and the colour rule turned `main` red, fixed in
 #90). So after merging, run `pnpm test` on `main` and fix it at once.
+
+### D-021 Production only on a release
+
+**Agreed 2026-12-04 (#100).** Deploying every PR and merge hit Vercel's
+build rate limit. `vercel.json` turns automatic deployments off for every
+branch but `release`, which is the project's Production Branch (set in
+Vercel: Settings → Environments → Production → Branch Tracking). A release
+is `pnpm release` on an up-to-date `main`: it runs `pnpm check` and
+`pnpm build`, tags the commit `prod-<UTC date>-<time>` and pushes `release`
+and the tag together. Releases are for big versions, when a person asks:
+merging an issue deploys nothing, and there are no preview deployments.
+`release` is never forced or committed to; roll back from Vercel's
+deployment list.
