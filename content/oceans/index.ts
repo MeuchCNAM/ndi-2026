@@ -28,7 +28,7 @@ export const oceans: Wrap = {
     },
     {
       kind: 'photo',
-      color: 'blue',
+      color: 'lavender',
       year: 2006,
       image: img.monkSeal,
       line: 'Les États-Unis protègent Papahānaumokuākea, au nord-ouest d’Hawaï : la plus grande aire marine protégée du monde à l’époque.',
@@ -131,7 +131,7 @@ export const oceans: Wrap = {
     { kind: 'project', color: 'lime', projectId: fishingSubsidies.id },
     {
       kind: 'year',
-      color: 'coral',
+      color: 'lavender',
       year: 2030,
       line: 'L’échéance que le monde s’est fixée pour protéger l’océan.',
     },

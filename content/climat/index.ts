@@ -41,7 +41,7 @@ export const climat: Wrap = {
     },
     {
       kind: 'photo',
-      color: 'lime',
+      color: 'blue',
       year: 2015,
       image: img.parisAdoption,
       line: '12 décembre 2015, au Bourget : l’Accord de Paris est adopté. 194 parties l’ont ratifié depuis.',
@@ -124,7 +124,7 @@ export const climat: Wrap = {
     { kind: 'project', color: 'coral', projectId: kigali.id },
     {
       kind: 'figure',
-      color: 'lime',
+      color: 'lavender',
       value: '−90 %',
       label:
         'd’émissions nettes d’ici 2040 dans l’Union européenne : c’est dans la loi depuis avril 2026.',
