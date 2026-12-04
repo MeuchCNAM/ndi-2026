@@ -57,7 +57,7 @@ function SlideFooter({ more, link, project }: FooterProps) {
     // ce projet », on the right with room between them: two stacked rows
     // pushed long timelines off a 390×844 screen.
     <div
-      className="flex shrink-0 flex-row items-center justify-between gap-4 pt-6 motion-safe:animate-rise short:pt-2"
+      className="relative flex shrink-0 flex-row items-center justify-between gap-4 pt-6 motion-safe:animate-rise short:pt-2"
       style={delay(START + 900)}
     >
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
