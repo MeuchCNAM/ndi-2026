@@ -26,6 +26,7 @@ needs.
 | D-017 | Photographs allowed: real, openly licensed, credited on the slide, light files (amends D-011)                       | agreed   |
 | D-018 | Ship fast: Playwright is not run, neither in CI nor locally (amends D-013)                                          | agreed   |
 | D-019 | Touch gestures with Pointer Events, our own drag on the Radix sheet; no gesture library, no vaul                    | agreed   |
+| D-020 | No CI: local checks only, PRs merged by their author (replaces D-007)                                               | agreed   |
 
 ---
 
@@ -375,3 +376,17 @@ player (it has its tap zones). The slide area is `touch-pinch-zoom`, so
 pinch-zoom stays the browser's. When a slide can't fit (#21: 200 % text
 or zoom) it also gets `touch-pan-y`: vertical moves scroll it, and swiping
 down no longer closes (the close button does).
+
+### D-020 No CI: local checks only
+
+**Agreed 2026-12-04.** Replaces D-007 (and the CI part of D-008). CI runs
+took too long for the night: the workflows are disabled and `main`'s
+ruleset no longer requires the `CI passed` check (it keeps: no deletion,
+no force push, changes through a PR). The gate is local: the git hooks
+(oxlint, oxfmt, commitlint on commit; typecheck, unit tests, fallow on
+push) and `pnpm check` before every PR; `pnpm build` when routing, config
+or dependencies change. Without a status check auto-merge never fires, so
+the author merges their own PR with `gh pr merge <n> --squash`.
+_The risk, already met once:_ PRs merged side by side are never tested
+together (the Espace wrap and the colour rule turned `main` red, fixed in
+#90). So after merging, run `pnpm test` on `main` and fix it at once.
