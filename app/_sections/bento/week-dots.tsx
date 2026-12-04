@@ -32,9 +32,7 @@ export function WeekDots({ marks, className }: { marks: DayMark[]; className?: s
         {marks.map((mark, i) => (
           <span key={DAYS[i][0]} className="flex flex-col items-center gap-1">
             <span className={cn('size-6 rounded-full lg:size-7', LOOK[mark])} />
-            <span className={cn('text-xs/none font-semibold', mark === 'future' && 'opacity-60')}>
-              {DAYS[i][1]}
-            </span>
+            <span className="text-xs/none font-semibold">{DAYS[i][1]}</span>
           </span>
         ))}
       </div>
