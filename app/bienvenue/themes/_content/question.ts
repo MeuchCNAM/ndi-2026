@@ -2,6 +2,6 @@
 // saves the themes and goes home, where the wrap of the day waits.
 
 export const themesStep = {
-  question: 'Qu’est-ce qui te fait vibrer\u00a0?',
+  question: 'Qu’est\u2011ce qui te fait vibrer\u00a0?',
   submit: 'Voir mon wrap du jour',
 } as const
