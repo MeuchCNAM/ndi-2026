@@ -19,6 +19,11 @@ const fraunces = Fraunces({
 })
 
 export const metadata: Metadata = {
+  // Share previews need absolute URLs (#124); the image is app/opengraph-image.png.
+  metadataBase: new URL('https://meuch-2026.vercel.app'),
+  // No title or description here: each page's own are inherited.
+  openGraph: { type: 'website', siteName: 'Munch', locale: 'fr_FR' },
+  twitter: { card: 'summary_large_image' },
   title: 'Munch. Le musée vivant des réussites, 2006\u00a0→\u00a02046',
   description: 'Contre l’éco-anxiété, pas des bonnes nouvelles : des preuves que ça marche.',
 }
