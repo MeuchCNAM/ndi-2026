@@ -1,12 +1,14 @@
 // The top of a Mon musée card: its theme, its « Nouvelle étape » pill (how
-// many steps passed unseen, D-009), its name, then who and where.
+// many steps passed unseen, D-009), its name, then who and where. From md
+// (#133) the grid's cards are short: the pill says « 2 nouvelles », the name
+// keeps three lines' room so the cards of a row line up, and who and where
+// stay for the phone.
 import { MapPin, Users } from 'lucide-react'
 import { useState } from 'react'
 
 import { Chip } from '@/components/ui/chip'
 import { themes } from '@/content'
 import type { Project } from '@/content/types'
-import { plural } from '@/lib/plural'
 import { cn } from '@/lib/utils'
 
 type CardHeadProps = { project: Project; freshCount: number; titleId: string }
@@ -28,9 +30,13 @@ function FreshPill({ count }: { count: number }) {
         count === 0 && 'opacity-0',
       )}
     >
-      {shown > 1
-        ? `${shown} ${plural(shown, 'nouvelle étape', 'nouvelles étapes')}`
-        : 'Nouvelle étape'}
+      {shown > 1 ? (
+        <>
+          {shown} nouvelles<span className="md:hidden"> étapes</span>
+        </>
+      ) : (
+        'Nouvelle étape'
+      )}
     </span>
   )
 }
@@ -45,11 +51,11 @@ export function CardHead({ project, freshCount, titleId }: CardHeadProps) {
       </div>
       <h2
         id={titleId}
-        className="font-heading text-3xl/tight font-black tracking-tight text-balance"
+        className="font-heading text-3xl/tight font-black tracking-tight text-balance md:min-h-22.5 md:text-2xl/tight lg:min-h-19 lg:text-xl/tight"
       >
         {project.name}
       </h2>
-      <dl className="flex flex-col gap-1.5 text-base/snug font-semibold">
+      <dl className="flex flex-col gap-1.5 text-base/snug font-semibold md:hidden">
         <div className="flex gap-2">
           <dt className="pt-0.5">
             <Users aria-hidden className="size-5" />
