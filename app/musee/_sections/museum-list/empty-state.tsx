@@ -13,7 +13,7 @@ export function EmptyState() {
   return (
     <section
       aria-labelledby="empty-title"
-      className="relative isolate mx-5 flex flex-col gap-3 overflow-hidden rounded-card bg-lilac p-5 text-lilac-foreground"
+      className="relative isolate mx-5 flex max-w-xl flex-col gap-3 overflow-hidden rounded-card bg-lilac p-5 text-lilac-foreground"
     >
       <ColorDot className="absolute -top-10 -right-10 -z-10 size-32 bg-pink" />
       <h2 id="empty-title" className="pr-16 font-heading text-3xl/tight font-black tracking-tight">

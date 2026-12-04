@@ -61,9 +61,9 @@ export function ThemeChooser({
   }
 
   return (
-    <form onSubmit={save} className="flex flex-1 flex-col gap-4">
+    <form onSubmit={save} className="@container flex flex-1 flex-col gap-4">
       <fieldset aria-labelledby={labelledBy} className="min-w-0">
-        <ul className="grid grid-cols-2 gap-3 pt-2 [@media(max-height:760px)]:gap-2">
+        <ul className="grid grid-cols-2 gap-3 pt-2 @2xl:grid-cols-4 [@media(max-height:760px)]:gap-2">
           {themes.map((theme, i) => (
             <li
               key={theme.id}
@@ -78,7 +78,8 @@ export function ThemeChooser({
       {/* mt-auto: at the bottom of a short page, in thumb reach; pinned, whatever the scroll. */}
       <div
         className={cn(
-          'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6',
+          // Wide: the button follows the chips instead of sinking to the screen's foot.
+          'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6 @2xl:mt-6 @2xl:w-96 @2xl:self-center',
           pinned &&
             'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
         )}

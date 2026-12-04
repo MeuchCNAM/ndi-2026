@@ -190,6 +190,13 @@ under 3:1 there). Titles: `font-heading` (Fraunces, SOFT 100). Entrance:
 `ghost` in the current text colour; default height 48px), `Chip`,
 `ColorDot`, `Tick`. The frame is `components/layout/app-frame.tsx`, set
 once in the root layout.
+_Amended by #106:_ mobile first, but the column is no longer the only
+layout. From `lg` (1024px) the screens that have the navigation widen to
+64rem: the navigation becomes a top bar, home sets « Tous les wraps »
+beside the bento, Mon musée and Mes thèmes use grids (container queries, so
+first launch keeps its column). The wrap player stays a story column, with
+previous / next arrows beside it for the mouse; first launch stays a column
+too. Visual checks add 1024 wide.
 
 ### D-012 Hosting
 
