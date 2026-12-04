@@ -13,7 +13,7 @@ export function IntroText() {
   const { title, brand, lead, lines } = intro
   const afterTitle = TITLE_AT + title.length * LETTER_STEP
   return (
-    <div className="flex flex-col gap-4 md:gap-6 lg:gap-7 max-md:short:gap-2.5">
+    <div className="flex flex-col gap-4 md:gap-6 lg:gap-7 max-md:short:gap-2.5 max-md:shorter:gap-2">
       <h1 className="font-heading font-black tracking-tight">
         <span className="sr-only">{title}</span>
         <span
