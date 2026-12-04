@@ -15,9 +15,10 @@ Our team's brief, built on it (the app is called **Munch**, D-022):
 
 > **Le problème réel : l'éco-anxiété.** Une enquête internationale menée
 > auprès de 10 000 jeunes de 16 à 25 ans (France incluse) montre que 75 %
-> d'entre eux trouvent le futur effrayant. En France, l'ADEME estime que
-> 16,6 millions de Français présentent des symptômes de détresse
-> psychologique liés à l'environnement. Beaucoup de gens se détournent de
+> d'entre eux trouvent le futur effrayant. En France, selon une étude publiée
+> par l'ADEME, 16,6 millions de personnes de 15 à 64 ans commenceraient à
+> développer des symptômes de détresse psychologique liés à l'environnement,
+> d'intensité faible ou moyenne. Beaucoup de gens se détournent de
 > l'actualité parce qu'elle les plombe et les laisse impuissants. Ce qui
 > manque, ce ne sont pas des « bonnes nouvelles », mais des preuves que ça
 > marche et l'envie de suivre ce qui se construit.
@@ -32,11 +33,14 @@ Sources for the brief's figures (the editorial rule applies to us too):
   change: a global survey", _The Lancet Planetary Health_ 5(12), Dec. 2021
   ([PubMed 34895496](https://pubmed.ncbi.nlm.nih.gov/34895496/)). 10,000
   people aged 16–25 in ten countries, 1,000 in France.
-- 16,6 millions: ADEME, _Éco-anxiété en France_, 2025
-  ([vie-publique.fr](https://www.vie-publique.fr/rapport/298255-eco-anxiete-en-france-etude-2025)).
-  **Check in the report before showing it:** press summaries break it down
-  into categories that add up to 10,5 millions, so the 16,6 may group them
-  differently.
+- 16,6 millions: ADEME, _Éco-anxiété en France_, final report, March 2025,
+  p. 32 ([PDF on vie-publique.fr](https://www.vie-publique.fr/files/rapport/pdf/298255.pdf)).
+  Online survey of 998 people aged 15–64, extrapolated to 42 million. When
+  quoting it, keep its limits: the 16.6 million are the « peu » (25 %) and
+  « moyennement » (15 %) éco-anxieux, whose mental health the report says is
+  not immediately threatened (its own table adds up to 16.8 million). The
+  higher levels are about 4.2 million (10 %), of whom 420,000 are at risk of
+  a related disorder.
 
 ## The app
 
