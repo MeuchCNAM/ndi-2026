@@ -6,7 +6,8 @@
 //
 // - Phone: a bar across the bottom of the screen, icons above their labels.
 // - Tablet (`md`): a floating pill bar, centred, 24px above the bottom, with
-//   52px pills; the current one is the `pop` pill.
+//   52px pills; the current one is the `pop` pill. A 2px line, not a
+//   shadow (D-015 keeps shadows out of the design), sets it off the page.
 //
 // Sticky (not fixed) as the app frame's last child: it stays pinned to the
 // bottom of the viewport while taking its own room in the flow, so no page
@@ -18,7 +19,7 @@ import { MuseeBadge } from './musee-badge'
 import { isCurrent, isNavHidden, navItems } from './nav-items'
 
 const NAV =
-  'sticky bottom-0 z-40 mt-auto border-t-2 bg-raised pb-[env(safe-area-inset-bottom)] md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] md:mb-6 md:self-center md:rounded-full md:border md:border-line md:p-1.5 lg:hidden'
+  'sticky bottom-0 z-40 mt-auto border-t-2 bg-raised pb-[env(safe-area-inset-bottom)] md:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] md:mb-6 md:self-center md:rounded-full md:border-2 md:border-line md:p-1.5 lg:hidden'
 
 // The current page is styled from aria-current, so what screen readers hear
 // and what is seen can't drift apart. `tap`: hover steps, press sinks

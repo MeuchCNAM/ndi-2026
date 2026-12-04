@@ -19,11 +19,21 @@ import { slideDecoration } from './slide-colors'
  * Where the circle sits, in turn, so consecutive slides don't look the same.
  * The dot keeps to the right edge, inside the slide's side padding: clear of
  * text, and of the footer (« En savoir plus », « Suivre ce projet ») at the bottom.
+ * From `md` the sides of the story column are the slide's colour too (D-023),
+ * so the circle stays inside the column: only the screen's edge may cut it.
  */
 const SPOTS = [
-  { circle: '-top-20 -right-24 size-64', dot: 'top-1/3 right-1', from: ['40%', '-40%'] },
-  { circle: '-bottom-24 -left-20 size-72', dot: 'top-1/2 right-1', from: ['-40%', '40%'] },
-  { circle: '-right-24 -bottom-28 size-64', dot: 'top-2/3 right-1', from: ['40%', '40%'] },
+  { circle: '-top-20 -right-24 size-64 md:right-0', dot: 'top-1/3 right-1', from: ['40%', '-40%'] },
+  {
+    circle: '-bottom-24 -left-20 size-72 md:left-0',
+    dot: 'top-1/2 right-1',
+    from: ['-40%', '40%'],
+  },
+  {
+    circle: '-right-24 -bottom-28 size-64 md:right-0',
+    dot: 'top-2/3 right-1',
+    from: ['40%', '40%'],
+  },
 ] as const
 
 const DECOR: Record<SlideMotion['decor'], string> = {

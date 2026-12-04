@@ -23,12 +23,14 @@ export function TopNav() {
   return (
     <header
       data-slot="top-nav"
-      className="sticky top-0 z-40 hidden border-b border-line bg-raised lg:block"
+      className="sticky top-0 z-40 hidden border-b-2 border-line bg-raised lg:block"
     >
       <div className="page-wide flex h-18 items-center justify-between gap-6">
         <Link href="/" className="flex items-baseline gap-3 rounded-sm focus-ring">
           <span className="font-heading text-3xl font-black tracking-tight">Munch</span>
-          <span className="text-sm text-muted-foreground">
+          {/* Hidden from screen readers: the link is named « Munch », and home
+              keeps the tagline in its own title. */}
+          <span aria-hidden className="text-sm text-muted-foreground">
             Le musée vivant des réussites, 2006&nbsp;→&nbsp;2046
           </span>
         </Link>

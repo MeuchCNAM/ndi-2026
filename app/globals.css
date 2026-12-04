@@ -305,16 +305,14 @@
 }
 
 /*
- * The page containers (D-023): every wide screen uses the same two widths,
- * so their edges line up with the top bar's. Below `md` they do nothing (the
+ * The page container (D-023): every wide screen uses the same two widths,
+ * 756px at `md` and 1216px at `lg` (the 1280px container less its 32px
+ * gutters), so their edges line up with the top bar's. Below `md` they do nothing (the
  * phone column keeps each section's own padding); from `md` they centre the
  * content and keep a 2rem (32px) gutter on each side, so a section inside
  * drops its own side padding (`md:px-0`).
- *
- *   page-wide    756px at `md`, 1216px at `lg` (the 1280px container less its gutters)
- *   page-narrow  756px from `md` up: a reading column (the 404, a form)
- *
- * The widths are tokens too: `max-w-page-md`, `max-w-page-lg`.
+ * The widths are tokens too (`max-w-page-md`, `max-w-page-lg`), for a block
+ * that keeps the tablet width on a desktop.
  */
 @theme {
   --container-page-md: 47.25rem; /* 756px */
@@ -328,13 +326,6 @@
   }
   @variant lg {
     width: min(100% - 4rem, var(--container-page-lg));
-  }
-}
-
-@utility page-narrow {
-  @variant md {
-    width: min(100% - 4rem, var(--container-page-md));
-    margin-inline: auto;
   }
 }
 

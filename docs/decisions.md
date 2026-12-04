@@ -29,7 +29,7 @@ needs.
 | D-020 | No CI: local checks only, PRs merged by their author (replaces D-007)                                               | agreed   |
 | D-021 | Production on Vercel from the `release` branch only, moved by `pnpm release` with a `prod-*` tag                    | agreed   |
 | D-022 | The app is called Munch, tagline « Le musée vivant des réussites, 2006 → 2046 »                                     | agreed   |
-| D-023 | No phone column from `md`: full-width frame, two shared containers, top bar at `lg`, pill bar at `md`               | agreed   |
+| D-023 | No phone column from `md`: full-width frame, one shared container, top bar at `lg`, pill bar at `md`                | agreed   |
 
 ---
 
@@ -432,13 +432,14 @@ phone is the reference, and wider screens are designed on top of it.
 - **Under `md` (768px): unchanged.** The column, its ring, shadow and
   blurred blobs still apply between `sm` and `md`.
 - **From `md`: no column, ring, shadow or blobs.** The ground fills the
-  window. A screen with the navigation puts its content in one of two
-  containers from `app/globals.css`, so every screen shares the same edges:
-  `page-wide` (756px at `md`, 1216px at `lg`, the 1280px container less its
-  32px gutters) or `page-narrow` (756px from `md`). Below `md` they do
-  nothing; from `md` they centre and keep a 2rem gutter, so a section inside
-  takes `md:px-0` instead of its phone padding. The widths are also tokens
-  (`max-w-page-md`, `max-w-page-lg`).
+  window. A screen with the navigation puts its content in the `page-wide`
+  container from `app/globals.css`, so every screen shares the top bar's
+  edges: 756px at `md`, 1216px at `lg` (the 1280px container less its 32px
+  gutters). Below `md` it does nothing; from `md` it centres and keeps a
+  2rem gutter, so a section inside takes `md:px-0` instead of its phone
+  padding. The widths are also tokens (`max-w-page-md`, `max-w-page-lg`),
+  for a block that keeps the tablet width on a desktop. From `lg` the top
+  bar carries the wordmark, so home's own « Munch » title is `lg:sr-only`.
 - **Navigation.** Phone: the bottom bar. `md` to `lg`: the same bar floats
   as a pill bar, centred and sticky 24px above the bottom, 52px pills, the
   current one in `pop`. From `lg`: a top bar (`components/layout/top-nav.tsx`)

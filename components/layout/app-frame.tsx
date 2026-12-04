@@ -5,10 +5,10 @@
 //
 // From `md` (D-023) there is no column: no ring, no shadow, no blobs. A
 // screen with the navigation (home, Mon musée, Mes thèmes, 404) fills the
-// window and puts its content in a container from globals.css (`page-wide`,
-// `page-narrow`). The wrap player and the first launch keep a centred story
-// width, edge-free over a plain ground or the slide's colour, until their
-// own redesigns (#129, #132) give them a wide layout.
+// window and puts its content in the `page-wide` container (globals.css).
+// The wrap player and the first launch keep a centred story width,
+// edge-free over a plain ground or the slide's colour, until their own
+// redesigns (#129, #132) give them a wide layout.
 //
 // Tinting the backdrop (for the wrap player, or any full-screen page): set
 // one colour in the `--backdrop` custom property on <html>; the sides fill
