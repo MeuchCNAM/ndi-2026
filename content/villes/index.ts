@@ -46,8 +46,8 @@ export const villes: Wrap = {
       kind: 'compare',
       color: 'lavender',
       title: 'Morts liées à l’air pollué en Île-de-France',
-      past: { year: 2010, value: '10 000', label: 'par an', sources: [s.airparif2024] },
-      now: { year: 2019, value: '6 200', label: 'par an', sources: [s.airparif2024] },
+      past: { year: 2010, value: '10', label: 'mille par an', sources: [s.airparif2024] },
+      now: { year: 2019, value: '6,2', label: 'mille par an', sources: [s.airparif2024] },
     },
     {
       kind: 'photo',
@@ -71,8 +71,8 @@ export const villes: Wrap = {
       kind: 'text',
       color: 'lavender',
       year: 2024,
-      title: 'Londres passe sous la limite',
-      body: 'Pour la première fois, l’air de Londres respecte la limite légale de dioxyde d’azote. En 2019, on prévoyait 193 ans d’attente sans nouvelles mesures.',
+      title: 'Londres sous la limite',
+      body: 'Pour la première fois, l’air de Londres respecte la limite légale de dioxyde d’azote. En 2019, sans nouvelles mesures, on l’attendait dans 193 ans.',
       sources: [s.glaNo2Limits2025],
     },
     {

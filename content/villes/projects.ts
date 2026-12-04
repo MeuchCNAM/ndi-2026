@@ -43,8 +43,8 @@ export const climateNeutralCities: Project = {
   id: 'villes-mission-100-villes',
   theme: 'villes',
   name: '100 villes neutres pour le climat',
-  who: 'La Commission européenne et 112 villes d’Europe',
-  where: 'Les 27 pays de l’Union et des pays associés',
+  who: 'La Commission européenne et 112 villes',
+  where: 'L’UE et des pays associés',
   summary:
     'Des villes pilotes visent la neutralité carbone dès 2030, pour montrer la voie à toutes les autres d’ici 2050.',
   milestones: [
@@ -57,7 +57,7 @@ export const climateNeutralCities: Project = {
     {
       id: 'villes-mission-100-villes-label',
       date: '2025-10-15',
-      label: '103 villes ont leur plan validé et le label de la mission',
+      label: '103 villes reçoivent le label de la mission',
       sources: [s.ecCities103],
     },
     {
