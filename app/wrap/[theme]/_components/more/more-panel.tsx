@@ -21,15 +21,21 @@ import { PhotoCredit } from '../slides/photo-credit'
 import type { More } from './more-content'
 import { SourceList } from './source-list'
 
-type MorePanelProps = { more: More; className?: string; style?: CSSProperties }
+type MorePanelProps = {
+  more: More
+  /** On short phones, the pill is its icon only, so it shares the project slide's row with « Suivre ce projet ». */
+  compact?: boolean
+  className?: string
+  style?: CSSProperties
+}
 
-export function MorePanel({ more, className, style }: MorePanelProps) {
+export function MorePanel({ more, compact = false, className, style }: MorePanelProps) {
   return (
     <Sheet>
       <SheetTrigger asChild>
         <Button variant="secondary" size="sm" className={className} style={style}>
           <BookOpen aria-hidden />
-          En savoir plus
+          <span className={cn(compact && 'short:sr-only')}>En savoir plus</span>
         </Button>
       </SheetTrigger>
       <SheetContent

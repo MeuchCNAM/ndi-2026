@@ -17,12 +17,13 @@ import { slideDecoration } from './slide-colors'
 
 /**
  * Where the circle sits, in turn, so consecutive slides don't look the same.
- * The dot keeps to the bottom edge, under the slide's padding, clear of text.
+ * The dot keeps to the right edge, inside the slide's side padding: clear of
+ * text, and of the footer (« En savoir plus », « Suivre ce projet ») at the bottom.
  */
 const SPOTS = [
-  { circle: '-top-20 -right-24 size-64', dot: 'bottom-3 left-6', from: ['40%', '-40%'] },
-  { circle: '-bottom-24 -left-20 size-72', dot: 'bottom-3 left-60', from: ['-40%', '40%'] },
-  { circle: '-right-24 -bottom-28 size-64', dot: 'right-48 bottom-3', from: ['40%', '40%'] },
+  { circle: '-top-20 -right-24 size-64', dot: 'top-1/3 right-1', from: ['40%', '-40%'] },
+  { circle: '-bottom-24 -left-20 size-72', dot: 'top-1/2 right-1', from: ['-40%', '40%'] },
+  { circle: '-right-24 -bottom-28 size-64', dot: 'top-2/3 right-1', from: ['40%', '40%'] },
 ] as const
 
 const DECOR: Record<SlideMotion['decor'], string> = {

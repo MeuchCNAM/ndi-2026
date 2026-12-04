@@ -18,6 +18,9 @@ const chipVariants = cva(
         outline: 'border-current bg-transparent text-current',
         // A filled pill: pass the colour pair, `bg-theme-nature text-theme-nature-foreground`.
         solid: 'border-transparent',
+        // A label, not a control: the dot and the words, no outline, so it
+        // never reads as a button (the project slide's « Projet à suivre »).
+        bare: 'border-transparent bg-transparent px-0 text-current',
       },
     },
     defaultVariants: { variant: 'outline' },
