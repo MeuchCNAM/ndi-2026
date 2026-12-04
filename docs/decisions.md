@@ -112,6 +112,13 @@ crash the app). Components read it through one hook built on
 `useSyncExternalStore`, so every part of the screen updates together and
 the server render shows the empty state without a hydration mismatch.
 Nothing else touches `localStorage`.
+_Amended 2026-12-04 (#11):_ a « Nouvelle étape » is **seen when its card is
+opened** in Mon musée (« Voir les étapes »), not when the page or the card
+is merely shown: a card lower down may never be looked at, and the badge
+says which to open. Opening marks every fresh step of that project at once
+(`markMilestonesSeen`); the open rail keeps their label until it closes.
+The nav's dot (`components/layout/musee-badge.tsx`) and home's count go
+away with the last one. Unfollowing doesn't mark anything seen.
 
 ### D-010 Content is typed data; the editorial rule is a test
 

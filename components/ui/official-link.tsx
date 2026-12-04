@@ -1,6 +1,6 @@
 // « Site officiel ↗ » (#52): the official page of a success or a project,
 // next to its sources, in a new tab so the wrap stays where it was. The
-// player leaves taps on links alone. The full « En savoir plus » panel is #6.
+// player leaves taps on links alone; Mon musée shows it on each card (#11).
 import type { CSSProperties } from 'react'
 
 import type { Link } from '@/content/types'

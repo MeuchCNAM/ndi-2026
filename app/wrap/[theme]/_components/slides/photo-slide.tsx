@@ -16,7 +16,7 @@ import { cn } from '@/lib/utils'
 import { delay, START } from '../motion/delay'
 import type { SlideMotion } from '../motion/variants'
 import { slideFill } from '../slide-colors'
-import { OfficialLink } from './official-link'
+import { OfficialLink } from '@/components/ui/official-link'
 import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
 

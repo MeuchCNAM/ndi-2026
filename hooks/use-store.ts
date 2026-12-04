@@ -6,7 +6,8 @@
  *   const { state, streak, toggleTheme, ... } = useStore()
  *
  *   state.themes          chosen theme ids          setThemes(ids), toggleTheme(id)
- *   state.followed        followed project ids      toggleFollow(projectId)
+ *   state.followed        followed project ids      toggleFollow(projectId),
+ *                                                   followAt(projectId, index) (undo)
  *   state.visits          days opened (YYYY-MM-DD)  recordVisit()  (call once on home)
  *   state.seenMilestones  "Nouvelle étape" seen     markMilestonesSeen(milestones)
  *   streak                consecutive days up to today (or yesterday)
@@ -35,6 +36,8 @@ const actions = {
   setThemes: (ids: readonly string[]) => store.update((s) => transitions.setThemes(s, ids)),
   toggleTheme: (id: string) => store.update((s) => transitions.toggleTheme(s, id)),
   toggleFollow: (projectId: string) => store.update((s) => transitions.toggleFollow(s, projectId)),
+  followAt: (projectId: string, index: number) =>
+    store.update((s) => transitions.followAt(s, projectId, index)),
   // No parameter, so `onClick={recordVisit}` can't pass an event as the day.
   recordVisit: () => store.update((s) => transitions.recordVisit(s, todayIso())),
   markMilestonesSeen: (milestones: readonly Pick<NewMilestone, 'projectId' | 'id'>[]) =>

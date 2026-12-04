@@ -7,15 +7,16 @@
 // `pickMotion` chose, motion/steps), then the button.
 import { MapPin, Users } from 'lucide-react'
 
+import { ProjectTimeline } from '@/components/sections/project-timeline'
 import { Chip } from '@/components/ui/chip'
 import { ColorDot } from '@/components/ui/color-dot'
 import type { Project, Slide } from '@/content/types'
 
 import { afterWords, delay, START } from '../motion/delay'
+import { stepMotion } from '../motion/steps'
 import type { SlideMotion } from '../motion/variants'
 import { Words } from '../motion/words'
 import { FollowButton } from './follow-button'
-import { ProjectTimeline } from './project-timeline'
 
 type ProjectSlideProps = {
   project: Project
@@ -56,8 +57,8 @@ export function ProjectSlide({ project, color, motion }: ProjectSlideProps) {
       <ProjectTimeline
         milestones={project.milestones}
         onHighlight={color === 'lime'}
-        at={after + 50}
-        entrance={motion.entrance}
+        fold
+        motion={(i) => stepMotion(motion.entrance, i, after + 50)}
       />
       {/* After the steps: on `rail` they take longer to come down. */}
       <div

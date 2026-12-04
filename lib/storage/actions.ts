@@ -6,6 +6,7 @@
  *   setThemes(state, ids)        replace the chosen themes (onboarding)
  *   toggleTheme(state, id)       add or remove one theme
  *   toggleFollow(state, id)      follow or unfollow a project (Mon musée)
+ *   followAt(state, id, index)   follow again at a place in the list (undo)
  *   recordVisit(state, today)    add today to the visit days (streak)
  *   markMilestonesSeen(state, milestones)  "Nouvelle étape" acknowledged
  *   currentStreak(visits, today) consecutive days ending today, or yesterday
@@ -30,6 +31,14 @@ export function toggleTheme(state: StoreState, id: string): StoreState {
 
 export function toggleFollow(state: StoreState, projectId: string): StoreState {
   return { ...state, followed: toggle(state.followed, projectId) }
+}
+
+/** Undo of an unfollow (Mon musée): the project goes back where it was. */
+export function followAt(state: StoreState, projectId: string, index: number): StoreState {
+  if (state.followed.includes(projectId)) return state
+  const followed = [...state.followed]
+  followed.splice(Math.max(0, index), 0, projectId)
+  return { ...state, followed }
 }
 
 export function recordVisit(state: StoreState, today: string): StoreState {
