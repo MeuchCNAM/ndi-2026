@@ -200,7 +200,8 @@ too. Visual checks add 1024 wide.
 
 ### D-012 Hosting
 
-**Agreed 2026-12-04:** Vercel. When it deploys is D-021.
+**Agreed 2026-12-04:** Vercel. The demo URL is
+https://meuch-2026.vercel.app/. When it deploys is D-021.
 
 ### D-013 Playwright runs locally only
 

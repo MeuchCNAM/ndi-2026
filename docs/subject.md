@@ -118,15 +118,13 @@ done, to avoid naive positivity. Enforced by a unit test over the content
 
 ## Challenges we're going for
 
-None chosen yet. Add one line each here, and a `challenge:<name>` label
-(`gh label create`) for the issues that serve it. A challenge done well
-beats three half-done.
-
-| Challenge | Partner | What it asks | Label |
-| --------- | ------- | ------------ | ----- |
+None, on purpose: we only enter the national subject (decided 2026-12-04,
+#22). No partner challenge, so no `challenge:<name>` label.
 
 ## Deliverables and deadlines
 
-To fill in from the organisers' rules: what is submitted, where, by when
-(repo link, deployed URL, video, team page). A deployed URL needs a hosting
-decision (D-012, issue #22).
+- Demo URL: https://meuch-2026.vercel.app/ (Vercel, D-012; deployed from
+  the `release` branch, D-021).
+
+The rest is still to fill in from the organisers' rules: what else is
+submitted, where, and by when (#22).
