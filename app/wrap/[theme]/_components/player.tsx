@@ -4,8 +4,9 @@
 // rest forward), arrow keys, a segmented progress bar. No auto-advance
 // timer: people read the figures, and a timer fails WCAG 2.2.1.
 //
-// Taps: the slide area handles them itself (by where the tap lands). It
-// never scrolls (#46): every slide fits one screen, as a story does. A tap on a link
+// Taps: the slide area handles them itself (by where the tap lands). Every
+// slide fits one screen, as a story does (#46); the area scrolls only when one
+// can't, at 200 % text or zoom, so nothing is out of reach (#21). A tap on a link
 // or button inside a slide (« En savoir plus », « Suivre », « Partager »)
 // is that control's, not a page turn: slide renderers just render buttons;
 // so is anything in the « En savoir plus » panel (#6).
@@ -33,6 +34,7 @@ import { slideBlock, slideToken } from './slide-colors'
 import { SlideView } from './slide-view'
 import { TapZones } from './tap-zones'
 import { useSideTint } from './use-side-tint'
+import { useSlideScroll } from './use-slide-scroll'
 
 type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
 
@@ -75,6 +77,8 @@ export function Player({ wrap, written }: PlayerProps) {
     count,
     go,
   })
+
+  const areaClass = useSlideScroll(area, content, index)
 
   useSideTint(slideToken(slide.color, wrap.theme))
 
@@ -142,14 +146,7 @@ export function Player({ wrap, written }: PlayerProps) {
       <PlayerHeader title={wrap.title} index={index} count={count} />
       <main className="relative flex min-h-0 flex-1 flex-col">
         {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
-        <div
-          ref={area}
-          data-testid="slide-area"
-          onClick={onTap}
-          {...swipe}
-          // Pinch-zoom stays the browser's; every other touch move is a swipe.
-          className="relative z-10 flex flex-1 cursor-pointer touch-pinch-zoom flex-col overflow-hidden"
-        >
+        <div ref={area} data-testid="slide-area" onClick={onTap} {...swipe} className={areaClass}>
           <div ref={content} aria-live="polite" className="flex flex-1 flex-col">
             <p className="sr-only">
               Page {index + 1} sur {count}

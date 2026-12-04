@@ -48,7 +48,7 @@ function NextStep({
       <span aria-hidden className="size-8 shrink-0 rounded-full border-4 border-ink bg-on-ink" />
       <div
         className={cn(
-          'flex min-w-0 flex-1 flex-col gap-1 rounded-card border-3 border-ink px-4 py-3 text-ink short:py-2',
+          '@container flex min-w-0 flex-1 flex-col gap-1 rounded-card border-3 border-ink px-[min(1rem,4vw)] py-3 text-ink short:py-2',
           onHighlight ? 'bg-paper' : 'bg-pop',
         )}
       >
@@ -58,10 +58,12 @@ function NextStep({
           <br />
           {dayLabel(milestone.date, true)}
         </p>
-        <p className="font-heading text-3xl/none font-black tracking-tight short:text-2xl/none">
+        <p className="font-heading text-[min(1.875rem,10vw)]/none font-black tracking-tight short:text-[min(1.5rem,10vw)]/none">
           {countdown(milestone.date, today)}
         </p>
-        <p className="text-base/snug font-semibold text-balance">{milestone.label}</p>
+        <p className="text-base/snug font-semibold text-balance wrap-break-word @max-3xs:hyphens-auto">
+          {milestone.label}
+        </p>
       </div>
     </>
   )
@@ -72,7 +74,7 @@ type StepProps = { item: Extract<Item, { kind: 'step' }>; allPassed: boolean; fr
 function Step({ item, allPassed, fresh }: StepProps) {
   const passed = item.state === 'passed'
   return (
-    <div className="flex min-w-0 flex-col items-start pt-1">
+    <div className="flex min-w-0 flex-col items-start pt-1 wrap-anywhere">
       {fresh ? (
         <p className="mb-1 rounded-full bg-ink px-2.5 py-0.5 text-sm font-bold text-on-ink">
           Nouvelle étape

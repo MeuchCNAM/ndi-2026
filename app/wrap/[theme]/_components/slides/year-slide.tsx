@@ -20,7 +20,7 @@ export function YearSlide({ slide, motion }: YearSlideProps) {
       <h2
         // Four digits: the figure slide's size for four characters (#46).
         className={cn(
-          'origin-left font-heading text-[clamp(5rem,18dvh,8rem)] leading-none font-black tracking-tight',
+          'origin-left font-heading text-[min(clamp(5rem,18dvh,8rem),32vw)] leading-none font-black tracking-tight',
           entrance.value,
         )}
         style={delay(START + entrance.valueAt)}

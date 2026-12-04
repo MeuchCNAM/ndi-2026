@@ -49,7 +49,7 @@ export function SwitchSlide({ slide, motion }: SwitchSlideProps) {
   const title = START + 500
   return (
     <>
-      <div aria-hidden className="flex items-center gap-4">
+      <div aria-hidden className="flex flex-wrap items-center gap-4">
         <span
           className={cn(
             'relative z-10 flex size-24 shrink-0 items-center justify-center rounded-full bg-night text-cream',

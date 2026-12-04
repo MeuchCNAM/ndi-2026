@@ -32,11 +32,11 @@ export function ProjectSlide({ project, color, motion }: ProjectSlideProps) {
         <ColorDot />
         Projet à suivre
       </Chip>
-      <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
+      <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/7">
         <Words text={project.name} at={START + 80} title={motion.title} />
       </h2>
       <dl
-        className="flex flex-col gap-1.5 text-base/snug font-semibold motion-safe:animate-rise short:text-sm/snug"
+        className="flex flex-col gap-1.5 text-base/snug font-semibold motion-safe:animate-rise short:gap-0.5 short:text-sm/snug"
         style={delay(after)}
       >
         <div className="flex gap-2">

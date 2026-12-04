@@ -26,7 +26,7 @@ export function TextSlide({ slide, motion }: TextSlideProps) {
       </h2>
       {slide.body ? (
         <p
-          className="text-2xl/snug font-semibold text-balance motion-safe:animate-rise"
+          className="text-2xl/snug font-semibold text-balance motion-safe:animate-rise short:text-xl/snug"
           style={delay(after)}
         >
           {slide.body}
