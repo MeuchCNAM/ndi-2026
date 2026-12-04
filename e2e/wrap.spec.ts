@@ -159,7 +159,7 @@ test('follows a project from its slide, and keeps it after a reload', async ({ p
   await follow.click()
   // The tap was the button's: the page didn't turn.
   await expect(position(page)).toHaveText(`Page ${first + 1} sur ${count}`)
-  const followed = page.getByRole('button', { name: 'Suivi' })
+  const followed = page.getByRole('button', { name: 'Suivre ce projet' })
   await expect(followed).toHaveAttribute('aria-pressed', 'true')
   const stored = () =>
     page.evaluate(() => JSON.parse(localStorage.getItem('ndi:v1') ?? '{}').followed ?? [])

@@ -42,26 +42,22 @@ function Dated({ slide, children }: { slide: SlideOf<'figure' | 'text'>; childre
 }
 
 /**
- * The slide's footer: « En savoir plus » (#6) always in the same place, at
- * the bottom left of every slide that has something to tell, and on a
- * project slide « Suivre ce projet » beside it, with room between the two
- * (the team: one place for the pill, coherent from slide to slide).
+ * The slide's footer: « En savoir plus » (#6) always the same pill at the
+ * bottom left of every slide that has something to tell, and on a project
+ * slide the bookmark that follows it (#125) on the right.
  */
 type FooterProps = { more: More | null; link: Link | null; project: Project | null }
 
 function SlideFooter({ more, link, project }: FooterProps) {
   if (!more && !link && !project) return null
   return (
-    // The pill is always the last row, bottom left. On a project slide it is
-    // its icon (named for screen readers) and shares the row with « Suivre
-    // ce projet », on the right with room between them: two stacked rows
-    // pushed long timelines off a 390×844 screen.
+    // One row: two stacked rows pushed long timelines off a 390×844 screen.
     <div
       className="relative flex shrink-0 flex-row items-center justify-between gap-4 pt-6 motion-safe:animate-rise short:pt-2"
       style={delay(START + 900)}
     >
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-        {more ? <MorePanel more={more} compact={project !== null} /> : null}
+        {more ? <MorePanel more={more} /> : null}
         {link ? <OfficialLink link={link} /> : null}
       </div>
       {project ? <FollowButton project={project} /> : null}

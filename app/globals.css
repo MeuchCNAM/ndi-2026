@@ -647,8 +647,8 @@
  * Mon musée motion (#99). UI changes, so quicker than the wrap's entrances
  * and on the UI curve; `motion-safe:` only, so under reduced motion every
  * change is instant and nothing stays hidden. A block's height eases with a
- * one-row grid (`rows-in` / `rows-out`: 0fr ↔ 1fr, the child `min-h-0`), as
- * « En savoir plus » eases its width (#97): no measured or fixed size.
+ * one-row grid (`rows-in` / `rows-out`: 0fr ↔ 1fr, the child `min-h-0`):
+ * no measured or fixed size.
  * ------------------------------------------------------------------------ */
 @theme {
   /* A card arriving on the page, once: 12px up and in. */

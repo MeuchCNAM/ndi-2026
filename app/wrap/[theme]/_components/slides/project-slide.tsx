@@ -1,5 +1,5 @@
 // A project to follow (2026 → 2046, #40, #46): what, who, where, its steps
-// on a timeline with the next one highlighted, and « Suivre ce projet » (#7).
+// on a timeline with the next one highlighted, and the follow bookmark (#7).
 // « En savoir plus » (#6) holds its summary, sources and official link.
 // Fits one screen (#46): on a short phone the title shrinks, who keeps to two
 // lines and where to one (screen readers still get them whole).

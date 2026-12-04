@@ -51,7 +51,10 @@ test('shows a project followed from a wrap', async ({ page }) => {
   await page.waitForLoadState('networkidle')
   for (let n = 0; n < first; n++) await page.keyboard.press('ArrowRight')
   await page.getByRole('button', { name: 'Suivre ce projet' }).click()
-  await expect(page.getByRole('button', { name: 'Suivi' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Suivre ce projet' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
 
   await page.goto('/musee')
   const followed = card(page, project.name)
