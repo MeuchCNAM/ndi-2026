@@ -24,6 +24,7 @@ needs.
 | D-015 | Aube pastel palette: a light lilac ground, plum ink, pastel blocks; replaces D-011's night-blue palette             | agreed   |
 | D-016 | Wrap motion: CSS keyframes that end on the resting style, finished by the Web Animations API; no motion library     | agreed   |
 | D-017 | Photographs allowed: real, openly licensed, credited on the slide, light files (amends D-011)                       | agreed   |
+| D-018 | Ship fast: Playwright is not run, neither in CI nor locally (amends D-013)                                          | agreed   |
 
 ---
 
@@ -333,3 +334,12 @@ _Weight:_ files in `public/img/<theme>/`, WebP or AVIF, at most 1200px on
 the long side and 200 KB each (the test checks size and place), shown with
 `next/image` and a `sizes` that matches the phone column
 (`(max-width: 30rem) 100vw, 30rem` full-bleed). Three to six per wrap.
+
+### D-018 Ship fast: no Playwright runs
+
+**Agreed 2026-12-04.** Amends D-013. With agents limited to 4 at once
+(RAM) and the night moving on, the team skips Playwright entirely: agents
+neither run `pnpm test:e2e` nor add specs. The gate is `pnpm check` (lint,
+typecheck, unit tests incl. the editorial test) and CI's production build;
+UI changes are still looked at (screenshots at 390 and 360×640). The
+existing specs stay in `e2e/` for a final pass (#21) if time allows.
