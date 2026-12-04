@@ -643,6 +643,37 @@
   }
 }
 
+/* ------------------------------------------------------------------------
+ * Mon musée motion (#99). UI changes, so quicker than the wrap's entrances
+ * and on the UI curve; `motion-safe:` only, so under reduced motion every
+ * change is instant and nothing stays hidden. A block's height eases with a
+ * one-row grid (`rows-in` / `rows-out`: 0fr ↔ 1fr, the child `min-h-0`), as
+ * « En savoir plus » eases its width (#97): no measured or fixed size.
+ * ------------------------------------------------------------------------ */
+@theme {
+  /* A card arriving on the page, once: 12px up and in. */
+  --animate-arrive: rise 0.45s var(--ease-settle) both;
+  /* The rail's steps when a card opens: the player's `rail` entrance, faster. */
+  --animate-step-in: fly 0.28s var(--ease-bounce) both;
+  --animate-rail-in: grow-y 0.28s var(--ease-settle) both;
+  /* A list item opening to its height, or closing to nothing. */
+  --animate-rows-in: rows-in 0.3s var(--ease-ui) both;
+  --animate-rows-out: rows-out 0.25s var(--ease-ui) both;
+
+  @keyframes rows-in {
+    from {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+  @keyframes rows-out {
+    to {
+      grid-template-rows: 0fr;
+      opacity: 0;
+    }
+  }
+}
+
 /* When an entrance starts, in ms after the slide arrives: `delay-in-650`. */
 @utility delay-in-* {
   animation-delay: calc(--value(integer) * 1ms);
