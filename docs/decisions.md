@@ -119,6 +119,10 @@ says which to open. Opening marks every fresh step of that project at once
 (`markMilestonesSeen`); the open rail keeps their label until it closes.
 The nav's dot (`components/layout/musee-badge.tsx`) and home's count go
 away with the last one. Unfollowing doesn't mark anything seen.
+_Amended 2026-12-04 (#66):_ **following** a project marks its steps already
+passed that day as seen (`toggleFollow`): « Nouvelle étape » means something
+happened since the visitor started following. Undoing an unfollow
+(`followAt`) marks nothing, so the project comes back as it was.
 
 ### D-010 Content is typed data; the editorial rule is a test
 

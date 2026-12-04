@@ -57,6 +57,8 @@ test('shows a project followed from a wrap', async ({ page }) => {
   const followed = card(page, project.name)
   await expect(followed).toBeVisible()
   await expect(followed.getByRole('button', { name: 'Ne plus suivre' })).toBeVisible()
+  // Steps that passed before the follow aren't news (D-009).
+  await expect(page.getByTestId('musee-badge')).toHaveCount(0)
   await expect(nav(page).getByRole('link', { name: /Mon musée/ })).toHaveAttribute(
     'aria-current',
     'page',

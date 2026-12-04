@@ -1,4 +1,4 @@
-import { markMilestonesSeen, toggleFollow } from './actions'
+import { followAt, markMilestonesSeen } from './actions'
 import { newMilestones } from './milestones'
 import { DEFAULT_STATE } from './schema'
 
@@ -16,7 +16,8 @@ const projects = [
   { id: 'p2', milestones: [{ id: 'm1', date: '2024-01-15T10:00:00Z' }] },
 ]
 
-const followingP1 = toggleFollow(DEFAULT_STATE, 'p1')
+// `followAt` follows without marking anything seen.
+const followingP1 = followAt(DEFAULT_STATE, 'p1', 0)
 
 describe('newMilestones', () => {
   it('lists passed milestones (today included) of followed projects only', () => {
@@ -32,22 +33,19 @@ describe('newMilestones', () => {
   })
 
   it('tells apart milestones with the same id in different projects', () => {
-    const both = toggleFollow(
-      markMilestonesSeen(followingP1, [{ projectId: 'p1', id: 'm1' }]),
-      'p2',
-    )
+    const both = followAt(markMilestonesSeen(followingP1, [{ projectId: 'p1', id: 'm1' }]), 'p2', 1)
     expect(newMilestones(both, projects, TODAY)).toContainEqual(
       expect.objectContaining({ projectId: 'p2', id: 'm1' }),
     )
   })
 
   it('sorts oldest first and reads full ISO timestamps by their day', () => {
-    const both = toggleFollow(followingP1, 'p2')
+    const both = followAt(followingP1, 'p2', 1)
     expect(newMilestones(both, projects, TODAY).map((m) => m.projectId)).toEqual(['p2', 'p1', 'p1'])
   })
 
   it('ignores followed ids the content does not know', () => {
-    const unknown = toggleFollow(DEFAULT_STATE, 'gone')
+    const unknown = followAt(DEFAULT_STATE, 'gone', 0)
     expect(newMilestones(unknown, projects, TODAY)).toEqual([])
   })
 })

@@ -6,7 +6,7 @@
  *   const { state, streak, toggleTheme, ... } = useStore()
  *
  *   state.themes          chosen theme ids          setThemes(ids), toggleTheme(id)
- *   state.followed        followed project ids      toggleFollow(projectId),
+ *   state.followed        followed project ids      toggleFollow(project),
  *                                                   followAt(projectId, index) (undo)
  *   state.visits          days opened (YYYY-MM-DD)  recordVisit()  (call once on home)
  *   state.seenMilestones  "Nouvelle étape" seen     markMilestonesSeen(milestones)
@@ -35,7 +35,8 @@ import { store } from '@/lib/storage/store'
 const actions = {
   setThemes: (ids: readonly string[]) => store.update((s) => transitions.setThemes(s, ids)),
   toggleTheme: (id: string) => store.update((s) => transitions.toggleTheme(s, id)),
-  toggleFollow: (projectId: string) => store.update((s) => transitions.toggleFollow(s, projectId)),
+  toggleFollow: (project: Parameters<typeof transitions.toggleFollow>[1]) =>
+    store.update((s) => transitions.toggleFollow(s, project, todayIso())),
   followAt: (projectId: string, index: number) =>
     store.update((s) => transitions.followAt(s, projectId, index)),
   // No parameter, so `onClick={recordVisit}` can't pass an event as the day.
