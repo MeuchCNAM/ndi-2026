@@ -1,20 +1,35 @@
 // The top of a Mon musée card: its theme, its « Nouvelle étape » pill (how
 // many steps passed unseen, D-009), its name, then who and where.
 import { MapPin, Users } from 'lucide-react'
+import { useState } from 'react'
 
 import { Chip } from '@/components/ui/chip'
 import { themes } from '@/content'
 import type { Project } from '@/content/types'
 import { plural } from '@/lib/plural'
+import { cn } from '@/lib/utils'
 
 type CardHeadProps = { project: Project; freshCount: number; titleId: string }
 
+/**
+ * Once its steps are seen (the card opened) the pill fades out rather than
+ * vanishing (#99): it keeps its last count and its place, so nothing moves,
+ * and is hidden from screen readers. Reduced motion: gone at once.
+ */
 function FreshPill({ count }: { count: number }) {
-  if (count === 0) return null
+  const [shown, setShown] = useState(count)
+  if (count > 0 && count !== shown) setShown(count)
+  if (shown === 0) return null
   return (
-    <span className="rounded-full bg-ink px-3 py-1 text-sm font-bold text-on-ink">
-      {count > 1
-        ? `${count} ${plural(count, 'nouvelle étape', 'nouvelles étapes')}`
+    <span
+      aria-hidden={count === 0 || undefined}
+      className={cn(
+        'rounded-full bg-ink px-3 py-1 text-sm font-bold text-on-ink transition-opacity duration-300 ease-ui motion-reduce:transition-none',
+        count === 0 && 'opacity-0',
+      )}
+    >
+      {shown > 1
+        ? `${shown} ${plural(shown, 'nouvelle étape', 'nouvelles étapes')}`
         : 'Nouvelle étape'}
     </span>
   )

@@ -5,7 +5,8 @@
 //
 // « Ne plus suivre » unfollows at once (the nav and home counts follow), and
 // leaves an undo bar in the card's place for a few seconds; « Annuler »
-// puts the project back where it was (followAt).
+// puts the project back where it was (followAt). Both ease (#99,
+// use-removal.ts, slot.tsx), and the cards arrive staggered on load, once.
 import { useEffect, useState } from 'react'
 
 import { catalogue } from '@/content'
@@ -14,74 +15,67 @@ import { useToday } from '@/hooks/use-today'
 import { museumCards } from '@/lib/museum'
 import { plural } from '@/lib/plural'
 
-import { TITLE_ID } from '../header'
-
 import { EmptyState } from './empty-state'
+import { arriveDelay } from './motion'
 import { ProjectCard } from './project-card'
+import { Slot } from './slot'
 import { UndoBar } from './undo-bar'
+import { useRemoval } from './use-removal'
 
 const projects = catalogue.flatMap(({ wrap }) => wrap?.projects ?? [])
 
-type Removed = { id: string; index: number; name: string }
+type Card = ReturnType<typeof museumCards<(typeof projects)[number]>>[number]
 
-/** Long enough to read the line and reach « Annuler » with a thumb. */
-const UNDO_MS = 8000
-
-/** After an undo, focus goes back to the card. */
-function focusCard(id: string) {
-  requestAnimationFrame(() => document.getElementById(`projet-${id}`)?.focus())
-}
+/** Past the last card's arrival: cards shown after that (an undo) don't arrive again. */
+const ARRIVAL_MS = 800
 
 export function MuseumList() {
   const { state, ready, toggleFollow, followAt, markMilestonesSeen } = useStore()
   const today = useToday()
-  const [removed, setRemoved] = useState<Removed | null>(null)
-
+  const { removed, gone, back, unfollow, undo } = useRemoval<Card>(followAt)
+  const [arriving, setArriving] = useState(true)
+  const shown = ready && today !== null
   useEffect(() => {
-    if (!removed) return
-    const timer = setTimeout(() => {
-      // Focus inside the bar would fall to the body: the title takes it.
-      if (document.activeElement?.closest('[data-undo]')) document.getElementById(TITLE_ID)?.focus()
-      setRemoved(null)
-    }, UNDO_MS)
+    if (!shown) return
+    const timer = setTimeout(() => setArriving(false), ARRIVAL_MS)
     return () => clearTimeout(timer)
-  }, [removed])
+  }, [shown])
   if (!ready || !today) return null
 
   const cards = museumCards(state, projects, today)
   if (cards.length === 0 && !removed) return <EmptyState />
 
   const newSteps = cards.reduce((n, card) => n + card.fresh.length, 0)
-  const unfollow = (project: (typeof projects)[number]) => {
-    const { id, name } = project
-    setRemoved({ id, index: state.followed.indexOf(id), name })
-    toggleFollow(project)
-  }
-  const undo = () => {
-    if (!removed) return
-    followAt(removed.id, removed.index)
-    setRemoved(null)
-    focusCard(removed.id)
-  }
-  const items = cards.map((card) => (
-    <li key={card.project.id}>
+  const renderCard = (c: Card, i: number, motion?: 'in' | 'out') => (
+    <Slot
+      key={c.project.id}
+      motion={motion}
+      arrive={arriving && !motion ? arriveDelay(i) : undefined}
+    >
       <ProjectCard
-        {...card}
+        {...c}
         today={today}
-        onUnfollow={() => unfollow(card.project)}
-        onSeen={(ids) => markMilestonesSeen(ids.map((id) => ({ projectId: card.project.id, id })))}
+        onUnfollow={() => {
+          const { id, name } = c.project
+          unfollow(c, id, state.followed.indexOf(id), name)
+          toggleFollow(c.project)
+        }}
+        onSeen={(ids) => markMilestonesSeen(ids.map((id) => ({ projectId: c.project.id, id })))}
       />
-    </li>
-  ))
+    </Slot>
+  )
+  const items = cards.map((c, i) => renderCard(c, i, c.project.id === back ? 'in' : undefined))
   if (removed) {
-    // In the card's place: its index among the cards still shown.
+    // In the card's place: its index among the cards still shown. The card
+    // closes there while the bar opens; with « Annuler », the reverse.
     const at = state.followed.slice(0, removed.index).filter((id) => getsCard(cards, id)).length
     items.splice(
       at,
       0,
-      <li key={`undo-${removed.id}`}>
+      ...(gone ? [renderCard(gone, at, 'out')] : []),
+      <Slot key={`undo-${removed.id}`} motion={removed.leaving ? 'out' : 'in'}>
         <UndoBar name={removed.name} onUndo={undo} />
-      </li>,
+      </Slot>,
     )
   }
 
@@ -93,7 +87,8 @@ export function MuseumList() {
           ? ` · ${newSteps} ${plural(newSteps, 'nouvelle étape', 'nouvelles étapes')}`
           : null}
       </p>
-      <ul className="flex flex-col gap-3">{items}</ul>
+      {/* The gap is each item's own padding, so it closes with the item. */}
+      <ul className="-mb-3 flex flex-col">{items}</ul>
     </section>
   )
 }
