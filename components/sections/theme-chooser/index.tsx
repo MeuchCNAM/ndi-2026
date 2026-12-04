@@ -1,6 +1,6 @@
 'use client'
 // The theme chooser (feature 1): the eight themes as toggle chips and one
-// pill that saves them and goes home. Used by first launch (/bienvenue) and
+// pill that saves them and goes home. Used by first launch (/bienvenue/themes) and
 // by /themes to change them later. The choice is a draft until the pill is
 // pressed, so leaving /themes without saving changes nothing; it starts from
 // the stored themes once the store is ready (D-009).
@@ -20,18 +20,29 @@ type ThemeChooserProps = {
   submitLabel: string
   /**
    * Pin the button to the bottom of the viewport. Only where the bottom nav
-   * is hidden (/bienvenue): elsewhere the nav is the sticky bar, and a second
+   * is hidden (/bienvenue/themes): elsewhere the nav is the sticky bar, and a second
    * one would slide under it.
    */
   pinned?: boolean
+  /** Chips pop in one after another (first launch, #82); D-016: at rest under reduced motion. */
+  entrance?: boolean
 }
+
+/** The first chip pops in after the question; then one every CHIP_STEP ms. */
+const CHIPS_AT = 250
+const CHIP_STEP = 50
 
 function statusText(count: number): string {
   if (count === 0) return 'Choisis au moins un thème pour continuer.'
   return count === 1 ? '1 thème choisi' : `${count} thèmes choisis`
 }
 
-export function ThemeChooser({ labelledBy, submitLabel, pinned = false }: ThemeChooserProps) {
+export function ThemeChooser({
+  labelledBy,
+  submitLabel,
+  pinned = false,
+  entrance = false,
+}: ThemeChooserProps) {
   const { state, setThemes } = useStore()
   const router = useRouter()
   const statusId = useId()
@@ -53,8 +64,12 @@ export function ThemeChooser({ labelledBy, submitLabel, pinned = false }: ThemeC
     <form onSubmit={save} className="flex flex-1 flex-col gap-4">
       <fieldset aria-labelledby={labelledBy} className="min-w-0">
         <ul className="grid grid-cols-2 gap-3 pt-2 [@media(max-height:760px)]:gap-2">
-          {themes.map((theme) => (
-            <li key={theme.id}>
+          {themes.map((theme, i) => (
+            <li
+              key={theme.id}
+              className={cn(entrance && 'motion-safe:animate-pop')}
+              style={entrance ? { animationDelay: `${CHIPS_AT + i * CHIP_STEP}ms` } : undefined}
+            >
               <ThemeToggle theme={theme} pressed={chosen.includes(theme.id)} onToggle={toggle} />
             </li>
           ))}
@@ -65,7 +80,7 @@ export function ThemeChooser({ labelledBy, submitLabel, pinned = false }: ThemeC
         className={cn(
           'mt-auto flex flex-col items-stretch gap-2 bg-background pt-2 pb-6',
           pinned &&
-            'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:border-t-2 [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
+            'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
         )}
       >
         <p id={statusId} aria-live="polite" className="text-center text-sm text-muted-foreground">

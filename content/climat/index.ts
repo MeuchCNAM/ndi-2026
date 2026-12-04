@@ -41,7 +41,7 @@ export const climat: Wrap = {
     },
     {
       kind: 'photo',
-      color: 'lime',
+      color: 'blue',
       year: 2015,
       image: img.parisAdoption,
       line: '12 décembre 2015, au Bourget : l’Accord de Paris est adopté. 194 parties l’ont ratifié depuis.',
@@ -56,7 +56,7 @@ export const climat: Wrap = {
       color: 'lavender',
       year: 2016,
       title: 'Kigali : la chasse aux HFC',
-      body: 'Octobre 2016 : les pays du Protocole de Montréal décident de réduire les HFC. De 0,3 à 0,5 °C de réchauffement évités d’ici 2100.',
+      body: 'Les pays du Protocole de Montréal décident de réduire les HFC : 0,3 à 0,5 °C évités d’ici 2100.',
       sources: [s.ozoneKigali, s.unNewsOzone2023],
     },
     {
@@ -124,7 +124,7 @@ export const climat: Wrap = {
     { kind: 'project', color: 'coral', projectId: kigali.id },
     {
       kind: 'figure',
-      color: 'lime',
+      color: 'lavender',
       value: '−90 %',
       label:
         'd’émissions nettes d’ici 2040 dans l’Union européenne : c’est dans la loi depuis avril 2026.',
@@ -138,17 +138,17 @@ export const climat: Wrap = {
       items: [
         {
           value: '1,55 °C',
-          label: 'de réchauffement en 2024, l’année la plus chaude jamais mesurée.',
+          label: 'en 2024, l’année la plus chaude jamais mesurée.',
           sources: [s.wmo2024Warmest],
         },
         {
           value: '+3,5 ppm',
-          label: 'de CO₂ dans l’air en 2024 : la plus forte hausse jamais mesurée.',
+          label: 'de CO₂ en 2024, la plus forte hausse mesurée.',
           sources: [s.wmoCo2Record2025],
         },
         {
           value: '2,8 °C',
-          label: 'de réchauffement ce siècle si les politiques actuelles ne changent pas.',
+          label: 'd’ici 2100 avec les politiques actuelles.',
           sources: [s.unNewsGap2025],
         },
       ],

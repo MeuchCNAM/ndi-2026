@@ -9,7 +9,7 @@
 import { ArrowRight } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-import type { Slide, Wrap } from '@/content/types'
+import type { Link, Project, Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
 import { delay, START } from './motion/delay'
@@ -22,6 +22,7 @@ import { type More, moreOf } from './more/more-content'
 import { PhotoSlide } from './slides/photo-slide'
 import { ProjectSlide } from './slides/project-slide'
 import type { WrittenWrap } from './card-content'
+import { FollowButton } from './slides/follow-button'
 import { RecapSlide } from './slides/recap-slide'
 import { RemainsSlide } from './slides/remains-slide'
 import { SwitchSlide } from './slides/switch-slide'
@@ -30,35 +31,48 @@ import type { SlideOf } from './slides/types'
 import { YearSlide } from './slides/year-slide'
 import { YearTag } from './slides/year-tag'
 
-/**
- * A figure or a text of the first half shows its year above it (#52), and
- * under its sources « En savoir plus » (#6) next to its official link, on
- * one line: the link was there already, so the pill costs no height.
- */
-function Dated({
-  slide,
-  more,
-  children,
-}: {
-  slide: SlideOf<'figure' | 'text'>
-  more: More | null
-  children: ReactNode
-}) {
+/** A figure or a text of the first half shows its year above it (#52). */
+function Dated({ slide, children }: { slide: SlideOf<'figure' | 'text'>; children: ReactNode }) {
   return (
     <>
       {slide.year ? <YearTag year={slide.year} /> : null}
       {children}
-      {more || slide.link ? (
-        <div
-          className="-mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 motion-safe:animate-rise short:-mt-1"
-          style={delay(START + 800)}
-        >
-          {more ? <MorePanel more={more} /> : null}
-          {slide.link ? <OfficialLink link={slide.link} /> : null}
-        </div>
-      ) : null}
     </>
   )
+}
+
+/**
+ * The slide's footer: « En savoir plus » (#6) always in the same place, at
+ * the bottom left of every slide that has something to tell, and on a
+ * project slide « Suivre ce projet » beside it, with room between the two
+ * (the team: one place for the pill, coherent from slide to slide).
+ */
+type FooterProps = { more: More | null; link: Link | null; project: Project | null }
+
+function SlideFooter({ more, link, project }: FooterProps) {
+  if (!more && !link && !project) return null
+  return (
+    // The pill is always the last row, bottom left. A project's « Suivre ce
+    // projet » sits above it with room between the two; on short phones the
+    // pill is its icon and both share one row, the pill still on the left.
+    <div
+      className="flex shrink-0 flex-col-reverse items-start gap-5 pt-6 motion-safe:animate-rise short:flex-row short:items-center short:justify-between short:gap-4 short:pt-2"
+      style={delay(START + 900)}
+    >
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        {more ? <MorePanel more={more} compact={project !== null} /> : null}
+        {link ? <OfficialLink link={link} /> : null}
+      </div>
+      {project ? <FollowButton project={project} /> : null}
+    </div>
+  )
+}
+
+/** A slide's official link, shown in its footer (a project's is in the panel). */
+function linkOf(slide: Slide): Link | null {
+  return slide.kind === 'figure' || slide.kind === 'text' || slide.kind === 'photo'
+    ? (slide.link ?? null)
+    : null
 }
 
 type SlideViewProps = {
@@ -70,26 +84,25 @@ type SlideViewProps = {
 }
 
 function SlideContent({ slide, wrap, written, motion }: Omit<SlideViewProps, 'index'>) {
-  const more = moreOf(slide, wrap.projects)
   // `pickMotion` picked from this slide's kind, so its entrance is one of the kind's.
   const of = <K extends Slide['kind']>() => motion as SlideMotion<K>
   switch (slide.kind) {
     case 'figure':
       return (
-        <Dated slide={slide} more={more}>
+        <Dated slide={slide}>
           <FigureSlide slide={slide} motion={of<'figure'>()} />
         </Dated>
       )
     case 'text':
       return (
-        <Dated slide={slide} more={more}>
+        <Dated slide={slide}>
           <TextSlide slide={slide} motion={of<'text'>()} />
         </Dated>
       )
     case 'photo':
-      return <PhotoSlide slide={slide} theme={wrap.theme} more={more} motion={of<'photo'>()} />
+      return <PhotoSlide slide={slide} theme={wrap.theme} motion={of<'photo'>()} />
     case 'compare':
-      return <CompareSlide slide={slide} more={more} motion={of<'compare'>()} />
+      return <CompareSlide slide={slide} motion={of<'compare'>()} />
     case 'year':
       return <YearSlide slide={slide} motion={of<'year'>()} />
     case 'switch':
@@ -99,29 +112,33 @@ function SlideContent({ slide, wrap, written, motion }: Omit<SlideViewProps, 'in
       // The content test guarantees it; a stale id shows an empty slide, not a crash.
       if (!project) return null
       // Its official link is in the panel (#6), not hidden on short screens.
-      return (
-        <ProjectSlide project={project} color={slide.color} more={more} motion={of<'project'>()} />
-      )
+      return <ProjectSlide project={project} color={slide.color} motion={of<'project'>()} />
     }
     case 'remains':
-      return <RemainsSlide slide={slide} more={more} motion={of<'remains'>()} />
+      return <RemainsSlide slide={slide} motion={of<'remains'>()} />
     case 'recap':
       return <RecapSlide slide={slide} wrap={wrap} written={written} motion={of<'recap'>()} />
   }
 }
 
 export function SlideView({ slide, wrap, index, written, motion }: SlideViewProps) {
+  const more = moreOf(slide, wrap.projects)
+  const project =
+    slide.kind === 'project' ? (wrap.projects.find((p) => p.id === slide.projectId) ?? null) : null
   return (
     <div
       data-kind={slide.kind}
       className={cn(
-        // `safe`: a slide taller than the screen starts at its top, not cut above it.
-        'relative flex min-h-0 grow flex-col justify-center-safe gap-5 px-6 pt-2 wrap-break-word short:gap-3',
+        'relative flex min-h-0 grow flex-col px-6 pt-2 wrap-break-word',
         // Room for the hint on the first slide only: short phones need the rest.
         index === 0 ? 'pb-16' : 'pb-6 short:pb-4',
       )}
     >
-      <SlideContent slide={slide} wrap={wrap} written={written} motion={motion} />
+      {/* `safe`: a slide taller than the screen starts at its top, not cut above it. */}
+      <div className="flex min-h-0 grow flex-col justify-center-safe gap-5 short:gap-3">
+        <SlideContent slide={slide} wrap={wrap} written={written} motion={motion} />
+      </div>
+      <SlideFooter more={more} link={linkOf(slide)} project={project} />
       {index === 0 ? (
         // Screen readers get the named buttons instead. Worded for the pointer
         // in hand: a mouse doesn't « touch », a finger has no arrow key.

@@ -17,31 +17,21 @@ import { afterWords, delay, START } from '../motion/delay'
 import { stepMotion } from '../motion/steps'
 import type { SlideMotion } from '../motion/variants'
 import { Words } from '../motion/words'
-import type { More } from '../more/more-content'
-import { MorePanel } from '../more/more-panel'
-import { FollowButton } from './follow-button'
 
 type ProjectSlideProps = {
   project: Project
   color: Slide['color']
-  more: More | null
   motion: SlideMotion<'project'>
 }
 
-export function ProjectSlide({ project, color, more, motion }: ProjectSlideProps) {
+export function ProjectSlide({ project, color, motion }: ProjectSlideProps) {
   const after = afterWords(project.name, START + 80)
   return (
     <>
-      {/* The pill shares the chip's line (#6): no height of its own. */}
-      <div className="flex items-center justify-between gap-3">
-        <Chip className="motion-safe:animate-pop" style={delay(START)}>
-          <ColorDot />
-          Projet à suivre
-        </Chip>
-        {more ? (
-          <MorePanel more={more} className="motion-safe:animate-pop" style={delay(START + 80)} />
-        ) : null}
-      </div>
+      <Chip variant="bare" className="self-start motion-safe:animate-pop" style={delay(START)}>
+        <ColorDot />
+        Projet à suivre
+      </Chip>
       <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
         <Words text={project.name} at={START + 80} title={motion.title} />
       </h2>
@@ -70,13 +60,6 @@ export function ProjectSlide({ project, color, more, motion }: ProjectSlideProps
         fold
         motion={(i) => stepMotion(motion.entrance, i, after + 50)}
       />
-      {/* After the steps: on `rail` they take longer to come down. */}
-      <div
-        className="motion-safe:animate-rise"
-        style={delay(after + (motion.entrance === 'rail' ? 400 : 220))}
-      >
-        <FollowButton project={project} />
-      </div>
     </>
   )
 }
