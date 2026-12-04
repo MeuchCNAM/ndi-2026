@@ -65,7 +65,7 @@ export const nature: Wrap = {
       color: 'lime',
       year: 2024,
       image: img.iberianLynx,
-      line: 'Le lynx pardelle n’est plus « en danger » : 62 adultes en 2001, plus de 2 000 lynx en 2024.',
+      line: 'Le lynx pardelle n’est plus « en danger » : 62 adultes en 2001, plus de 2 000 avec les petits.',
       sources: [s.iucnLynx2024],
     },
     {
@@ -140,13 +140,17 @@ export const nature: Wrap = {
       color: 'theme',
       title: 'Nature, en 3 chiffres',
       figures: [
-        { value: '17,6 %', label: 'des terres protégées', sources: [s.ppr2024] },
+        { value: '17,6 %', label: 'des terres et eaux douces protégées', sources: [s.ppr2024] },
         {
           value: '2 000+',
-          label: 'lynx pardelle, contre 62 adultes en 2001',
+          label: 'lynx pardelles en 2024, jeunes compris',
           sources: [s.iucnLynx2024],
         },
-        { value: '−38 %', label: 'de déforestation par an', sources: [s.fra2025] },
+        {
+          value: '−38 %',
+          label: 'de déforestation annuelle depuis les années 1990',
+          sources: [s.fra2025],
+        },
       ],
     },
   ],

@@ -166,7 +166,7 @@ export const oceans: Wrap = {
         { value: '10 %', label: 'de l’océan protégé', sources: [s.iucnOcean10] },
         {
           value: '93 %',
-          label: 'des baleines à bosse d’avant la chasse sont revenues',
+          label: 'des baleines à bosse d’avant la chasse, en Atlantique Sud-Ouest',
           sources: [s.zerbini2019],
         },
         { value: '2026', label: 'un traité pour la haute mer', sources: [s.unBbnj] },

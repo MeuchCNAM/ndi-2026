@@ -173,7 +173,7 @@ export const alimentation: Wrap = {
         },
         {
           value: '20 à 30 %',
-          label: 'de maïs en plus sous la sécheresse',
+          label: 'de récolte de maïs en plus sous la sécheresse',
           sources: [s.cimmytDtma],
         },
       ],

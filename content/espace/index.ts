@@ -178,7 +178,7 @@ export const espace: Wrap = {
         },
         {
           value: '32 min',
-          label: 'gagnées sur l’orbite d’un astéroïde dévié',
+          label: 'de moins sur l’orbite de Dimorphos',
           sources: [s.nasaDart2022],
         },
         {
