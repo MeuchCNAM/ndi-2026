@@ -58,8 +58,8 @@ export function countdown(date: string, today: string): string {
 
 export function dayLabel(date: string, passed = false): string {
   if (isDeadline(date)) return passed ? `fin ${year(date)}` : `d’ici fin ${year(date)}`
-  // French writes the first of the month « 1er » (Intl doesn't).
-  return DAY.format(utc(date)).replace(/^1 /, '1er ')
+  // French writes the first of the month « 1ᵉʳ » (Intl doesn't).
+  return DAY.format(utc(date)).replace(/^1 /, '1ᵉʳ ')
 }
 
 export function timeline<M extends Dated>(

@@ -1,7 +1,8 @@
 // A title that arrives word by word (#41), in the slide's title style (#50,
 // motion/title-styles). Words split on plain spaces only, so a non-breaking
 // space keeps « maintenant ? » together. The split words are `aria-hidden`;
-// the heading's name is the whole title, in an `sr-only` twin.
+// the heading's name is the whole title, in an `sr-only` twin. A word only
+// breaks when enlarged text makes it wider than the screen (#86).
 import { Fragment } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -22,7 +23,10 @@ export function Words({ text, at = 0, title }: WordsProps) {
           return (
             <Fragment key={i}>
               {i > 0 ? ' ' : null}
-              <span className={cn('inline-block', className)} style={style}>
+              <span
+                className={cn('inline-block max-w-full wrap-break-word', className)}
+                style={style}
+              >
                 {word}
               </span>
             </Fragment>

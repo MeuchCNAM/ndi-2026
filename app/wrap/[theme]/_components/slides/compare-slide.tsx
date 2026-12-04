@@ -4,7 +4,8 @@
 // sliding in, then the present, as `pickMotion` chose: `cascade` each value
 // pops and rolls; `sides` the past comes in from the left and the present
 // from the right, rolling; `stamp` each value lands from nearly twice its
-// size. Same size on both sides, so the labels and sources line up.
+// size. Same size on both sides, so the labels and sources line up. When the
+// text is enlarged too much for two columns, they stack (#86).
 import { ArrowRight } from 'lucide-react'
 
 import type { Figure } from '@/content/types'
@@ -50,7 +51,7 @@ function Side({ side, at, entrance, from }: SideProps) {
         className={cn(
           'origin-left font-heading leading-none font-black tracking-tight whitespace-nowrap',
           entrance === 'stamp' ? 'motion-safe:animate-slam' : 'motion-safe:animate-pop',
-          'text-6xl short:text-5xl',
+          'text-[min(3.75rem,18vw)] short:text-[min(3rem,18vw)]',
         )}
         style={delay(at + 60)}
       >
@@ -87,15 +88,17 @@ export function CompareSlide({ slide, more, motion }: CompareSlideProps) {
       >
         <Words text={slide.title} at={START} title={motion.title} />
       </h2>
-      <div className="flex items-start gap-3">
-        <Side side={slide.past} at={after} entrance={entrance} from={-1} />
-        <ArrowRight
-          aria-hidden
-          strokeWidth={2.5}
-          className="mt-12 size-8 shrink-0 motion-safe:animate-in-right short:mt-10"
-          style={delay(after + 300)}
-        />
-        <Side side={slide.now} at={after + 450} entrance={entrance} from={1} />
+      <div className="@container">
+        <div className="flex items-start gap-3 @max-3xs:flex-col @max-3xs:items-stretch">
+          <Side side={slide.past} at={after} entrance={entrance} from={-1} />
+          <ArrowRight
+            aria-hidden
+            strokeWidth={2.5}
+            className="mt-12 size-8 shrink-0 motion-safe:animate-in-right @max-3xs:mt-0 @max-3xs:rotate-90 @max-3xs:self-center short:mt-10"
+            style={delay(after + 300)}
+          />
+          <Side side={slide.now} at={after + 450} entrance={entrance} from={1} />
+        </div>
       </div>
       {more ? (
         <MorePanel

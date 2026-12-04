@@ -29,17 +29,17 @@ export function RemainsSlide({ slide, more, motion }: RemainsSlideProps) {
   const { entrance } = motion
   return (
     <>
-      <h2 className="font-heading text-5xl/tight font-black tracking-tight text-balance short:text-4xl/tight">
+      <h2 className="font-heading text-5xl/tight font-black tracking-tight text-balance short:text-3xl/tight">
         <Words text={slide.title} at={START} title={motion.title} />
       </h2>
-      <ul className="flex flex-col gap-4 short:gap-2.5">
+      <ul className="flex flex-col gap-4 short:gap-1.5">
         {slide.items.map((item, i) => {
           const at = START + 250 + i * ITEM_STEP
           return (
             <li
               key={item.value}
               className={cn(
-                'flex flex-col gap-1',
+                'flex flex-col gap-1 short:gap-0.5',
                 entrance === 'sides' && 'motion-safe:animate-fly',
               )}
               style={fly({ x: `${side(i) * 3}rem` }, at)}

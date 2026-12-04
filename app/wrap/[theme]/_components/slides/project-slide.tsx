@@ -33,7 +33,7 @@ export function ProjectSlide({ project, color, more, motion }: ProjectSlideProps
   return (
     <>
       {/* The pill shares the chip's line (#6): no height of its own. */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Chip className="motion-safe:animate-pop" style={delay(START)}>
           <ColorDot />
           Projet à suivre
@@ -42,11 +42,11 @@ export function ProjectSlide({ project, color, more, motion }: ProjectSlideProps
           <MorePanel more={more} className="motion-safe:animate-pop" style={delay(START + 80)} />
         ) : null}
       </div>
-      <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/tight">
+      <h2 className="font-heading text-4xl/tight font-black tracking-tight text-balance short:text-2xl/7">
         <Words text={project.name} at={START + 80} title={motion.title} />
       </h2>
       <dl
-        className="flex flex-col gap-1.5 text-base/snug font-semibold motion-safe:animate-rise short:text-sm/snug"
+        className="flex flex-col gap-1.5 text-base/snug font-semibold motion-safe:animate-rise short:gap-0.5 short:text-sm/snug"
         style={delay(after)}
       >
         <div className="flex gap-2">

@@ -15,6 +15,8 @@ export function FollowButton({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <Button
+        // Wraps at 200 % text instead of running off the side (#86).
+        className="h-auto min-h-12 max-w-full py-2 whitespace-normal"
         variant={followed ? 'outline' : 'ink'}
         aria-pressed={followed}
         onClick={() => toggleFollow(project)}

@@ -13,12 +13,13 @@ import type { SlideOf } from './types'
 /**
  * The biggest size that still fits 360px wide (« 2/3 » can go larger than
  * « 35,5 % »), and one screen tall (#46): it follows the viewport's height,
- * capped at the scale's 9xl, 8xl and 7xl.
+ * capped at the scale's 9xl, 8xl and 7xl, and by the width, so enlarged text
+ * never pushes it off the side (#86).
  */
 function valueSize(value: string): string {
-  if (value.length <= 4) return 'text-[clamp(5rem,18dvh,8rem)]'
-  if (value.length <= 5) return 'text-[clamp(4.5rem,14dvh,6rem)]'
-  return 'text-[clamp(3.75rem,11dvh,4.5rem)]'
+  if (value.length <= 4) return 'text-[min(clamp(5rem,18dvh,8rem),32vw)]'
+  if (value.length <= 5) return 'text-[min(clamp(4.5rem,14dvh,6rem),25vw)]'
+  return 'text-[min(clamp(3.75rem,11dvh,4.5rem),20vw)]'
 }
 
 type FigureSlideProps = { slide: SlideOf<'figure'>; motion: SlideMotion<'figure'> }

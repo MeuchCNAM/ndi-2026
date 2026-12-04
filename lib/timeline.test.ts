@@ -38,7 +38,7 @@ describe('countdown', () => {
 describe('dayLabel', () => {
   it('writes the day in full', () => {
     expect(dayLabel('2023-06-19', true)).toBe('19 juin 2023')
-    expect(dayLabel('2027-01-01')).toBe('1er janvier 2027')
+    expect(dayLabel('2027-01-01')).toBe('1ᵉʳ janvier 2027')
     expect(dayLabel('2026-05-11')).toBe('11 mai 2026')
   })
 
