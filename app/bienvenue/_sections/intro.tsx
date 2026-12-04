@@ -1,63 +1,90 @@
-// First launch, top of the screen: « Bienvenue », what the app is in three
-// short lines, the figure that says why (with its source), then the question
-// the chooser answers. Everything fits one 390×844 screen (#53); tighter on
-// short phones (under 760px tall), where the pinned button rides over the
-// chips instead.
+// Step 1 of first launch (#82): the fanned wrap, « Bienvenue » huge, what the
+// app is in a lead and two lines, then one button to step 2. It opens like a
+// wrap (D-016): the cards land, the title bounces in letter by letter, the
+// words rise under it, all at rest by about 1.2 s and still under reduced
+// motion. One screen from 360×640 up (`short:` steps down under 700px tall).
+import { ArrowRight } from 'lucide-react'
+import Link from 'next/link'
+
+import { Button } from '@/components/ui/button'
 import { ColorDot } from '@/components/ui/color-dot'
 import { cn } from '@/lib/utils'
 
+import { StepMark } from '../_components/step-mark'
 import { intro } from '../_content/intro'
+import { WrapFan } from './wrap-fan'
 
-// One pastel per concept line: the bullets are decoration, the words carry it.
-const DOTS = ['bg-blue', 'bg-lilac', 'bg-pink'] as const
+/** The title's first letter lands after the front card; then one every LETTER_STEP ms. */
+const TITLE_AT = 240
+const LETTER_STEP = 35
+const DOTS = ['bg-blue', 'bg-lilac'] as const
 
-export function Intro({ questionId }: { questionId: string }) {
-  const { title, brand, concept, figure, question } = intro
+const at = (ms: number) => ({ animationDelay: `${ms}ms` })
+
+export function Intro() {
+  const { title, brand, lead, lines, next } = intro
+  const afterTitle = TITLE_AT + title.length * LETTER_STEP
   return (
-    <header className="relative isolate flex flex-col gap-3 pt-5 [@media(max-height:760px)]:gap-2 [@media(max-height:760px)]:pt-4">
-      <ColorDot className="absolute top-5 right-0 -z-10 size-12 bg-blue" />
-      <ColorDot className="absolute top-15 right-14 -z-10 size-4 bg-lilac" />
-      <h1 className="font-heading font-black tracking-tight">
-        <span className="block text-5xl/none [@media(max-height:760px)]:text-4xl/none">
-          {title}
-        </span>
-        <span className="mt-1 block text-lg/tight">{brand}</span>
-      </h1>
-      <ul className="flex flex-col gap-1.5 text-base/snug text-pretty [@media(max-height:760px)]:gap-1 [@media(max-height:760px)]:text-sm/snug">
-        {concept.map((line, i) => (
-          <li key={line} className="flex gap-3">
-            <ColorDot
-              className={cn(
-                'mt-1.5 size-2.5 shrink-0 [@media(max-height:760px)]:mt-1.25',
-                DOTS[i % DOTS.length],
-              )}
-            />
-            <span>{line}</span>
-          </li>
-        ))}
-      </ul>
-      {/* A two-column grid on one left edge: the figure, centred on the two
-          lines of its label, then the source across both columns under them. */}
-      <p className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-1.5 rounded-card bg-pink px-5 py-3 text-sm/snug text-pink-foreground">
-        <span className="font-heading text-4xl/none font-black whitespace-nowrap">
-          {figure.value}
-        </span>
-        <span>{figure.label}</span>
-        <a
-          href={figure.source.url}
-          target="_blank"
-          rel="noreferrer"
-          className="col-span-2 -my-2 w-fit py-2.5 text-muted-foreground link-line focus-ring"
+    <>
+      <StepMark step={1} className="self-end pt-5 short:pt-3" />
+      {/* The fan takes the screen's slack, centred in it, so a tall phone
+          gets a bigger picture rather than a gap above the button. */}
+      <div className="grid flex-1 place-items-center">
+        <WrapFan />
+      </div>
+      <div className="flex flex-col gap-4 short:gap-2.5">
+        <h1 className="font-heading font-black tracking-tight">
+          <span className="sr-only">{title}</span>
+          <span aria-hidden className="block text-6xl/none short:text-5xl/none">
+            {[...title].map((letter, i) => (
+              <span
+                key={i}
+                className="inline-block motion-safe:animate-word"
+                style={at(TITLE_AT + i * LETTER_STEP)}
+              >
+                {letter}
+              </span>
+            ))}
+          </span>
+          <span
+            className="mt-2 block font-sans text-lg/tight font-semibold text-muted-foreground motion-safe:animate-rise short:mt-1 short:text-base/tight"
+            style={at(afterTitle)}
+          >
+            {brand}
+          </span>
+        </h1>
+        <p
+          className="font-heading text-2xl/tight font-bold text-balance motion-safe:animate-rise short:text-xl/tight"
+          style={at(afterTitle + 60)}
         >
-          Source&nbsp;: {figure.source.label}
-        </a>
-      </p>
-      <h2
-        id={questionId}
-        className="font-heading text-2xl/tight font-black tracking-tight text-balance motion-safe:animate-bounce-in [@media(max-height:760px)]:text-xl/tight"
+          {lead}
+        </p>
+        <ul className="flex flex-col gap-2 text-base/snug text-pretty short:gap-1.5 short:text-sm/snug">
+          {lines.map((line, i) => (
+            <li
+              key={line}
+              className="flex gap-3 motion-safe:animate-rise"
+              style={at(afterTitle + 120 + i * 60)}
+            >
+              <ColorDot className={cn('mt-1.5 size-2.5 short:mt-1.25', DOTS[i % DOTS.length])} />
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/* The entrance is on a wrapper: an animation's fill on the button's own
+          `transform` would hold over the `tap` hover and press steps. */}
+      <div
+        className="flex flex-col pb-[calc(1.5rem+env(safe-area-inset-bottom))] motion-safe:animate-rise short:pb-4"
+        style={at(afterTitle + 260)}
       >
-        {question}
-      </h2>
-    </header>
+        <Button asChild size="lg">
+          <Link href="/bienvenue/themes">
+            {next}
+            <ArrowRight aria-hidden />
+          </Link>
+        </Button>
+      </div>
+    </>
   )
 }

@@ -12,13 +12,13 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
 })
 
-test('first launch: choose themes, then « Voir mon wrap du jour » saves them and goes home', async ({
+test('first launch (step 2): choose themes, then « Voir mon wrap du jour » saves them and goes home', async ({
   page,
 }) => {
-  await page.goto('/bienvenue')
+  await page.goto('/bienvenue/themes')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
-  // The chips are named by the question heading (now an h2 under « Bienvenue »).
+  // The chips are named by the question, step 2's h1 (#82).
   const group = page.getByRole('group')
   await expect(group).toHaveAccessibleName(/.+/)
   await expect(group.getByRole('button')).toHaveCount(8)
@@ -38,7 +38,7 @@ test('first launch: choose themes, then « Voir mon wrap du jour » saves them a
 })
 
 test('unchoosing the last theme disables the button again', async ({ page }) => {
-  await page.goto('/bienvenue')
+  await page.goto('/bienvenue/themes')
   const climat = page.getByRole('button', { name: 'Climat' })
   const start = page.getByRole('button', { name: 'Voir mon wrap du jour' })
   await climat.click()
@@ -49,7 +49,7 @@ test('unchoosing the last theme disables the button again', async ({ page }) => 
 })
 
 test('works with the keyboard alone', async ({ page }) => {
-  await page.goto('/bienvenue')
+  await page.goto('/bienvenue/themes')
   const sante = page.getByRole('button', { name: 'Santé' })
   await sante.focus()
   await page.keyboard.press('Space')
