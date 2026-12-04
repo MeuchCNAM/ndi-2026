@@ -10,6 +10,7 @@ import { ThemeChooser } from '@/components/sections/theme-chooser'
 import { Button } from '@/components/ui/button'
 
 import { StepMark } from '../_components/step-mark'
+import { Wordmark } from '../_components/wordmark'
 import { themesStep } from './_content/question'
 
 export const metadata: Metadata = { title: 'Tes thèmes · Munch' }
@@ -23,13 +24,18 @@ export default function BienvenueThemes() {
       data-frame="wide"
       className="page-wide flex flex-1 flex-col gap-5 px-6 md:px-0 lg:gap-6 short:gap-3 short:px-4"
     >
+      {/* md:pt-6 puts the 44px row's centre where step 1's header (py-7 around
+          the wordmark) has it, so the wordmark doesn't jump between the steps. */}
       <div className="flex items-center justify-between pt-3 md:pt-6 short:pt-1">
-        <Button asChild variant="ghost" size="sm" className="-ml-4">
-          <Link href="/bienvenue">
-            <ArrowLeft aria-hidden />
-            Retour
-          </Link>
-        </Button>
+        <div className="flex items-center md:gap-5">
+          <Wordmark />
+          <Button asChild variant="ghost" size="sm" className="-ml-4 md:ml-0">
+            <Link href="/bienvenue">
+              <ArrowLeft aria-hidden />
+              Retour
+            </Link>
+          </Button>
+        </div>
         <StepMark step={2} />
       </div>
       <ThemeChooser
