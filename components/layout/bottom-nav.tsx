@@ -30,9 +30,9 @@ function isCurrent(pathname: string, href: string) {
 
 type BottomNavProps = {
   // Slot for the « Nouvelle étape » dot on Mon musée (issue #11), rendered
-  // inside its link, on the icon's top-right corner. It should carry its own
-  // screen-reader text (`<span className="sr-only">, nouvelle étape</span>`)
-  // so the link's name says it.
+  // inside its link, on the icon's top-right corner, before the label. It
+  // carries its own screen-reader text (« Nouvelle étape dans »), so the
+  // link's name says it.
   museeBadge?: React.ReactNode
 }
 
