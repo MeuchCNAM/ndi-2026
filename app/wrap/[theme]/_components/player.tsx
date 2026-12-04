@@ -1,6 +1,7 @@
 'use client'
-// The wrap player (issue #5): full-screen stories in the phone column. The
-// whole screen takes the slide's flat colour; taps (left third back, the
+// The wrap player (issue #5): full-screen stories on a phone; from `md`, a
+// story-shaped card on a stage (#132, stage/). The card takes the slide's
+// flat colour; taps (left third back, the
 // rest forward), arrow keys, a segmented progress bar. No auto-advance
 // timer: people read the figures, and a timer fails WCAG 2.2.1.
 //
@@ -32,6 +33,7 @@ import { PlayerHeader } from './player-header'
 import { SlideCircle } from './slide-circle'
 import { slideBlock, slideToken } from './slide-colors'
 import { SlideView } from './slide-view'
+import { Stage } from './stage/stage'
 import { TapZones } from './tap-zones'
 import { useSideTint } from './use-side-tint'
 import { useSlideScroll } from './use-slide-scroll'
@@ -40,6 +42,12 @@ type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
 
 /** The keyboard and the tap-zone buttons turn the page from the side they point to. */
 const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0%', y: '50%' } }
+
+/** The whole screen on a phone; from `md` a card on the stage (#132), the story's 9:16, as tall as the screen allows. */
+const CARD = cn(
+  'relative isolate flex h-dvh flex-col overflow-hidden on-color',
+  'md:aspect-9/16 md:h-[calc(100dvh-8rem)] md:max-w-[calc(100vw-12rem)] md:shrink-0 md:rounded-card md:border-3 md:border-ink xl:h-[min(48rem,calc(100dvh-7rem))]',
+)
 
 type PlayerProps = { wrap: Wrap; written: readonly WrittenWrap[] }
 
@@ -57,14 +65,20 @@ export function Player({ wrap, written }: PlayerProps) {
   const slide = wrap.slides[index]
   const motion = pickMotion(wrap.theme, index, slide.kind)
 
+  /** Any slide: a page turn, or a row of the table of contents (#132). */
+  function show(next: number, origin: Origin = SIDE[next > index ? 1 : -1]) {
+    if (next === index) return
+    wentBack.current = next < index
+    setNav({ index: next, from: slide.color, origin })
+  }
+
   function go(delta: 1 | -1, origin: Origin = SIDE[delta]) {
     if (delta === 1 && finishEntrance(root.current)) return
     const next = Math.min(count - 1, Math.max(0, index + delta))
     if (next === index) return
-    wentBack.current = delta === -1
     // A link or button of the old slide is about to go, and focus with it (#59).
     refocus.current = area.current?.contains(document.activeElement) ? delta : null
-    setNav({ index: next, from: slide.color, origin })
+    show(next, origin)
     buzz()
   }
 
@@ -126,50 +140,50 @@ export function Player({ wrap, written }: PlayerProps) {
   }
 
   return (
-    <div
-      ref={root}
-      data-testid="wrap-player"
-      className={cn(
-        'relative isolate flex h-dvh flex-col overflow-hidden on-color',
-        slideBlock(slide.color, wrap.theme),
-      )}
-    >
-      <Backdrop
-        index={index}
-        slide={slide}
-        wipe={motion.wipe}
-        from={nav.from}
-        origin={nav.origin}
-        theme={wrap.theme}
-      />
-      <SlideCircle key={index} color={slide.color} index={index} decor={motion.decor} />
-      <PlayerHeader title={wrap.title} index={index} count={count} />
-      <main className="relative flex min-h-0 flex-1 flex-col">
-        {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
-        <div ref={area} data-testid="slide-area" onClick={onTap} {...swipe} className={areaClass}>
-          <div ref={content} aria-live="polite" className="flex flex-1 flex-col">
-            <p className="sr-only">
-              Page {index + 1} sur {count}
-            </p>
-            <SlideView
-              key={index}
-              slide={slide}
-              wrap={wrap}
-              index={index}
-              written={written}
-              motion={motion}
-            />
-          </div>
-        </div>
-        <TapZones
-          atStart={index === 0}
-          atEnd={index === count - 1}
-          onPrevious={() => go(-1)}
-          onNext={() => go(1)}
-          previousRef={previousZone}
-          nextRef={nextZone}
+    <Stage wrap={wrap} index={index} onJump={show} onPrevious={() => go(-1)} onNext={() => go(1)}>
+      <div
+        ref={root}
+        data-testid="wrap-player"
+        className={cn(CARD, slideBlock(slide.color, wrap.theme))}
+      >
+        <Backdrop
+          index={index}
+          slide={slide}
+          wipe={motion.wipe}
+          from={nav.from}
+          origin={nav.origin}
+          theme={wrap.theme}
         />
-      </main>
-    </div>
+        <SlideCircle key={index} color={slide.color} index={index} decor={motion.decor} />
+        <PlayerHeader title={wrap.title} index={index} count={count} />
+        {/* `wide`: from `md` the stage fills the window (app-frame.tsx, #137). */}
+        <main data-frame="wide" className="relative flex min-h-0 flex-1 flex-col">
+          {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
+          <div ref={area} data-testid="slide-area" onClick={onTap} {...swipe} className={areaClass}>
+            <div ref={content} aria-live="polite" className="flex flex-1 flex-col">
+              <p className="sr-only">
+                Page {index + 1} sur {count}
+              </p>
+              <SlideView
+                key={index}
+                slide={slide}
+                wrap={wrap}
+                index={index}
+                written={written}
+                motion={motion}
+              />
+            </div>
+          </div>
+          <TapZones
+            atStart={index === 0}
+            atEnd={index === count - 1}
+            onPrevious={() => go(-1)}
+            onNext={() => go(1)}
+            previousRef={previousZone}
+            nextRef={nextZone}
+          />
+        </main>
+      </div>
+    </Stage>
   )
 }

@@ -29,7 +29,8 @@ export function PlayerHeader({ title, index, count }: PlayerHeaderProps) {
           </span>
         ))}
       </div>
-      <div className="flex items-center justify-between gap-3">
+      {/* From `md` the stage's top bar has the title and the close button (#132). */}
+      <div className="flex items-center justify-between gap-3 md:hidden">
         <h1 className="font-heading text-lg/tight font-bold">{title}</h1>
         <Button asChild variant="ink" size="icon-sm">
           <Link href="/" aria-label="Fermer le wrap">
