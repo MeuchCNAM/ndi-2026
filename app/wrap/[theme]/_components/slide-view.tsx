@@ -130,12 +130,13 @@ export function SlideView({ slide, wrap, index, written, motion }: SlideViewProp
     <div
       data-kind={slide.kind}
       className={cn(
-        'relative flex min-h-0 grow flex-col px-6 pt-2',
+        'relative flex min-h-0 grow flex-col px-6 pt-2 wrap-break-word',
         // Room for the hint on the first slide only: short phones need the rest.
         index === 0 ? 'pb-16' : 'pb-6 short:pb-4',
       )}
     >
-      <div className="flex min-h-0 grow flex-col justify-center gap-5 short:gap-3">
+      {/* `safe`: a slide taller than the screen starts at its top, not cut above it. */}
+      <div className="flex min-h-0 grow flex-col justify-center-safe gap-5 short:gap-3">
         <SlideContent slide={slide} wrap={wrap} written={written} motion={motion} />
       </div>
       <SlideFooter more={more} link={linkOf(slide)} project={project} />

@@ -307,6 +307,9 @@ _Amended by #46:_ a slide never scrolls. Every slide fits one screen from
 that can't fit is cut by design (the project timeline folds older passed
 steps into « + n étapes », facts keep to one line), checked by e2e at five
 sizes.
+_Amended by #21:_ fitting is still the rule, but the slide area now
+scrolls when a slide can't (200 % text or zoom) instead of cutting it: an
+accessible museum keeps everything in reach.
 _Amended by #50:_ no two neighbouring slides arrive the same way. Every
 slide's motion (its colour wipe, its kind's entrance, its title style, its
 circle's path) is picked by one pure function, `pickMotion(theme, index,
@@ -370,7 +373,9 @@ transform and opacity only, set on the element while the finger moves
 finger and the change is instant. Gestures starting within 20px of the
 left edge are left to iOS's back swipe; mouse pointers are left out of the
 player (it has its tap zones). The slide area is `touch-pinch-zoom`, so
-pinch-zoom stays the browser's.
+pinch-zoom stays the browser's. When a slide can't fit (#21: 200 % text
+or zoom) it also gets `touch-pan-y`: vertical moves scroll it, and swiping
+down no longer closes (the close button does).
 
 ### D-020 No CI: local checks only
 
