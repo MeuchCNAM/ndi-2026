@@ -65,7 +65,7 @@ export function ProjectSlide({ project, color, motion }: ProjectSlideProps) {
         className="motion-safe:animate-rise"
         style={delay(after + (motion.entrance === 'rail' ? 400 : 220))}
       >
-        <FollowButton projectId={project.id} />
+        <FollowButton project={project} />
       </div>
     </>
   )

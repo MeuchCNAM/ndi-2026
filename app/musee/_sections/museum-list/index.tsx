@@ -52,9 +52,10 @@ export function MuseumList() {
   if (cards.length === 0 && !removed) return <EmptyState />
 
   const newSteps = cards.reduce((n, card) => n + card.fresh.length, 0)
-  const unfollow = (id: string, name: string) => {
+  const unfollow = (project: (typeof projects)[number]) => {
+    const { id, name } = project
     setRemoved({ id, index: state.followed.indexOf(id), name })
-    toggleFollow(id)
+    toggleFollow(project)
   }
   const undo = () => {
     if (!removed) return
@@ -67,7 +68,7 @@ export function MuseumList() {
       <ProjectCard
         {...card}
         today={today}
-        onUnfollow={() => unfollow(card.project.id, card.project.name)}
+        onUnfollow={() => unfollow(card.project)}
         onSeen={(ids) => markMilestonesSeen(ids.map((id) => ({ projectId: card.project.id, id })))}
       />
     </li>

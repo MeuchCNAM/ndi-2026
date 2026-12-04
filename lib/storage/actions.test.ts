@@ -7,7 +7,19 @@ import {
   toggleFollow,
   toggleTheme,
 } from './actions'
-import { DEFAULT_STATE } from './schema'
+import { newMilestones } from './milestones'
+import { DEFAULT_STATE, type StoreState } from './schema'
+
+const TODAY = '2026-12-03'
+const project = (id: string) => ({
+  id,
+  milestones: [
+    { id: 'past', date: '2023-06-19' },
+    { id: 'today', date: TODAY },
+    { id: 'later', date: '2027-01-01' },
+  ],
+})
+const follow = (state: StoreState, id: string) => toggleFollow(state, project(id), TODAY)
 
 describe('themes and followed projects', () => {
   it('toggles a theme on, then off', () => {
@@ -24,9 +36,26 @@ describe('themes and followed projects', () => {
   })
 
   it('follows and unfollows a project, leaving the others', () => {
-    const two = toggleFollow(toggleFollow(DEFAULT_STATE, 'p1'), 'p2')
+    const two = follow(follow(DEFAULT_STATE, 'p1'), 'p2')
     expect(two.followed).toEqual(['p1', 'p2'])
-    expect(toggleFollow(two, 'p1').followed).toEqual(['p2'])
+    expect(follow(two, 'p1').followed).toEqual(['p2'])
+  })
+
+  it('marks the steps already passed seen on follow, today’s included', () => {
+    const state = follow(DEFAULT_STATE, 'p1')
+    expect(state.seenMilestones).toEqual(['p1/past', 'p1/today'])
+    expect(newMilestones(state, [project('p1')], TODAY)).toEqual([])
+  })
+
+  it('still flags a step that passes after the follow', () => {
+    const state = follow(DEFAULT_STATE, 'p1')
+    expect(newMilestones(state, [project('p1')], '2027-01-02').map((m) => m.id)).toEqual(['later'])
+  })
+
+  it('marks nothing on unfollow or on undo', () => {
+    const followed = followAt(DEFAULT_STATE, 'p1', 0)
+    const undone = followAt(follow(followed, 'p1'), 'p1', 0)
+    expect(undone.seenMilestones).toEqual([])
   })
 
   it('does not mutate the state it is given', () => {
