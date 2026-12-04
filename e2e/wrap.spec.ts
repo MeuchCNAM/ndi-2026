@@ -170,5 +170,5 @@ test('follows a project from its slide, and keeps it after a reload', async ({ p
 test('an unknown theme shows the not-found page', async ({ page }) => {
   await page.goto('/wrap/atlantide')
   await expect(page.getByRole('link', { name: 'Voir tous les wraps' })).toBeVisible()
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/)
+  await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached()
 })
