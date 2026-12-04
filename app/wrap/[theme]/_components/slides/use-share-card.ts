@@ -43,7 +43,7 @@ async function copy(text: string): Promise<boolean> {
 async function shareFile(file: File, title: string, url: string): Promise<'done' | 'unsupported'> {
   if (!navigator.canShare?.({ files: [file] })) return 'unsupported'
   try {
-    await navigator.share({ files: [file], title, text: `Ça marche. ${url}` })
+    await navigator.share({ files: [file], title, text: `Munch. ${url}` })
     return 'done'
   } catch (error) {
     return error instanceof DOMException && error.name === 'AbortError' ? 'done' : 'unsupported'

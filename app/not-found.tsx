@@ -5,7 +5,7 @@ import Link from 'next/link'
 
 import { Button } from '@/components/ui/button'
 
-export const metadata: Metadata = { title: 'Page introuvable · Ça marche.' }
+export const metadata: Metadata = { title: 'Page introuvable · Munch' }
 
 export default function NotFound() {
   return (

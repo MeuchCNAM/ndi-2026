@@ -1,6 +1,6 @@
 // What the ending card says (#41, #8), for the slide and for its shareable
 // image alike (carte.png/), so the two never drift apart: « Ta carte
-// Océans », the wrap's 3 figures, « Ça marche. », and what remains to be
+// Océans », the wrap's 3 figures, « Munch », and what remains to be
 // done in one line (the editorial rule: no naive positivity).
 import type { Figure, Slide, ThemeId, Wrap } from '@/content/types'
 

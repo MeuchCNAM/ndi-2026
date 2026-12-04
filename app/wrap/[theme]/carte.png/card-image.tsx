@@ -100,11 +100,13 @@ export function CardImage({ card, color, themeToken }: CardImageProps) {
             transform: 'rotate(-6deg)',
           }}
         >
-          Ça marche.
+          Munch
         </div>
       </div>
 
-      <div style={{ marginTop: 40, fontSize: 36 }}>Le musée vivant des réussites</div>
+      <div style={{ marginTop: 40, fontSize: 36 }}>
+        {'Le musée vivant des réussites, 2006\u00a0→\u00a02046'}
+      </div>
     </div>
   )
 }

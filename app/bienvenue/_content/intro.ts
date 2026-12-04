@@ -14,7 +14,7 @@ type Intro = {
 
 export const intro: Intro = {
   title: 'Bienvenue',
-  brand: 'dans Ça marche.',
+  brand: 'dans Munch.',
   lead: 'Le musée des réussites de l’humanité, de 2006 à 2046.',
   lines: [
     'Un wrap par thème, à passer d’un tap\u00a0: ce qu’on a réussi, puis les projets en cours.',
