@@ -7,22 +7,29 @@
 // leaves an undo bar in the card's place for a few seconds; « Annuler »
 // puts the project back where it was (followAt). Both ease (#99,
 // use-removal.ts, slot.tsx), and the cards arrive staggered on load, once.
-import { useEffect, useState } from 'react'
+//
+// From md (#133): the timeline of next steps, then filters, then a grid of
+// equal-height cards: 2 columns, 3 from lg, 4 from xl (at 1024 wide four
+// are too narrow for their buttons). A filtered-out card is hidden from md
+// only, so a phone, which has no filters, always shows them all.
+import { useEffect, useId, useState } from 'react'
 
-import { catalogue } from '@/content'
 import { useStore } from '@/hooks/use-store'
 import { useToday } from '@/hooks/use-today'
 import { museumCards } from '@/lib/museum'
 import { plural } from '@/lib/plural'
 
+import { projects } from '../../_components/projects'
+import { NextSteps } from '../next-steps'
+
 import { EmptyState } from './empty-state'
+import { Filters } from './filters'
 import { arriveDelay } from './motion'
 import { ProjectCard } from './project-card'
 import { Slot } from './slot'
 import { UndoBar } from './undo-bar'
+import { useFilter } from './use-filter'
 import { useRemoval } from './use-removal'
-
-const projects = catalogue.flatMap(({ wrap }) => wrap?.projects ?? [])
 
 type Card = ReturnType<typeof museumCards<(typeof projects)[number]>>[number]
 
@@ -34,15 +41,17 @@ export function MuseumList() {
   const today = useToday()
   const { removed, gone, back, unfollow, undo } = useRemoval<Card>(followAt)
   const [arriving, setArriving] = useState(true)
+  const listId = useId()
   const shown = ready && today !== null
   useEffect(() => {
     if (!shown) return
     const timer = setTimeout(() => setArriving(false), ARRIVAL_MS)
     return () => clearTimeout(timer)
   }, [shown])
+  const cards = ready && today ? museumCards(state, projects, today) : []
+  const pending = removed && projects.find((p) => p.id === removed.id)?.theme
+  const { options, shows } = useFilter(cards, pending || undefined)
   if (!ready || !today) return null
-
-  const cards = museumCards(state, projects, today)
   if (cards.length === 0 && !removed) return <EmptyState />
 
   const newSteps = cards.reduce((n, card) => n + card.fresh.length, 0)
@@ -51,6 +60,7 @@ export function MuseumList() {
       key={c.project.id}
       motion={motion}
       arrive={arriving && !motion ? arriveDelay(i) : undefined}
+      filteredOut={!shows(c.project)}
     >
       <ProjectCard
         {...c}
@@ -79,19 +89,35 @@ export function MuseumList() {
     )
   }
 
+  const noneShown = !removed && !cards.some((c) => shows(c.project))
   return (
-    <section aria-label="Projets suivis" className="@container flex flex-col gap-3 px-5 md:px-0">
-      <p className="text-base font-semibold">
-        {cards.length} {plural(cards.length, 'projet suivi', 'projets suivis')}
-        {newSteps > 0
-          ? ` · ${newSteps} ${plural(newSteps, 'nouvelle étape', 'nouvelles étapes')}`
-          : null}
-      </p>
-      {/* The gap is each item's own padding, so it closes with the item. */}
-      <ul className="-mb-3 flex flex-col @2xl:grid @2xl:grid-cols-2 @2xl:items-start @2xl:gap-x-4">
-        {items}
-      </ul>
-    </section>
+    <>
+      <NextSteps cards={cards} />
+      <section aria-label="Projets suivis" className="flex flex-col gap-3 px-5 md:gap-4 md:px-0">
+        {/* From md the title's figures say it (stats.tsx). */}
+        <p className="text-base font-semibold md:hidden">
+          {cards.length} {plural(cards.length, 'projet suivi', 'projets suivis')}
+          {newSteps > 0
+            ? ` · ${newSteps} ${plural(newSteps, 'nouvelle étape', 'nouvelles étapes')}`
+            : null}
+        </p>
+        <Filters options={options} controls={listId} />
+        {noneShown ? (
+          <p className="hidden text-base font-semibold md:block">
+            Plus aucun projet suivi dans ce filtre.
+          </p>
+        ) : null}
+        {/* The gap is each item's own padding, so it closes with the item. */}
+        <ul
+          id={listId}
+          // While a card is open, the others keep their own height rather
+          // than stretch to the open one's.
+          className="-mb-3 flex flex-col md:grid md:grid-cols-2 md:gap-x-4 md:has-aria-expanded:items-start lg:grid-cols-3 xl:grid-cols-4"
+        >
+          {items}
+        </ul>
+      </section>
+    </>
   )
 }
 

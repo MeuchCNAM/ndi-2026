@@ -12,16 +12,21 @@
 // Opening eases (#99): the summary and the rail cross-fade while the card's
 // height follows (fold.tsx), and the rail's steps arrive one by one
 // (motion.ts). The rail unmounts once closed, so its entrance plays again.
-import { ChevronDown } from 'lucide-react'
+//
+// From md (#133) the card fills its grid row: a 120px band (card-band.tsx)
+// or the photograph on top, the buttons at its foot, and the official link
+// only once open, so the closed cards stay short.
 import { useEffect, useId, useState } from 'react'
 
 import { ProjectTimeline } from '@/components/sections/project-timeline'
-import { Button } from '@/components/ui/button'
 import { OfficialLink } from '@/components/ui/official-link'
 import type { Project } from '@/content/types'
 import { themeColors } from '@/lib/theme-colors'
 import { cn } from '@/lib/utils'
 
+import { CardActions } from './card-actions'
+import { CardBand } from './card-band'
+import { CardCredit } from './card-credit'
 import { CardHead } from './card-head'
 import { CardPhoto } from './card-photo'
 import { CardSummary } from './card-summary'
@@ -68,13 +73,17 @@ export function ProjectCard({ project, next, fresh, today, onUnfollow, onSeen }:
       tabIndex={-1}
       aria-labelledby={titleId}
       className={cn(
-        'flex flex-col gap-4 overflow-hidden rounded-card pb-5 focus-ring',
-        project.image ? '' : 'pt-5',
+        'flex flex-col gap-4 overflow-hidden rounded-card pb-5 focus-ring md:gap-3',
+        project.image ? '' : 'pt-5 md:pt-0',
         themeColors[project.theme].block,
       )}
     >
-      {project.image ? <CardPhoto image={project.image} /> : null}
-      <div className="flex flex-col gap-4 px-5">
+      {project.image ? (
+        <CardPhoto image={project.image} />
+      ) : (
+        <CardBand className="hidden h-30 md:block" />
+      )}
+      <div className="flex flex-col gap-4 px-5 md:flex-1 md:gap-3 md:pt-1.5">
         <CardHead project={project} freshCount={fresh.length} titleId={titleId} />
         <div id={panelId} className="flex flex-col">
           <Fold shown={!open}>
@@ -93,29 +102,19 @@ export function ProjectCard({ project, next, fresh, today, onUnfollow, onSeen }:
             ) : null}
           </Fold>
         </div>
-        {project.link ? <OfficialLink link={project.link} className="-my-2" /> : null}
-        <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            aria-expanded={open}
-            aria-controls={panelId}
-            onClick={toggle}
-          >
-            <ChevronDown
-              aria-hidden
-              className={cn(
-                'transition-transform duration-200 ease-ui motion-reduce:transition-none',
-                open && 'rotate-180 duration-300',
-              )}
-            />
-            {/* « Masquer » alone: both buttons stay on one line at 390 wide. */}
-            {open ? 'Masquer' : 'Voir les étapes'}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={onUnfollow}>
-            Ne plus suivre
-          </Button>
-        </div>
+        {project.link ? (
+          <OfficialLink link={project.link} className={cn('-my-2', !open && 'md:hidden')} />
+        ) : null}
+        <CardActions
+          name={project.name}
+          open={open}
+          panelId={panelId}
+          onToggle={toggle}
+          onUnfollow={onUnfollow}
+        />
+        {project.image ? (
+          <CardCredit image={project.image} className="-mt-1 -mb-3 hidden md:inline-flex" />
+        ) : null}
       </div>
     </article>
   )
