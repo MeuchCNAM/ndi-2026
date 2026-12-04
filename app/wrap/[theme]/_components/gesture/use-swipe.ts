@@ -96,7 +96,7 @@ export function useSwipe(options: SwipeOptions) {
         const out = { transform: `translateX(${delta === 1 ? -100 : 100}%)` }
         return settle(slide.current, out, delta === 1 && atEnd ? onNextWrap : () => onTurn(delta))
       }
-      return settle(slide.current, { transform: 'translateX(0)' })
+      return settle(slide.current, { transform: 'none' })
     }
     if (axis === 'down') {
       if (commits(dy, frame.current?.offsetHeight ?? 1, speed.y)) {
@@ -107,7 +107,7 @@ export function useSwipe(options: SwipeOptions) {
           onClose,
         )
       }
-      settle(frame.current, { transform: 'translateY(0) scale(1)' })
+      settle(frame.current, { transform: 'none' })
     }
   }
 
@@ -159,8 +159,8 @@ export function useSwipe(options: SwipeOptions) {
     const axis = drag.current?.axis
     drag.current = null
     swipedAt.current = -Infinity
-    if (axis === 'x') settle(slide.current, { transform: 'translateX(0)' })
-    if (axis === 'down') settle(frame.current, { transform: 'translateY(0) scale(1)' })
+    if (axis === 'x') settle(slide.current, { transform: 'none' })
+    if (axis === 'down') settle(frame.current, { transform: 'none' })
   }
 
   function onClickCapture(event: MouseEvent<HTMLElement>) {

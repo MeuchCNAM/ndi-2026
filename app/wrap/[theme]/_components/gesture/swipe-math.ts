@@ -69,7 +69,8 @@ export function settle(el: HTMLElement | null, to: Keyframe, then?: () => void) 
     fill: 'forwards',
   })
   void animation.finished.then(() => {
-    el.style.transform = String(to.transform ?? '')
+    // Back at rest leaves no transform behind (it would make a containing block).
+    el.style.transform = to.transform === 'none' ? '' : String(to.transform ?? '')
     el.style.opacity = String(to.opacity ?? '')
     animation.cancel()
     then?.()

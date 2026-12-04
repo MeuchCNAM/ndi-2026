@@ -75,14 +75,14 @@ export function useDragClose(onClose: () => void) {
     // Closing goes on from where the finger left it: the sheet's exit
     // animation only has an end, so it starts from this transform.
     if (commits(dy, sheet.current?.offsetHeight ?? 1, speedOf(current.tracker).y)) onClose()
-    else settle(sheet.current, { transform: 'translateY(0)' })
+    else settle(sheet.current, { transform: 'none' })
   }
 
   function onPointerCancel() {
     const dragging = drag.current?.dragging
     drag.current = null
     draggedAt.current = -Infinity
-    if (dragging) settle(sheet.current, { transform: 'translateY(0)' })
+    if (dragging) settle(sheet.current, { transform: 'none' })
   }
 
   function onClickCapture(event: MouseEvent<HTMLDivElement>) {
