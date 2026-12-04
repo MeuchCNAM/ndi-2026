@@ -9,7 +9,7 @@ export type Box = { left: number; top: number; right: number; bottom: number }
 export const CLEARANCE = 16
 
 /** On the same row, more: closer, it reads as a full stop after the line. */
-export const ROW_CLEARANCE = 40
+export const ROW_CLEARANCE = 48
 
 /** Whether the dot at `dot` keeps clear of `box`: below or above it, or far beside it. */
 export function clear(dot: Box, box: Box): boolean {

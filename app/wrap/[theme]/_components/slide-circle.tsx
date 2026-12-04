@@ -3,8 +3,8 @@
 // header included, so the screen's edge cuts it and nothing else does.
 // Entrance (#41, #50), as `pickMotion` chose: the circle drifts in from its
 // corner, spirals in on an arc, grows from its centre, or slides in from the
-// edge it hugs; it overshoots and settles, the dot pops after it, once the
-// slide has settled and a clear spot is found (#147, dot/). Still from then on.
+// edge it hugs; it overshoots and settles, the dot pops after it, at a spot
+// clear of the slide's text (#147, dot/). Still from then on.
 'use client'
 import { type CSSProperties, useRef } from 'react'
 
@@ -73,7 +73,7 @@ export function SlideCircle({ color, index, decor }: SlideCircleProps) {
           ref={dot}
           className={cn(
             'pointer-events-none absolute right-2 -z-10 size-4 -translate-y-1/2 md:right-3 short:hidden',
-            top === null ? 'invisible' : 'motion-safe:animate-pop',
+            top === null ? 'invisible' : 'motion-safe:animate-pop motion-safe:delay-in-600',
           )}
           style={{ top: `${(top ?? 0.5) * 100}%` }}
         />

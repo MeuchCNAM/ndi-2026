@@ -1,8 +1,8 @@
 'use client'
-// Measures the slide once its entrance has settled (#147), then picks where
-// its ink dot may sit (pick-spot.ts). No fixed height is clear on every
-// slide, wrap and width: a line of text, a box or a photo reaches the edge
-// somewhere. Measured again when the card is resized.
+// Measures the slide as it will be once its entrance has run (#147), then
+// picks where its ink dot may sit (pick-spot.ts). No fixed height is clear on
+// every slide, wrap and width: a line of text, a box or a photo reaches the
+// edge somewhere. Measured again when the card is resized.
 import { type RefObject, useLayoutEffect, useState } from 'react'
 
 import { type Box, pickSpot } from './pick-spot'
@@ -17,9 +17,14 @@ function within(rect: DOMRect, card: DOMRect): Box {
   }
 }
 
-/** Every line of text, box, picture and control drawn on the slide. */
-function taken(slide: Element): DOMRect[] {
+/**
+ * Every line of text, box, picture and control drawn on the slide. A row of
+ * a list (a project's timeline) runs to the card's edge: a dot beside it
+ * would read as one of its markers.
+ */
+function taken(slide: Element, card: DOMRect): Box[] {
   const rects: DOMRect[] = []
+  const rows: Box[] = []
   const lines = document.createTreeWalker(slide, NodeFilter.SHOW_TEXT)
   while (lines.nextNode()) {
     const text = lines.currentNode
@@ -35,16 +40,32 @@ function taken(slide: Element): DOMRect[] {
       style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
       el.matches('img, svg, a, button')
     if (drawn && style.opacity !== '0') rects.push(el.getBoundingClientRect())
+    if (el.matches('li'))
+      rows.push({ ...within(el.getBoundingClientRect(), card), right: card.width })
   }
-  return rects.filter((rect) => rect.width > 0 && rect.height > 0)
+  const boxes = rects.filter((rect) => rect.width > 0 && rect.height > 0)
+  return [...boxes.map((rect) => within(rect, card)), ...rows]
 }
 
-/** Once every entrance in the card has run (an endless one would never). */
-function settled(card: Element): Promise<unknown> {
-  const entrances = card
-    .getAnimations({ subtree: true })
-    .filter((a) => a.effect?.getComputedTiming().endTime !== Infinity)
-  return Promise.allSettled([document.fonts.ready, ...entrances.map((a) => a.finished)])
+/**
+ * Runs `measure` with every entrance of the card at its end, then puts them
+ * back where they were, before anything is painted: the dot is placed at
+ * once, and pops right after the circle, not once the slide has settled.
+ */
+function atEnd<T>(card: Element, measure: () => T): T {
+  const entrances = card.getAnimations({ subtree: true }).flatMap((animation) => {
+    const end = animation.effect?.getComputedTiming().endTime
+    // An endless animation has no end to measure at.
+    if (typeof end !== 'number' || end === Infinity) return []
+    const was = animation.currentTime
+    animation.currentTime = end
+    return [{ animation, was }]
+  })
+  try {
+    return measure()
+  } finally {
+    for (const { animation, was } of entrances) animation.currentTime = was ?? 0
+  }
 }
 
 /**
@@ -61,7 +82,8 @@ export function useDotSpot(dot: RefObject<HTMLElement | null>, spots: readonly n
     if (!dot.current || !card || !slide) return
     let live = true
     const measure = () =>
-      settled(card).then(() => {
+      // The fonts first: a fallback font wraps the lines elsewhere.
+      void document.fonts.ready.then(() => {
         if (!live || !dot.current) return
         const frame = card.getBoundingClientRect()
         const at = within(dot.current.getBoundingClientRect(), frame)
@@ -71,11 +93,11 @@ export function useDotSpot(dot: RefObject<HTMLElement | null>, spots: readonly n
             dot: { ...at, top: 0, bottom: at.bottom - at.top },
             height: frame.height,
             spots: key.split(',').map(Number),
-            taken: taken(slide).map((rect) => within(rect, frame)),
+            taken: atEnd(card, () => taken(slide, frame)),
           }),
         )
       })
-    const resized = new ResizeObserver(() => void measure())
+    const resized = new ResizeObserver(measure)
     resized.observe(card)
     return () => {
       live = false
