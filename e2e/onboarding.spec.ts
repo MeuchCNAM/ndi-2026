@@ -18,7 +18,9 @@ test('first launch: choose themes, then « Voir mon wrap du jour » saves them a
   await page.goto('/bienvenue')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 
+  // The chips are named by the question heading (now an h2 under « Bienvenue »).
   const group = page.getByRole('group')
+  await expect(group).toHaveAccessibleName(/.+/)
   await expect(group.getByRole('button')).toHaveCount(8)
   const start = page.getByRole('button', { name: 'Voir mon wrap du jour' })
   await expect(start).toBeDisabled()
