@@ -1,17 +1,22 @@
 import { describe, expect, it } from 'vitest'
 
-import { CLEARANCE, gap, pickSpot } from './pick-spot'
+import { CLEARANCE, clear, pickSpot, ROW_CLEARANCE } from './pick-spot'
 
 // A 16px dot at the right edge of a 390×800 card.
 const dot = { left: 370, top: 0, right: 386, bottom: 16 }
 const line = (top: number, right = 366) => ({ left: 24, top, right, bottom: top + 20 })
 
-describe('gap', () => {
-  it('is 0 for boxes that touch, the diagonal for boxes apart', () => {
-    expect(gap(line(0), line(20))).toBe(0)
-    expect(
-      gap({ left: 0, top: 0, right: 1, bottom: 1 }, { left: 4, top: 5, right: 6, bottom: 6 }),
-    ).toBe(5)
+describe('clear', () => {
+  const at = { left: 370, top: 100, right: 386, bottom: 116 }
+
+  it('needs CLEARANCE above or below', () => {
+    expect(clear(at, line(100 - CLEARANCE - 20))).toBe(true)
+    expect(clear(at, line(100 - CLEARANCE - 19))).toBe(false)
+  })
+
+  it('needs ROW_CLEARANCE beside, on the same row', () => {
+    expect(clear(at, line(98, 370 - ROW_CLEARANCE))).toBe(true)
+    expect(clear(at, line(98, 370 - ROW_CLEARANCE + 1))).toBe(false)
   })
 })
 

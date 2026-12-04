@@ -5,14 +5,17 @@
 /** A box in the card's own pixels: `left`, `top`, `right`, `bottom`. */
 export type Box = { left: number; top: number; right: number; bottom: number }
 
-/** The gap the dot keeps from anything drawn on the slide, in px. */
+/** The gap the dot keeps above and below anything drawn on the slide, in px. */
 export const CLEARANCE = 16
 
-/** The shortest distance between two boxes; 0 when they touch or overlap. */
-export function gap(a: Box, b: Box): number {
-  const dx = Math.max(b.left - a.right, a.left - b.right, 0)
-  const dy = Math.max(b.top - a.bottom, a.top - b.bottom, 0)
-  return Math.hypot(dx, dy)
+/** On the same row, more: closer, it reads as a full stop after the line. */
+export const ROW_CLEARANCE = 40
+
+/** Whether the dot at `dot` keeps clear of `box`: below or above it, or far beside it. */
+export function clear(dot: Box, box: Box): boolean {
+  const dx = Math.max(box.left - dot.right, dot.left - box.right, 0)
+  const dy = Math.max(box.top - dot.bottom, dot.top - box.bottom, 0)
+  return dy >= CLEARANCE || dx >= ROW_CLEARANCE
 }
 
 type Pick = {
@@ -31,7 +34,7 @@ export function pickSpot({ dot, height, spots, taken }: Pick): number | null {
   for (const spot of spots) {
     const top = spot * height - (dot.bottom - dot.top) / 2
     const at = { ...dot, top: dot.top + top, bottom: dot.bottom + top }
-    if (taken.every((box) => gap(at, box) >= CLEARANCE)) return spot
+    if (taken.every((box) => clear(at, box))) return spot
   }
   return null
 }

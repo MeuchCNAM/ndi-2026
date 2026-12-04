@@ -19,7 +19,7 @@ import { slideDecoration } from './slide-colors'
 
 /**
  * Where the circle sits, in turn, so consecutive slides don't look the same.
- * The dot keeps to the right edge, inside the slide's side padding, at the
+ * The dot keeps to the right edge, off the card's border from `md`, at the
  * first of its heights clear of text and boxes (#147): no height is clear on
  * every slide. Its rounded corners (from `md`) cut the top and bottom quarters.
  * From `md` the slide is a card on a stage (#132): the card's edge cuts it, as
@@ -72,7 +72,7 @@ export function SlideCircle({ color, index, decor }: SlideCircleProps) {
         <ColorDot
           ref={dot}
           className={cn(
-            'pointer-events-none absolute right-1 -z-10 size-4 -translate-y-1/2 short:hidden',
+            'pointer-events-none absolute right-2 -z-10 size-4 -translate-y-1/2 md:right-3 short:hidden',
             top === null ? 'invisible' : 'motion-safe:animate-pop',
           )}
           style={{ top: `${(top ?? 0.5) * 100}%` }}
