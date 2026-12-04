@@ -23,7 +23,7 @@ import { MiniSlides } from './mini-slides'
 
 const TODAY = cn(
   BLOCK,
-  'col-span-2 min-h-57.5 p-5',
+  '@container col-span-2 min-h-57.5 p-5',
   'md:grid md:h-95 md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-[auto_auto_auto_1fr] md:gap-x-8 md:px-9 md:py-8',
   'lg:col-span-8 lg:row-span-2 lg:h-100 lg:px-10 lg:py-9',
 )
@@ -41,7 +41,9 @@ export function TodayBlock() {
   }
   const slides = pick.wrap.slides.length
   const projects = pick.wrap.projects.length
-  // A long name (« Alimentation ») steps down one size so it holds one line.
+  // A long name (« Alimentation », #144) must hold one line: on a phone it
+  // follows the block's width (15cqi keeps its ~6.3em inside the padding at
+  // 360), capped at the short names' 6xl; from `lg` it steps down one size.
   const long = pick.theme.name.length > 8
   return (
     <Link
@@ -60,8 +62,8 @@ export function TodayBlock() {
       </h2>
       <p
         className={cn(
-          'mt-auto font-heading text-6xl/none font-black tracking-tight md:col-span-2 md:mt-7 md:text-7xl/none',
-          !long && 'lg:text-8xl/none',
+          'mt-auto font-heading font-black tracking-tight md:col-span-2 md:mt-7 md:text-7xl/none',
+          long ? 'text-[min(3.75rem,15cqi)]/none' : 'text-6xl/none lg:text-8xl/none',
         )}
       >
         {pick.theme.name}
