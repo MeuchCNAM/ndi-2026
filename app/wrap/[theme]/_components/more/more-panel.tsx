@@ -9,7 +9,7 @@
 // taps that only bubble to it through the portal (player.tsx). Nothing
 // auto-advances, so the story is where it was when the sheet closes.
 // From `xl` it docks beside the card instead (#132, more-dock.tsx); on a
-// tablet it stays a sheet, at the phone column's width (30rem). On a phone it drags down to close (#83, use-drag-close.ts), by its grab
+// tablet it stays a sheet, as wide as the stage's container. On a phone it drags down to close (#83, use-drag-close.ts), by its grab
 // handle (decorative: the « Fermer » button is the named way out).
 import { BookOpen } from 'lucide-react'
 import { type CSSProperties, useState } from 'react'
@@ -54,6 +54,8 @@ export function MorePanel({ more, className, style }: MorePanelProps) {
           className={cn(
             'max-h-[85dvh] gap-0 rounded-t-card border-t-0 text-base text-ink',
             'data-[side=bottom]:mx-auto data-[side=bottom]:max-w-120',
+            // A tablet: the stage's sheet width, edged in ink like the card (#132).
+            'md:border-3 md:border-b-0 md:border-ink md:data-[side=bottom]:max-w-page-md',
           )}
         >
           <div

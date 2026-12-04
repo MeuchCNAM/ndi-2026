@@ -43,10 +43,15 @@ type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
 /** The keyboard and the tap-zone buttons turn the page from the side they point to. */
 const SIDE: Record<1 | -1, Origin> = { 1: { x: '100%', y: '50%' }, [-1]: { x: '0%', y: '50%' } }
 
-/** The whole screen on a phone; from `md` a card on the stage (#132), the story's 9:16, as tall as the screen allows. */
+/**
+ * The whole screen on a phone; from `md` a card on the stage (#132): the
+ * story's 9:16, as tall as the stage leaves room for, but never narrower
+ * than the phone the slides are made for (390px): a short window gives
+ * up the ratio, not the slide.
+ */
 const CARD = cn(
   'relative isolate flex h-dvh flex-col overflow-hidden on-color',
-  'md:aspect-9/16 md:h-[calc(100dvh-8rem)] md:max-w-[calc(100vw-12rem)] md:shrink-0 md:rounded-card md:border-3 md:border-ink xl:h-[min(48rem,calc(100dvh-7rem))]',
+  'md:aspect-9/16 md:h-full md:max-w-[calc(100vw-12rem)] md:min-w-[min(24.375rem,calc(100vw-12rem))] md:shrink-0 md:rounded-card md:border-3 md:border-ink xl:max-h-192',
 )
 
 type PlayerProps = { wrap: Wrap; written: readonly WrittenWrap[] }
@@ -77,7 +82,10 @@ export function Player({ wrap, written }: PlayerProps) {
     const next = Math.min(count - 1, Math.max(0, index + delta))
     if (next === index) return
     // A link or button of the old slide is about to go, and focus with it (#59).
-    refocus.current = area.current?.contains(document.activeElement) ? delta : null
+    // So is the docked « En savoir plus » of that slide (#132).
+    const active = document.activeElement
+    const leaving = area.current?.contains(active) || active?.closest('[data-dock] [role=dialog]')
+    refocus.current = leaving ? delta : null
     show(next, origin)
     buzz()
   }
@@ -114,8 +122,11 @@ export function Player({ wrap, written }: PlayerProps) {
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
-      // A panel open over the slide (#6) keeps its arrow keys, wherever focus is.
-      if (document.querySelector('[role="dialog"][data-state="open"]')) return
+      // A sheet open over the slide (#6) keeps its arrow keys, wherever focus
+      // is. The desktop dock (#132) doesn't cover the card: the page turns,
+      // and the dock goes with the old slide.
+      const open = document.querySelector('[role="dialog"][data-state="open"]')
+      if (open && !open.closest('[data-dock]')) return
       if (event.key === 'ArrowRight') go(1)
       else if (event.key === 'ArrowLeft') go(-1)
       else return

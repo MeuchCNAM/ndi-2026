@@ -2,6 +2,12 @@
 // button per slide (its year, its short label), the current one in ink. A
 // row jumps to that slide. Shared by the desktop column and the tablet
 // sheet; `roomy` gives the sheet's rows a finger's height.
+//
+// One tab stop (a roving tabindex): Tab lands on the current row and goes
+// on to the card; ↑ ↓, Home and End move between rows. ← → stay the
+// player's page turns.
+import type { KeyboardEvent } from 'react'
+
 import { cn } from '@/lib/utils'
 
 import type { TocHalf } from './toc'
@@ -13,9 +19,27 @@ type TocListProps = {
   roomy?: boolean
 }
 
+const STEP: Record<string, (at: number, last: number) => number> = {
+  ArrowDown: (at, last) => Math.min(last, at + 1),
+  ArrowUp: (at) => Math.max(0, at - 1),
+  Home: () => 0,
+  End: (_, last) => last,
+}
+
+function onRowKey(event: KeyboardEvent<HTMLDivElement>) {
+  const step = STEP[event.key]
+  if (!step) return
+  const rows = [...event.currentTarget.querySelectorAll<HTMLElement>('[data-toc-row]')]
+  const at = rows.indexOf(document.activeElement as HTMLElement)
+  if (at === -1) return
+  event.preventDefault()
+  rows[step(at, rows.length - 1)].focus()
+}
+
 export function TocList({ halves, index, onJump, roomy = false }: TocListProps) {
   return (
-    <div className="flex flex-col gap-3">
+    // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- only moves focus between the row buttons inside
+    <div onKeyDown={onRowKey} className="flex flex-col gap-3">
       {halves.map((half) => (
         <section key={half.title} aria-label={half.title} className="flex flex-col gap-1">
           <h2 className="px-3 text-sm font-bold text-muted-foreground">
@@ -29,6 +53,8 @@ export function TocList({ halves, index, onJump, roomy = false }: TocListProps) 
                 <li key={entry.index}>
                   <button
                     type="button"
+                    data-toc-row
+                    tabIndex={current ? 0 : -1}
                     aria-current={current ? 'step' : undefined}
                     onClick={() => onJump(entry.index)}
                     className={cn(

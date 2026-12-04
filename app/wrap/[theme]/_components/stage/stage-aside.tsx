@@ -3,7 +3,7 @@
 // and what comes next), the wrap's projects with a bookmark each (the same
 // store as the project slides' « Suivre ce projet », #125), and the keys
 // that turn the page. « En savoir plus » takes its place while open.
-import { Bookmark } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Bookmark, type LucideIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import type { Project } from '@/content/types'
@@ -25,7 +25,7 @@ type StageAsideProps = {
 function whatsNext(index: number, count: number, pivot: number): string {
   if (index < pivot - 1) {
     const left = pivot - 1 - index
-    return `Encore ${left} ${plural(left, 'histoire', 'histoires')} avant «\u00a0${FUTURE}\u00a0»`
+    return `Encore ${left} ${plural(left, 'page', 'pages')} avant «\u00a0${FUTURE}\u00a0»`
   }
   if (index === pivot - 1) return `Juste après\u00a0: «\u00a0${FUTURE}\u00a0»`
   const left = count - 1 - index
@@ -57,8 +57,8 @@ export function StageAside({ index, count, pivot, projects, className }: StageAs
         </section>
       ) : null}
       <ul aria-label="Raccourcis clavier" className="mt-auto flex flex-col gap-2 px-2 text-sm">
-        <Key glyph="→" action="avancer" />
-        <Key glyph="←" action="revenir" />
+        <Key icon={ArrowRight} name="Flèche droite" action="avancer" />
+        <Key icon={ArrowLeft} name="Flèche gauche" action="revenir" />
       </ul>
     </aside>
   )
@@ -88,11 +88,14 @@ function ProjectRow({ project }: { project: Project }) {
   )
 }
 
-function Key({ glyph, action }: { glyph: string; action: string }) {
+type KeyProps = { icon: LucideIcon; name: string; action: string }
+
+function Key({ icon: Icon, name, action }: KeyProps) {
   return (
     <li className="flex items-center gap-2.5">
-      <kbd className="grid h-7 min-w-8 place-items-center rounded-md border-2 border-ink font-sans font-bold">
-        {glyph}
+      <kbd className="grid h-7 min-w-8 place-items-center rounded-md border-2 border-ink">
+        <Icon aria-hidden strokeWidth={2.5} className="size-4" />
+        <span className="sr-only">{name}</span>
       </kbd>
       {action}
     </li>

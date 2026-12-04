@@ -32,10 +32,12 @@ type StageProps = {
   children: ReactNode
 }
 
-// While « En savoir plus » is docked, the right column widens to take it.
+// The side columns take what the card leaves, up to the design's widths;
+// the same in both states, so the card never moves when « En savoir plus »
+// docks. A short window (under 800px) gives the card the stage's margins.
 const columns = cn(
-  'xl:grid xl:grid-cols-[17.5rem_minmax(36rem,1fr)_18.75rem] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch xl:gap-6 xl:px-8 xl:pb-8 2xl:gap-8 2xl:px-10',
-  'xl:has-[[data-dock]>[role=dialog]]:grid-cols-[17.5rem_minmax(36rem,1fr)_minmax(18.75rem,26.25rem)]',
+  'md:pb-10 xl:grid xl:grid-cols-[minmax(17.5rem,22rem)_minmax(36rem,1fr)_minmax(18.75rem,26.25rem)] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch xl:gap-6 xl:px-8 xl:pb-8 2xl:gap-8 2xl:px-10',
+  '[@media(max-height:50rem)]:md:pb-4',
 )
 
 export function Stage({ wrap, index, onJump, onPrevious, onNext, children }: StageProps) {
@@ -57,16 +59,16 @@ export function Stage({ wrap, index, onJump, onPrevious, onNext, children }: Sta
           index={index}
           count={count}
           onJump={onJump}
-          className="hidden md:flex"
+          className="hidden md:flex [@media(max-height:50rem)]:md:h-16"
         />
         <div
           className={cn(
-            'contents md:flex md:min-h-0 md:flex-1 md:items-center md:justify-center md:pb-10',
+            'contents md:flex md:min-h-0 md:flex-1 md:items-center md:justify-center',
             columns,
           )}
         >
           <StageToc halves={halves} index={index} onJump={onJump} className="hidden xl:flex" />
-          <div className="contents md:flex md:items-center md:justify-center md:gap-7 xl:gap-4">
+          <div className="contents md:flex md:min-h-0 md:items-center md:justify-center md:gap-7 md:self-stretch xl:gap-4">
             <StageArrow side="previous" disabled={index === 0} onClick={onPrevious} />
             {children}
             <StageArrow side="next" disabled={index === count - 1} onClick={onNext} />
