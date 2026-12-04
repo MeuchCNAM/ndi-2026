@@ -123,8 +123,8 @@ None, on purpose: we only enter the national subject (decided 2026-12-04,
 
 ## Deliverables and deadlines
 
-- Demo URL: https://meuch-2026.vercel.app/ (Vercel, D-012; deployed from
-  the `release` branch, D-021).
+Due before 8 a.m. on 2026-12-04, **sent**:
 
-The rest is still to fill in from the organisers' rules: what else is
-submitted, where, and by when (#22).
+- the app's URL: https://meuch-2026.vercel.app/ (Vercel, D-012; deployed
+  from the `release` branch, D-021);
+- the GitHub repository: https://github.com/MeuchCNAM/ndi-2026.
