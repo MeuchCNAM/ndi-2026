@@ -10,6 +10,8 @@ type Intro = {
   lead: string
   lines: readonly string[]
   next: string
+  /** Under or beside the button from `md` only (#129): the phone keeps its four parts. */
+  note: string
 }
 
 export const intro: Intro = {
@@ -21,4 +23,5 @@ export const intro: Intro = {
     'Un wrap par jour, chiffres sourcés. Tes projets se suivent dans Mon musée.',
   ],
   next: 'Choisir mes thèmes',
+  note: 'Sans compte. Tout reste sur ton appareil.',
 }
