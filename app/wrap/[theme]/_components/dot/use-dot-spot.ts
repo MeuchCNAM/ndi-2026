@@ -19,8 +19,8 @@ function within(rect: DOMRect, card: DOMRect): Box {
 
 /**
  * Every line of text, box, picture and control drawn on the slide. A row of
- * a list (a project's timeline) runs to the card's edge: a dot beside it
- * would read as one of its markers.
+ * a list (a project's timeline, its « who » and « where ») runs to the card's
+ * edge: a dot beside it would read as one of its markers.
  */
 function taken(slide: Element, card: DOMRect): Box[] {
   const rects: DOMRect[] = []
@@ -40,7 +40,7 @@ function taken(slide: Element, card: DOMRect): Box[] {
       style.backgroundColor !== 'rgba(0, 0, 0, 0)' ||
       el.matches('img, svg, a, button')
     if (drawn && style.opacity !== '0') rects.push(el.getBoundingClientRect())
-    if (el.matches('li'))
+    if (el.matches('li, dd'))
       rows.push({ ...within(el.getBoundingClientRect(), card), right: card.width })
   }
   const boxes = rects.filter((rect) => rect.width > 0 && rect.height > 0)
