@@ -36,10 +36,21 @@ Tailwind v4 utilities only. **All design values live in `app/globals.css`.**
 
 ## Layout
 
-Mobile-first, and the app is a phone-width column (max 30rem) centred on
-larger screens (D-011): design for 360–430 wide, one hand, thumb reach.
-Touch targets at least 44×44px. Check at 390 and 1440 wide (the column must
-look intentional, not stranded).
+Mobile-first: design for 360–430 wide, one hand, thumb reach. Touch targets
+at least 44×44px. Up to `lg` (1024px) the app is a phone-width column (max
+30rem) centred on larger screens (D-011).
+
+From `lg`, screens with the navigation (home, Mon musée, Mes thèmes, 404)
+widen to 64rem (`components/layout/app-frame.tsx`): the navigation moves to
+the top and content may take columns. The wrap player and the first launch
+stay the column.
+
+- A component that goes into columns asks its container (`@container`,
+  `@2xl:grid-cols-2`), not the viewport; page composition may use `lg:`.
+- Anything made for the mouse (the player's side arrows) is `hidden
+  lg:inline-flex`: phones keep taps and swipes.
+- Check at 360×640, 390, 1024 and 1440 wide: no sideways scroll, and the
+  column must look intentional, not stranded.
 
 ## Typography
 
