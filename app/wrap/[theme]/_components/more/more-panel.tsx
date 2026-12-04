@@ -55,7 +55,7 @@ export function MorePanel({ more, className, style }: MorePanelProps) {
             'max-h-[85dvh] gap-0 rounded-t-card border-t-0 text-base text-ink',
             'data-[side=bottom]:mx-auto data-[side=bottom]:max-w-120',
             // A tablet: the stage's sheet width, edged in ink like the card (#132).
-            'md:border-3 md:border-b-0 md:border-ink md:data-[side=bottom]:max-w-page-md',
+            'md:border-3 md:border-b-0 md:border-ink md:data-[side=bottom]:max-w-page-md md:data-[side=bottom]:border-t-3',
           )}
         >
           <div

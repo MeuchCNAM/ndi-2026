@@ -46,14 +46,14 @@ export function TocSheet({ halves, index, count, onJump, className }: TocSheetPr
           current.focus()
         }}
         className={cn(
-          'max-h-[85dvh] gap-0 rounded-t-card border-3 border-b-0 border-ink text-base text-ink',
+          'max-h-[85dvh] gap-0 rounded-t-card border-3 border-b-0 border-ink text-base text-ink data-[side=bottom]:border-t-3',
           'data-[side=bottom]:mx-auto data-[side=bottom]:max-w-page-md',
         )}
       >
         <div data-grab aria-hidden className="flex cursor-grab touch-none justify-center pt-3 pb-2">
           <span className="h-1.5 w-12 rounded-full bg-ink/50" />
         </div>
-        <SheetHeader className="px-6 pt-1 pb-3">
+        <SheetHeader className="px-8 pt-1 pb-3">
           <SheetTitle className="pr-12 text-3xl/tight font-black tracking-tight">
             Sommaire
           </SheetTitle>
