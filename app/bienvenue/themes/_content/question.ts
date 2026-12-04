@@ -6,5 +6,8 @@ export const themesStep = {
   // is a break opportunity, and Fraunces has no non-breaking hyphen glyph.
   questionLead: 'Qu’est-ce',
   questionRest: ' qui te fait vibrer\u00a0?',
+  // Tablet and desktop only (#130): the phone has no room for it.
+  introLead: 'Un thème ou plusieurs. Ton wrap du jour est tiré de ceux-là',
+  introDesktop: ', et tu peux les changer quand tu veux',
   submit: 'Voir mon wrap du jour',
 } as const

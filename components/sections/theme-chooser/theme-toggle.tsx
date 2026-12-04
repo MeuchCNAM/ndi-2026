@@ -12,9 +12,10 @@ type ThemeToggleProps = {
   theme: Theme
   pressed: boolean
   onToggle: (id: Theme['id']) => void
+  className?: string
 }
 
-export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
+export function ThemeToggle({ theme, pressed, onToggle, className }: ThemeToggleProps) {
   const colors = themeColors[theme.id]
   return (
     <Chip
@@ -28,6 +29,7 @@ export function ThemeToggle({ theme, pressed, onToggle }: ThemeToggleProps) {
         pressed
           ? colors.block
           : 'border-border bg-card text-card-foreground hover:border-muted-foreground active:border-foreground',
+        className,
       )}
     >
       <button type="button" aria-pressed={pressed} onClick={() => onToggle(theme.id)}>
