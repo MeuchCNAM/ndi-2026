@@ -27,7 +27,7 @@ export const nature: Wrap = {
     },
     {
       kind: 'text',
-      color: 'lime',
+      color: 'lavender',
       year: 2016,
       title: 'Le panda n’est plus « en danger »',
       body: '4 septembre 2016 : l’UICN le classe « vulnérable ». Ses forêts, protégées et replantées, l’ont fait remonter.',
@@ -100,7 +100,7 @@ export const nature: Wrap = {
     { kind: 'project', color: 'blue', projectId: euRestoration.id },
     {
       kind: 'figure',
-      color: 'lime',
+      color: 'lavender',
       value: '81 %',
       label: 'des habitats de l’Union européenne sont en mauvais état. D’où la loi.',
       sources: [s.ecNatureRestoration],
