@@ -11,7 +11,7 @@ export const globalAlliance: Project = {
   id: 'alimentation-alliance-faim',
   theme: 'alimentation',
   name: 'L’Alliance mondiale contre la faim et la pauvreté',
-  who: 'Des États, des agences de l’ONU, des banques et des fondations, réunis par le G20',
+  who: 'Des États et des agences de l’ONU, réunis par le G20',
   where: 'Le monde entier',
   summary:
     'D’ici 2030 : des aides en argent pour 500 millions de personnes, un repas à l’école pour 150 millions d’enfants.',

@@ -34,10 +34,10 @@ export const alimentation: Wrap = {
     },
     {
       kind: 'text',
-      color: 'coral',
+      color: 'blue',
       year: 2009,
       title: 'Les cantines achètent aux fermes',
-      body: '16 juin 2009 : au Brésil, la loi oblige les cantines scolaires à acheter au moins 30 % de leurs aliments aux fermes familiales.',
+      body: 'Au Brésil, la loi du 16 juin 2009 oblige les cantines scolaires à acheter 30 % de leurs aliments aux fermes familiales.',
       sources: [s.brazilLaw11947],
       link: {
         label: 'Site officiel',
@@ -46,7 +46,7 @@ export const alimentation: Wrap = {
     },
     {
       kind: 'photo',
-      color: 'blue',
+      color: 'coral',
       year: 2014,
       image: img.schoolLunch,
       line: 'Le Brésil sort de la Carte de la faim de l’ONU. Son programme Faim zéro a mis la faim au cœur de sa politique.',
@@ -56,8 +56,8 @@ export const alimentation: Wrap = {
       kind: 'text',
       color: 'lavender',
       year: 2016,
-      title: 'Interdit de gâcher les invendus',
-      body: '11 février 2016 : en France, un supermarché ne peut plus rendre immangeable ce qui est encore bon. Les grands doivent proposer leurs invendus aux associations.',
+      title: 'Les invendus sauvés',
+      body: 'En France, un supermarché ne peut plus rendre immangeable ce qui est encore bon. Les grands doivent proposer des dons aux associations.',
       sources: [s.loiGarot2016],
       link: {
         label: 'Le texte de loi',
@@ -76,7 +76,7 @@ export const alimentation: Wrap = {
     },
     {
       kind: 'photo',
-      color: 'coral',
+      color: 'blue',
       year: 2025,
       image: img.familyFarmBananas,
       line: 'Le Brésil sort à nouveau de la Carte de la faim : moins de 2,5 % de sa population sous-alimentée.',
@@ -84,7 +84,7 @@ export const alimentation: Wrap = {
     },
     {
       kind: 'figure',
-      color: 'blue',
+      color: 'coral',
       year: 2025,
       value: '466 M',
       label: 'd’enfants reçoivent un repas à l’école. Près de 80 millions de plus qu’en 2020.',
@@ -119,14 +119,14 @@ export const alimentation: Wrap = {
     { kind: 'project', color: 'lime', projectId: schoolMeals.id },
     {
       kind: 'figure',
-      color: 'coral',
+      color: 'blue',
       value: '1,05 Md',
       label:
         'de tonnes de nourriture gaspillées en 2022 : 19 % de ce qui arrive aux consommateurs.',
       detail: 'Les foyers en jettent 60 %. L’ONU vise moitié moins de gaspillage d’ici 2030.',
       sources: [s.unepFoodWaste2024],
     },
-    { kind: 'project', color: 'blue', projectId: antiWasteFrance.id },
+    { kind: 'project', color: 'coral', projectId: antiWasteFrance.id },
     {
       kind: 'year',
       color: 'lavender',
@@ -136,13 +136,12 @@ export const alimentation: Wrap = {
     { kind: 'project', color: 'lime', projectId: globalAlliance.id },
     {
       kind: 'remains',
-      color: 'coral',
+      color: 'blue',
       title: 'Ce qui reste à faire',
       items: [
         {
           value: '+122 M',
-          label:
-            'de personnes avaient faim en 2022 par rapport à 2019. La baisse n’a repris qu’après.',
+          label: 'de personnes en plus avaient faim en 2022 qu’en 2019.',
           sources: [s.faoSofi2023],
         },
         {
@@ -169,7 +168,7 @@ export const alimentation: Wrap = {
         },
         {
           value: '7,8 %',
-          label: 'de l’humanité a faim en 2025, contre 8,6 % en 2022',
+          label: 'de l’humanité a faim, en baisse depuis 2022',
           sources: [s.faoSofi2026],
         },
         {
