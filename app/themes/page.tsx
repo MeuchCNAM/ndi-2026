@@ -16,7 +16,7 @@ export default function Themes() {
     <main className="page-wide flex flex-1 flex-col gap-4 px-4 md:px-0 lg:pt-4">
       <ThemeChooser
         intro={
-          <header className="flex flex-col items-start gap-3 pt-4 @4xl:pt-0">
+          <header className="flex flex-col items-start gap-3 pt-4 @5xl:pt-0">
             <Button asChild variant="ghost" size="sm" className="-ml-4">
               <Link href="/">
                 <ArrowLeft aria-hidden />

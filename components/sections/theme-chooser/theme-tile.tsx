@@ -7,7 +7,7 @@
 import { Check, Plus } from 'lucide-react'
 
 import { getWrap } from '@/content'
-import type { Theme } from '@/content/types'
+import type { Theme, ThemeId } from '@/content/types'
 import { themeColors } from '@/lib/theme-colors'
 import { cn } from '@/lib/utils'
 
@@ -16,6 +16,15 @@ type ThemeTileProps = {
   pressed: boolean
   onToggle: (id: Theme['id']) => void
   className?: string
+}
+
+/**
+ * Where a long name may break on a desktop tile (24px in about 150px): not
+ * every browser hyphenates French on its own, and a bare break would cut the
+ * word without a hyphen. Soft hyphens, so screen readers still read one word.
+ */
+const SOFT_HYPHENATED: Partial<Record<ThemeId, string>> = {
+  alimentation: 'Ali\u00admen\u00adta\u00adtion',
 }
 
 export function ThemeTile({ theme, pressed, onToggle, className }: ThemeTileProps) {
@@ -28,29 +37,32 @@ export function ThemeTile({ theme, pressed, onToggle, className }: ThemeTileProp
       onClick={() => onToggle(theme.id)}
       className={cn(
         // The border is always there (transparent when not chosen) so choosing never shifts the text.
-        'h-32 w-full min-w-0 tap items-center gap-4 rounded-card border-3 px-5 py-4 text-left focus-ring @4xl:h-53 @4xl:flex-col-reverse @4xl:items-stretch @4xl:justify-between @4xl:p-4',
+        'h-32 w-full min-w-0 tap items-center gap-4 rounded-card border-3 px-5 py-4 text-left focus-ring @5xl:h-53 @5xl:flex-col-reverse @5xl:items-stretch @5xl:justify-between @5xl:p-4',
         themeColors[theme.id].block,
-        pressed ? 'border-ink' : 'border-transparent',
+        // Not chosen, the border answers the pointer too: under reduced motion `tap` doesn't move.
+        pressed
+          ? 'border-ink'
+          : 'border-transparent hover:border-muted-foreground active:border-ink',
         className,
       )}
     >
-      <span className="flex min-w-0 flex-1 flex-col gap-1.5 @4xl:flex-none">
-        <span className="font-heading text-3xl/none font-black tracking-tight wrap-break-word hyphens-auto @4xl:text-2xl/none">
-          {theme.name}
+      <span className="flex min-w-0 flex-1 flex-col gap-1.5 @5xl:flex-none">
+        <span className="font-heading text-3xl/none font-black tracking-tight wrap-break-word hyphens-auto @5xl:text-2xl/none">
+          {SOFT_HYPHENATED[theme.id] ?? theme.name}
         </span>
         {firstProject ? <span className="text-sm/snug font-semibold">{firstProject}</span> : null}
       </span>
       <span
         aria-hidden
         className={cn(
-          'flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink @4xl:size-9 @4xl:self-end',
+          'flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-ink @5xl:size-9 @5xl:self-end',
           pressed ? 'bg-ink text-on-ink' : 'bg-paper text-ink',
         )}
       >
         {pressed ? (
-          <Check className="size-4.5 @4xl:size-4" strokeWidth={3.5} />
+          <Check className="size-4.5 @5xl:size-4" strokeWidth={3.5} />
         ) : (
-          <Plus className="size-4.5 @4xl:size-4" strokeWidth={3} />
+          <Plus className="size-4.5 @5xl:size-4" strokeWidth={3} />
         )}
       </span>
     </button>

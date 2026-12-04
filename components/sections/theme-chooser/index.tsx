@@ -9,7 +9,7 @@
 // (ThemeTile), and from the desktop width the page's intro, the count and
 // the button take a left column beside a 4 × 2 grid of tiles. That is why the
 // intro is passed in: it has to sit in the chooser's grid. The widths ask the
-// form's container (@2xl from `md`, @4xl from `lg`, in page-wide).
+// form's container (@2xl from `md`; @5xl from about 1090px, where the four tiles of a row have room).
 import { ArrowRight } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useId, useState } from 'react'
@@ -73,13 +73,13 @@ export function ThemeChooser({
 
   return (
     <form onSubmit={save} className="@container flex flex-1 flex-col">
-      <div className="flex flex-1 flex-col gap-4 @4xl:grid @4xl:grid-cols-12 @4xl:grid-rows-[1fr_auto_auto_1fr] @4xl:gap-x-6 @4xl:gap-y-0">
-        <div className="@4xl:col-span-4 @4xl:row-start-2 @4xl:pr-4">{intro}</div>
+      <div className="flex flex-1 flex-col gap-4 @5xl:grid @5xl:grid-cols-12 @5xl:grid-rows-[1fr_auto_auto_1fr] @5xl:gap-x-6 @5xl:gap-y-0">
+        <div className="@5xl:col-span-4 @5xl:row-start-2 @5xl:pr-4">{intro}</div>
         <fieldset
           aria-labelledby={labelledBy}
-          className="min-w-0 @4xl:col-span-8 @4xl:col-start-5 @4xl:row-span-4 @4xl:row-start-1 @4xl:self-center"
+          className="min-w-0 @5xl:col-span-8 @5xl:col-start-5 @5xl:row-span-4 @5xl:row-start-1 @5xl:self-center"
         >
-          <ul className="grid grid-cols-2 gap-3 pt-2 @2xl:gap-4 @2xl:pt-4 @4xl:grid-cols-4 @4xl:pt-0 [@media(max-height:760px)]:gap-2">
+          <ul className="grid grid-cols-2 gap-3 pt-2 @2xl:gap-4 @2xl:pt-4 @5xl:grid-cols-4 @5xl:pt-0 [@media(max-height:760px)]:gap-2">
             {themes.map((theme, i) => (
               <li
                 key={theme.id}
@@ -109,13 +109,13 @@ export function ThemeChooser({
             pinned &&
               'sticky bottom-0 pb-[calc(1.5rem+env(safe-area-inset-bottom))] [@media(max-height:760px)]:pb-[calc(0.75rem+env(safe-area-inset-bottom))]',
             // Desktop: under the intro, in the left column, never pinned.
-            '@4xl:static @4xl:col-span-4 @4xl:row-start-3 @4xl:mt-9 @4xl:py-0 @4xl:pr-4',
+            '@5xl:static @5xl:col-span-4 @5xl:row-start-3 @5xl:mt-9 @5xl:py-0 @5xl:pr-4',
           )}
         >
           <p
             id={statusId}
             aria-live="polite"
-            className="text-center text-sm text-muted-foreground @2xl:text-base @2xl:font-bold @2xl:text-foreground @4xl:text-left"
+            className="text-center text-sm text-muted-foreground @2xl:text-base @2xl:font-bold @2xl:text-foreground @5xl:text-left"
           >
             {statusText(chosen.length)}
           </p>
@@ -124,7 +124,7 @@ export function ThemeChooser({
             size="lg"
             disabled={chosen.length === 0}
             aria-describedby={statusId}
-            className="@2xl:h-16 @4xl:h-15"
+            className="@2xl:h-16 @5xl:h-15"
           >
             {submitLabel}
             <ArrowRight aria-hidden className="hidden @2xl:block" />

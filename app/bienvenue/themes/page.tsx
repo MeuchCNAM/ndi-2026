@@ -38,14 +38,14 @@ export default function BienvenueThemes() {
             {/* The margins keep the phone's 20px (12px short) under the question: the chooser's gap is 16px. */}
             <h1
               id={QUESTION_ID}
-              className="font-heading text-5xl/none font-black tracking-tight text-balance motion-safe:animate-bounce-in max-md:mb-1 md:text-7xl/none lg:text-6xl/none xl:text-7xl/none max-md:short:-mb-1 max-md:short:text-4xl/none max-md:[@media(min-height:800px)]:text-6xl/none"
+              className="font-heading text-5xl/none font-black tracking-tight text-balance motion-safe:animate-bounce-in max-md:mb-1 md:text-7xl/none @5xl:text-6xl/none @6xl:text-7xl/none max-md:short:-mb-1 max-md:short:text-4xl/none max-md:[@media(min-height:800px)]:text-6xl/none"
             >
               <span className="whitespace-nowrap">{themesStep.questionLead}</span>
               {themesStep.questionRest}
             </h1>
-            <p className="mt-3.5 hidden text-lg/snug text-muted-foreground md:block lg:mt-5">
+            <p className="mt-3.5 hidden text-lg/snug text-muted-foreground md:block @5xl:mt-5">
               {themesStep.introLead}
-              <span className="hidden lg:inline">{themesStep.introDesktop}</span>.
+              <span className="hidden @5xl:inline">{themesStep.introDesktop}</span>.
             </p>
           </>
         }
