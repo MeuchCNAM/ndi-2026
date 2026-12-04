@@ -12,6 +12,8 @@ import { cn } from '@/lib/utils'
 
 import { afterWords, delay, START } from '../motion/delay'
 import { fly } from '../motion/fly'
+import type { More } from '../more/more-content'
+import { MorePanel } from '../more/more-panel'
 import { RollingValue } from '../motion/rolling-value'
 import type { SlideMotion } from '../motion/variants'
 import { Words } from '../motion/words'
@@ -66,9 +68,13 @@ function Side({ side, at, entrance, from }: SideProps) {
   )
 }
 
-type CompareSlideProps = { slide: SlideOf<'compare'>; motion: SlideMotion<'compare'> }
+type CompareSlideProps = {
+  slide: SlideOf<'compare'>
+  more: More | null
+  motion: SlideMotion<'compare'>
+}
 
-export function CompareSlide({ slide, motion }: CompareSlideProps) {
+export function CompareSlide({ slide, more, motion }: CompareSlideProps) {
   const { entrance } = motion
   const after = afterWords(slide.title, START)
   return (
@@ -91,6 +97,13 @@ export function CompareSlide({ slide, motion }: CompareSlideProps) {
         />
         <Side side={slide.now} at={after + 450} entrance={entrance} from={1} />
       </div>
+      {more ? (
+        <MorePanel
+          more={more}
+          className="self-start motion-safe:animate-rise"
+          style={delay(after + 900)}
+        />
+      ) : null}
     </>
   )
 }

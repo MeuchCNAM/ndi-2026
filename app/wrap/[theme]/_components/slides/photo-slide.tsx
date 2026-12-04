@@ -1,6 +1,6 @@
 // A photograph (#52, D-017): full-bleed at the top, then a solid band in the
-// slide's colour with the year, one line, the sources, the official link and
-// the credit in small print. The words sit on the band, never on the photo,
+// slide's colour with the year, one line, the sources, « En savoir plus » (#6)
+// and the official link, and the credit in small print. The words sit on the band, never on the photo,
 // so the ink keeps its ratio on the pastel (D-015) whatever the picture. The
 // band is filled (not see-through), so the decorative circle and dot behind
 // the slide never run under the words.
@@ -17,6 +17,9 @@ import { delay, START } from '../motion/delay'
 import type { SlideMotion } from '../motion/variants'
 import { slideFill } from '../slide-colors'
 import { OfficialLink } from '@/components/ui/official-link'
+import type { More } from '../more/more-content'
+import { MorePanel } from '../more/more-panel'
+import { PhotoCredit } from './photo-credit'
 import { SourceLine } from './source-line'
 import type { SlideOf } from './types'
 
@@ -30,9 +33,14 @@ const PHOTO: Record<SlideMotion<'photo'>['entrance'], { frame: string; image: st
   side: { frame: 'motion-safe:animate-reveal', image: '' },
 }
 
-type PhotoSlideProps = { slide: SlideOf<'photo'>; theme: ThemeId; motion: SlideMotion<'photo'> }
+type PhotoSlideProps = {
+  slide: SlideOf<'photo'>
+  theme: ThemeId
+  more: More | null
+  motion: SlideMotion<'photo'>
+}
 
-export function PhotoSlide({ slide, theme, motion }: PhotoSlideProps) {
+export function PhotoSlide({ slide, theme, more, motion }: PhotoSlideProps) {
   const photo = PHOTO[motion.entrance]
   const { image } = slide
   return (
@@ -73,30 +81,23 @@ export function PhotoSlide({ slide, theme, motion }: PhotoSlideProps) {
         >
           {slide.line}
         </p>
-        <div
-          className={cn(
-            'flex flex-col motion-safe:animate-rise',
-            // Sources and link on one line when they fit.
-            'gap-x-4 min-[22rem]:flex-row min-[22rem]:flex-wrap min-[22rem]:items-center',
-          )}
+        <SourceLine
+          sources={slide.sources}
+          className="motion-safe:animate-rise"
           style={delay(START + 400)}
+        />
+        <div
+          className="-mt-1 flex flex-wrap items-center gap-x-5 motion-safe:animate-rise"
+          style={delay(START + 450)}
         >
-          <SourceLine sources={slide.sources} />
+          {more ? <MorePanel more={more} /> : null}
           {slide.link ? <OfficialLink link={slide.link} /> : null}
         </div>
-        {/* The credit links to the file's page, where its licence stands (CC BY asks for it). */}
-        <a
-          href={image.sourceUrl}
-          target="_blank"
-          rel="noopener"
-          className="-mt-2 inline-flex min-h-11 tap items-center self-start rounded-sm text-sm focus-ring motion-safe:animate-rise short:-mt-1"
+        <PhotoCredit
+          image={image}
+          className="-mt-3 motion-safe:animate-rise short:-mt-2"
           style={delay(START + 500)}
-        >
-          <span>
-            Photo&nbsp;: {image.credit}, <span className="link-line">{image.licence}</span>
-            <span className="sr-only"> (nouvel onglet)</span>
-          </span>
-        </a>
+        />
       </div>
     </>
   )

@@ -164,7 +164,11 @@ test('follows a project from its slide, and keeps it after a reload', async ({ p
   expect(await stored()).toEqual([])
 })
 
-test('an unknown theme is a 404', async ({ page }) => {
-  const response = await page.goto('/wrap/atlantide')
-  expect(response?.status()).toBe(404)
+// The params are read inside <Suspense> (#57), so the shell is sent before
+// the theme is checked: the status stays 200 (Next's streaming), and the
+// not-found page arrives with a `noindex`.
+test('an unknown theme shows the not-found page', async ({ page }) => {
+  await page.goto('/wrap/atlantide')
+  await expect(page.getByRole('link', { name: 'Voir tous les wraps' })).toBeVisible()
+  await expect(page.locator('meta[name="robots"][content*="noindex"]').first()).toBeAttached()
 })
