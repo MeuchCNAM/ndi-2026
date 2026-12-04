@@ -116,7 +116,8 @@ export function ProjectCard({ project, next, fresh, today, onUnfollow, onSeen }:
             onClick={toggle}
           >
             <ChevronDown aria-hidden className={cn('transition-transform', open && 'rotate-180')} />
-            {open ? 'Masquer les étapes' : 'Voir les étapes'}
+            {/* « Masquer » alone: both buttons stay on one line at 390 wide. */}
+            {open ? 'Masquer' : 'Voir les étapes'}
           </Button>
           <Button variant="ghost" size="sm" onClick={onUnfollow}>
             Ne plus suivre

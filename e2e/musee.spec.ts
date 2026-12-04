@@ -73,7 +73,7 @@ test('marks new steps seen once the card is opened', async ({ page }) => {
 
   const open = treatyCard.getByRole('button', { name: 'Voir les étapes' })
   await open.click()
-  await expect(treatyCard.getByRole('button', { name: 'Masquer les étapes' })).toHaveAttribute(
+  await expect(treatyCard.getByRole('button', { name: 'Masquer' })).toHaveAttribute(
     'aria-expanded',
     'true',
   )
