@@ -5,7 +5,7 @@
 import type { Project } from '@/content/types'
 
 import { Mark } from './mark'
-import { place, rowCounts } from './place'
+import { place, rowCounts, spread } from './place'
 
 type Step = { project: Project; next: Project['milestones'][number]; variants: string[] }
 
@@ -30,10 +30,11 @@ function at(date: string): number {
 
 export function Axis({ steps, measured }: AxisProps) {
   const { width } = measured
-  const marks = steps.map((s, i) => ({
-    x: at(s.next.date) * width,
-    widths: measured.widths[i] ?? [0],
-  }))
+  const xs = spread(
+    steps.map((s) => at(s.next.date) * width),
+    width,
+  )
+  const marks = steps.map((s, i) => ({ x: xs[i], widths: measured.widths[i] ?? [0] }))
   const placed = place(marks, width)
   const { above, below } = rowCounts(placed)
   // The dot's centre, under the rows above it.

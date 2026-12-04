@@ -1,11 +1,13 @@
 'use client'
-// Mon musée's filters (#133): every project, those with a « Nouvelle étape »,
-// or one theme. Client state, local to the list.
+// Mon musée's filters (#133): every project, those with a « Nouvelle étape »
+// (« Du nouveau »: the figure beside the title counts steps, this counts
+// projects), or one theme. Client state, local to the list.
 //
 // « Nouvelles étapes » keeps the projects it showed when chosen: opening a
 // card marks its steps seen (D-009), and the card must not vanish from
-// under the pointer. A theme filter whose last project was unfollowed
-// falls back to every project.
+// under the pointer. A theme whose last project was just unfollowed keeps
+// its pill (« · 0 ») while « Annuler » can bring it back (`pending`); then
+// its filter falls back to every project.
 import { useState } from 'react'
 
 import { themes } from '@/content'
@@ -29,9 +31,11 @@ export type FilterOption = {
 
 const ALL: Filter = { kind: 'all' }
 
-export function useFilter(cards: readonly Card[]) {
+export function useFilter(cards: readonly Card[], pending?: ThemeId) {
   const [chosen, setChosen] = useState<Filter>(ALL)
-  const followedThemes = themes.filter((t) => cards.some((c) => c.project.theme === t.id))
+  const followedThemes = themes.filter(
+    (t) => t.id === pending || cards.some((c) => c.project.theme === t.id),
+  )
   const filter =
     chosen.kind === 'theme' && !followedThemes.some((t) => t.id === chosen.theme) ? ALL : chosen
 
@@ -48,7 +52,7 @@ export function useFilter(cards: readonly Card[]) {
   if (withFresh.length > 0 || filter.kind === 'fresh') {
     options.push({
       key: 'fresh',
-      label: 'Nouvelles étapes',
+      label: 'Du nouveau',
       count: withFresh.length,
       pressed: filter.kind === 'fresh',
       choose: () => setChosen({ kind: 'fresh', ids: new Set(withFresh.map((c) => c.project.id)) }),

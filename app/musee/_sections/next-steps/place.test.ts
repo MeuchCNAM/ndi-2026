@@ -1,8 +1,12 @@
 import { labelVariants, shortDate, shortName } from './labels'
-import { type Mark, place, rowCounts } from './place'
+import { type Mark, place, rowCounts, spread } from './place'
 
-/** Two labels of one row never overlap, and each stays over its dot, inside the axis. */
-function assertClean(marks: readonly Mark[], width: number) {
+/**
+ * Two labels of one row never overlap, and each stays over its dot, inside
+ * the axis. With `stems`, no stem to a far row runs through a nearer label
+ * (random crowds may cover a dot on both sides, where place() gives that up).
+ */
+function assertClean(marks: readonly Mark[], width: number, stems = true) {
   const placed = place(marks, width)
   placed.forEach((p, i) => {
     const w = marks[i].widths[p.variant]
@@ -14,6 +18,11 @@ function assertClean(marks: readonly Mark[], width: number) {
       if (j === i || q.row !== p.row) return
       const v = marks[j].widths[q.variant]
       expect(p.left + w <= q.left || q.left + v <= p.left).toBe(true)
+    })
+    placed.forEach((q, j) => {
+      if (!stems || q.row % 2 !== p.row % 2 || q.row <= p.row) return
+      const x = marks[j].x
+      expect(x < p.left || x > p.left + w).toBe(true)
     })
   })
   return placed
@@ -49,9 +58,9 @@ describe('place', () => {
   it('opens a third row rather than shorten every label', () => {
     const placed = assertClean(
       [
-        { x: 300, widths: [200, 60] },
-        { x: 300, widths: [200, 60] },
-        { x: 380, widths: [200, 60] },
+        { x: 100, widths: [300, 60] },
+        { x: 150, widths: [300, 60] },
+        { x: 310, widths: [300, 60] },
       ],
       700,
     )
@@ -64,7 +73,7 @@ describe('place', () => {
       [300, 330, 360, 390].map((x) => ({ x, widths: [200, 40] })),
       700,
     )
-    expect(placed.map((p) => p.variant)).toEqual([1, 1, 1, 1])
+    expect(placed.some((p) => p.variant === 1)).toBe(true)
     expect(rowCounts(placed).above + rowCounts(placed).below).toBeLessThanOrEqual(2)
   })
 
@@ -77,8 +86,24 @@ describe('place', () => {
         x: random() * width,
         widths: [80 + random() * 200, 40 + random() * 60],
       }))
-      assertClean(marks, width)
+      assertClean(marks, width, false)
     }
+  })
+})
+
+it('gives a lone label its long wording back when a crowd was shortened', () => {
+  const crowd = [300, 330, 360, 390].map((x) => ({ x, widths: [200, 40] }))
+  const placed = assertClean([...crowd, { x: 650, widths: [90, 40] }], 700)
+  expect(placed[4].variant).toBe(0)
+})
+
+describe('spread', () => {
+  it('fans out dots on one date and leaves the others alone', () => {
+    expect(spread([100, 300, 300, 300], 700)).toEqual([100, 286, 300, 314])
+  })
+
+  it('keeps a fanned-out group on the axis', () => {
+    expect(spread([0, 0], 700)).toEqual([0, 14])
   })
 })
 

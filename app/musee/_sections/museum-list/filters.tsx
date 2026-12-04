@@ -24,7 +24,8 @@ export function Filters({ options, controls }: FiltersProps) {
             aria-controls={controls}
             onClick={o.choose}
             className={cn(
-              'h-11 tap px-4.5 text-base',
+              // Not `transition-colors`: it would ease the focus ring in too.
+              'h-11 tap px-4.5 text-base transition-[color,background-color,border-color]',
               // Theme pills take a softer outline than « Tous » and « Nouvelles étapes ».
               o.pressed
                 ? 'border-ink bg-ink font-bold text-on-ink'

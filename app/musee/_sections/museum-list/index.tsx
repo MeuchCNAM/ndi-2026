@@ -49,7 +49,8 @@ export function MuseumList() {
     return () => clearTimeout(timer)
   }, [shown])
   const cards = ready && today ? museumCards(state, projects, today) : []
-  const { options, shows } = useFilter(cards)
+  const pending = removed && projects.find((p) => p.id === removed.id)?.theme
+  const { options, shows } = useFilter(cards, pending || undefined)
   if (!ready || !today) return null
   if (cards.length === 0 && !removed) return <EmptyState />
 
@@ -109,7 +110,9 @@ export function MuseumList() {
         {/* The gap is each item's own padding, so it closes with the item. */}
         <ul
           id={listId}
-          className="-mb-3 flex flex-col md:grid md:grid-cols-2 md:gap-x-4 lg:grid-cols-3 xl:grid-cols-4"
+          // While a card is open, the others keep their own height rather
+          // than stretch to the open one's.
+          className="-mb-3 flex flex-col md:grid md:grid-cols-2 md:gap-x-4 md:has-aria-expanded:items-start lg:grid-cols-3 xl:grid-cols-4"
         >
           {items}
         </ul>

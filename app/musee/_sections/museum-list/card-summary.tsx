@@ -15,7 +15,10 @@ export function CardSummary({ fresh, next, today }: CardSummaryProps) {
     <div className="flex flex-col gap-4 md:gap-3">
       {newest ? (
         <div className="flex flex-col gap-1 rounded-card border-3 border-ink bg-paper px-4 py-3 text-ink md:rounded-2xl md:border-2 md:px-3 md:py-2.5">
-          <p className="text-sm/tight font-bold">Nouvelle étape · {dayLabel(newest.date, true)}</p>
+          <p className="text-sm/tight font-bold">
+            Nouvelle étape ·{' '}
+            <span className="whitespace-nowrap">{dayLabel(newest.date, true)}</span>
+          </p>
           <p className="text-lg/snug font-semibold text-balance md:text-base/snug">
             {newest.label}
           </p>
@@ -23,7 +26,9 @@ export function CardSummary({ fresh, next, today }: CardSummaryProps) {
       ) : null}
       {next ? (
         <div className="flex flex-col gap-1">
-          <p className="text-sm/tight font-bold">Prochaine étape · {dayLabel(next.date, true)}</p>
+          <p className="text-sm/tight font-bold">
+            Prochaine étape · <span className="whitespace-nowrap">{dayLabel(next.date, true)}</span>
+          </p>
           <p className="font-heading text-3xl/none font-black tracking-tight md:text-2xl/none">
             {countdown(next.date, today)}
           </p>
