@@ -43,7 +43,7 @@ export const oceans: Wrap = {
       label:
         'de km² protégés en mer de Ross, en Antarctique : la plus grande aire marine protégée du monde à sa création.',
       detail:
-        'Décidée en octobre 2016 par les 24 pays de la CCAMLR et l’Union européenne, en vigueur le 1er décembre 2017. Les zones de recherche couvrent 28 % de l’aire ; ailleurs, la pêche est interdite. Une limite : la protection vaut d’abord pour 35 ans.',
+        'Décidée en octobre 2016 par les 24 pays de la CCAMLR et l’Union européenne, en vigueur le 1ᵉʳ décembre 2017. Les zones de recherche couvrent 28 % de l’aire ; ailleurs, la pêche est interdite. Une limite : la protection vaut d’abord pour 35 ans.',
       sources: [s.iucnRossSea2016],
     },
     {
@@ -166,7 +166,7 @@ export const oceans: Wrap = {
         { value: '10 %', label: 'de l’océan protégé', sources: [s.iucnOcean10] },
         {
           value: '93 %',
-          label: 'des baleines à bosse d’avant la chasse, revenues',
+          label: 'des baleines à bosse d’avant la chasse sont revenues',
           sources: [s.zerbini2019],
         },
         { value: '2026', label: 'un traité pour la haute mer', sources: [s.unBbnj] },

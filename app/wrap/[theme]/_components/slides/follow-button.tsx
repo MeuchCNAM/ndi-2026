@@ -5,18 +5,19 @@
 import { Check, Plus } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
+import type { Project } from '@/content/types'
 import { useStore } from '@/hooks/use-store'
 
-export function FollowButton({ projectId }: { projectId: string }) {
+export function FollowButton({ project }: { project: Project }) {
   const { state, toggleFollow } = useStore()
-  const followed = state.followed.includes(projectId)
+  const followed = state.followed.includes(project.id)
 
   return (
     <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
       <Button
         variant={followed ? 'outline' : 'ink'}
         aria-pressed={followed}
-        onClick={() => toggleFollow(projectId)}
+        onClick={() => toggleFollow(project)}
       >
         {followed ? <Check strokeWidth={3} aria-hidden /> : <Plus strokeWidth={3} aria-hidden />}
         {followed ? 'Suivi' : 'Suivre ce projet'}

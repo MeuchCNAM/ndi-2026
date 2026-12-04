@@ -101,7 +101,7 @@ export const climat: Wrap = {
       color: 'coral',
       year: 2025,
       title: 'Le trou se referme',
-      body: '2025 : le trou de la couche d’ozone est le cinquième plus petit depuis 1992. Il s’est refermé le 1er décembre.',
+      body: '2025 : le trou de la couche d’ozone est le cinquième plus petit depuis 1992. Il s’est refermé le 1ᵉʳ décembre.',
       sources: [s.wmoOzone2025],
       link: {
         label: 'Source OMM',
