@@ -25,6 +25,12 @@ async function open(page: Page) {
   await page.goto('/wrap/oceans')
   await expect(position(page)).toHaveText(`Page 1 sur ${count}`)
   await page.waitForLoadState('networkidle')
+  // Hydrated (#65): a key pressed before the player's listener exists is
+  // lost, and on a loaded machine `networkidle` comes first. The player's
+  // first effect tints the desktop sides (`--backdrop` on <html>): wait for it.
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.style.getPropertyValue('--backdrop')))
+    .not.toBe('')
 }
 
 test.describe('with motion', () => {
@@ -86,7 +92,10 @@ test('screen readers get the final figure, never the rolling digits', async ({ p
   // The digit strips are in the page either way; reduced motion only saves waiting.
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await open(page)
-  for (let n = 0; n < firstFigure; n++) await page.keyboard.press('ArrowRight')
+  for (let n = 2; n <= firstFigure + 1; n++) {
+    await page.keyboard.press('ArrowRight')
+    await expect(position(page)).toHaveText(`Page ${n} sur ${count}`)
+  }
   const slide = wrap.slides[firstFigure]
   if (slide.kind !== 'figure') throw new Error('no figure slide')
 
