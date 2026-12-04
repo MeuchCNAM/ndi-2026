@@ -9,7 +9,7 @@ import { TodayBlock } from './today-block'
 
 export function Bento() {
   return (
-    <div className="grid grid-cols-2 gap-2.5 px-5 md:gap-4 md:px-0 lg:grid-cols-12 lg:gap-6">
+    <div className="grid grid-cols-2 gap-2.5 px-5 md:gap-4 md:px-0 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
       <TodayBlock />
       <StreakBlock />
       <MuseumBlock />

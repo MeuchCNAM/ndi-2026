@@ -15,16 +15,16 @@ export function MiniSlides({ values, className }: { values: string[]; className?
     <div aria-hidden className={cn('items-end gap-2', className)}>
       {values.map((value, i) => (
         <div
-          key={value}
+          key={LOOKS[i]}
           className={cn(
-            'flex h-33 w-19 flex-col justify-between rounded-lg border-2 border-ink px-2.25 pt-2.25 pb-2.75 lg:h-37 lg:w-22 lg:px-2.5 lg:pt-2.5 lg:pb-3',
+            'flex h-33 w-19 flex-col justify-between rounded-lg border-2 border-ink px-1.5 pt-2.25 pb-2.75 lg:h-37 lg:w-22 lg:px-2.5 lg:pt-2.5 lg:pb-3',
             LOOKS[i],
           )}
         >
           <span className="flex gap-0.75">
-            {values.map((step, j) => (
+            {values.map((_, j) => (
               <span
-                key={step}
+                key={LOOKS[j]}
                 className={cn('h-0.75 flex-1 rounded-full bg-current', j > i && 'opacity-35')}
               />
             ))}

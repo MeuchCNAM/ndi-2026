@@ -8,7 +8,7 @@ export const SMALL = 'min-h-37.5'
 // beside the wrap of the day at `lg`, sharing its height; label, figure and
 // footer spread from top to bottom.
 export const WIDE =
-  'md:h-50 md:justify-between md:px-6 md:py-5.5 lg:col-span-4 lg:h-auto lg:px-7 lg:py-6'
+  'md:h-50 md:justify-between md:px-6 md:py-5.5 lg:col-span-4 lg:h-auto lg:px-7 lg:py-5'
 export const LABEL = 'text-sm font-semibold'
 // The figure and its caption: stacked at the bottom on a phone, on one
 // baseline from `md`.

@@ -32,8 +32,8 @@ export function ThemeTile({ theme, wrap, favourite, today }: ThemeTileProps) {
         <span
           className={cn(
             'truncate font-heading text-2xl font-black',
-            // « Alimentation » keeps 24px beside its tick in a 4-column tile.
-            theme.name.length <= 10 && 'lg:text-3xl',
+            // « Alimentation » steps down to fit beside its tick in a 4-column tile.
+            theme.name.length <= 10 ? 'lg:text-3xl' : 'lg:text-xl xl:text-2xl',
           )}
         >
           {theme.name}
@@ -59,7 +59,16 @@ export function ThemeTile({ theme, wrap, favourite, today }: ThemeTileProps) {
   )
   if (!wrap) return <div className={look}>{body}</div>
   return (
-    <Link href={`/wrap/${theme.id}`} className={cn(look, 'tap focus-ring tap-lift')}>
+    // The border darkens on hover too: that is what shows under reduced
+    // motion, like the bento's blocks. Today's tile keeps its ink border.
+    <Link
+      href={`/wrap/${theme.id}`}
+      className={cn(
+        look,
+        'tap focus-ring tap-lift',
+        !today && 'hover:border-ink/50 active:border-ink/70',
+      )}
+    >
       {body}
     </Link>
   )
