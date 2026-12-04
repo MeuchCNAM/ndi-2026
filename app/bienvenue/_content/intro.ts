@@ -17,7 +17,7 @@ export const intro: Intro = {
   brand: 'dans Ça marche.',
   lead: 'Le musée des réussites de l’humanité, de 2006 à 2046.',
   lines: [
-    'Un wrap par thème, à passer d’un tap comme Spotify Wrapped : ce qu’on a réussi, puis les projets en cours.',
+    'Un wrap par thème, à passer d’un tap comme Spotify Wrapped\u00a0: ce qu’on a réussi, puis les projets en cours.',
     'Un wrap par jour, chiffres sourcés. Tes projets se suivent dans Mon musée.',
   ],
   next: 'Choisir mes thèmes',

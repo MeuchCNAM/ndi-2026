@@ -47,7 +47,7 @@ export function Intro() {
             ))}
           </span>
           <span
-            className="mt-2 block text-xl/tight motion-safe:animate-rise short:mt-1 short:text-lg/tight"
+            className="mt-2 block font-sans text-lg/tight font-semibold text-muted-foreground motion-safe:animate-rise short:mt-1 short:text-base/tight"
             style={at(afterTitle)}
           >
             {brand}
