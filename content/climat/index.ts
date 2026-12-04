@@ -158,10 +158,14 @@ export const climat: Wrap = {
       color: 'theme',
       title: 'Climat, en 3 chiffres',
       figures: [
-        { value: '2066', label: 'la couche d’ozone réparée', sources: [s.unNewsOzone2023] },
+        {
+          value: '2066',
+          label: 'la couche d’ozone devrait être réparée en Antarctique',
+          sources: [s.unNewsOzone2023],
+        },
         {
           value: '−39 %',
-          label: 'd’émissions en Europe depuis 1990',
+          label: 'd’émissions dans l’Union européenne depuis 1990',
           sources: [s.ecProgress2026],
         },
         { value: '119', label: 'pays équipés d’alertes en 2025', sources: [s.wmoMhews2025] },

@@ -145,7 +145,7 @@ export const energie: Wrap = {
       figures: [
         {
           value: '−80 %',
-          label: 'sur le prix des panneaux solaires',
+          label: 'sur le prix des modules solaires, de 2010 à 2019',
           sources: [s.ieaSolarRoadAhead2019],
         },
         { value: '92 %', label: 'de l’humanité a l’électricité', sources: [s.wbAccess2025] },

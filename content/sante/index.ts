@@ -167,7 +167,7 @@ export const sante: Wrap = {
       figures: [
         {
           value: '60 M',
-          label: 'de vies sauvées par le vaccin contre la rougeole',
+          label: 'de vies sauvées par le vaccin contre la rougeole depuis 2000',
           sources: [s.whoMeasles2026],
         },
         {
