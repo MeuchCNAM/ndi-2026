@@ -8,19 +8,17 @@
 // user actually sees them. Seeing the page is not enough, since a card
 // lower down may never be looked at, and its badge tells which to open.
 // The rail keeps « Nouvelle étape » on them while the card stays open.
-import { ChevronDown, MapPin, Users } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { useId, useState } from 'react'
 
 import { ProjectTimeline } from '@/components/sections/project-timeline'
 import { Button } from '@/components/ui/button'
-import { Chip } from '@/components/ui/chip'
 import { OfficialLink } from '@/components/ui/official-link'
-import { themes } from '@/content'
 import type { Project } from '@/content/types'
-import { plural } from '@/lib/plural'
 import { themeColors } from '@/lib/theme-colors'
 import { cn } from '@/lib/utils'
 
+import { CardHead } from './card-head'
 import { CardPhoto } from './card-photo'
 import { CardSummary } from './card-summary'
 
@@ -41,7 +39,6 @@ export function ProjectCard({ project, next, fresh, today, onUnfollow, onSeen }:
   const [seenNow, setSeenNow] = useState<ReadonlySet<string>>(new Set())
   const panelId = useId()
   const titleId = useId()
-  const theme = themes.find((t) => t.id === project.theme)
 
   const toggle = () => {
     if (!open && fresh.length > 0) {
@@ -64,38 +61,7 @@ export function ProjectCard({ project, next, fresh, today, onUnfollow, onSeen }:
     >
       {project.image ? <CardPhoto image={project.image} /> : null}
       <div className="flex flex-col gap-4 px-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          {theme ? <Chip>{theme.name}</Chip> : null}
-          {fresh.length > 0 ? (
-            <span className="rounded-full bg-ink px-3 py-1 text-sm font-bold text-on-ink">
-              {fresh.length > 1
-                ? `${fresh.length} ${plural(fresh.length, 'nouvelle étape', 'nouvelles étapes')}`
-                : 'Nouvelle étape'}
-            </span>
-          ) : null}
-        </div>
-        <h2
-          id={titleId}
-          className="font-heading text-3xl/tight font-black tracking-tight text-balance"
-        >
-          {project.name}
-        </h2>
-        <dl className="flex flex-col gap-1.5 text-base/snug font-semibold">
-          <div className="flex gap-2">
-            <dt className="pt-0.5">
-              <Users aria-hidden className="size-5" />
-              <span className="sr-only">Qui</span>
-            </dt>
-            <dd>{project.who}</dd>
-          </div>
-          <div className="flex gap-2">
-            <dt className="pt-0.5">
-              <MapPin aria-hidden className="size-5" />
-              <span className="sr-only">Où</span>
-            </dt>
-            <dd>{project.where}</dd>
-          </div>
-        </dl>
+        <CardHead project={project} freshCount={fresh.length} titleId={titleId} />
         <div id={panelId} className="flex flex-col gap-4">
           {open ? (
             <>
