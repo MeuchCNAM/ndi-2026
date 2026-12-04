@@ -9,8 +9,9 @@
 // use-removal.ts, slot.tsx), and the cards arrive staggered on load, once.
 //
 // From md (#133): the timeline of next steps, then filters, then a grid of
-// equal-height cards (2 columns, 4 from lg). A filtered-out card is hidden
-// from md only, so a phone, which has no filters, always shows them all.
+// equal-height cards: 2 columns, 3 from lg, 4 from xl (at 1024 wide four
+// are too narrow for their buttons). A filtered-out card is hidden from md
+// only, so a phone, which has no filters, always shows them all.
 import { useEffect, useId, useState } from 'react'
 
 import { useStore } from '@/hooks/use-store'
@@ -108,7 +109,7 @@ export function MuseumList() {
         {/* The gap is each item's own padding, so it closes with the item. */}
         <ul
           id={listId}
-          className="-mb-3 flex flex-col md:grid md:grid-cols-2 md:gap-x-4 lg:grid-cols-4"
+          className="-mb-3 flex flex-col md:grid md:grid-cols-2 md:gap-x-4 lg:grid-cols-3 xl:grid-cols-4"
         >
           {items}
         </ul>

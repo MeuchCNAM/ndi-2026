@@ -24,8 +24,8 @@ export function CardPhoto({ image }: { image: NonNullable<Project['image']> }) {
           alt={image.alt}
           fill
           // The phone column (30rem at most), then the grid: 2 columns of
-          // the 756px container at md, 4 of the 1216px one at lg.
-          sizes="(min-width: 64rem) 18.5rem, (min-width: 48rem) 23rem, (max-width: 30rem) 100vw, 30rem"
+          // the 756px container at md, 3 then 4 of the wider one (lg, xl).
+          sizes="(min-width: 80rem) 18.5rem, (min-width: 64rem) 20rem, (min-width: 48rem) 23rem, (max-width: 30rem) 100vw, 30rem"
           className={cn('object-cover', image.focus && FOCUS[image.focus])}
         />
       </CardBand>

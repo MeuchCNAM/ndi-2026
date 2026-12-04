@@ -16,7 +16,7 @@ type CardActionsProps = {
 
 export function CardActions({ open, panelId, onToggle, onUnfollow }: CardActionsProps) {
   return (
-    <div className="flex flex-wrap items-center gap-2 md:mt-auto md:flex-nowrap md:justify-between md:pt-1">
+    <div className="flex flex-wrap items-center gap-2 md:mt-auto md:justify-between md:pt-1">
       <Button
         variant="secondary"
         size="sm"
