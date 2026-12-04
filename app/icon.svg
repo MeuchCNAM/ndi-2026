@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <!-- The app's mark: a museum (pediment, columns, step) in the Aube pastels (D-015). Full bleed, and inside the central 80% so it survives a maskable crop. -->
   <rect width="512" height="512" fill="#f7a8d0"/>
-  <g fill="#fffafc" stroke="#2a1f4d" stroke-width="20" stroke-linejoin="round">
+  <g transform="translate(0 6)" fill="#fffafc" stroke="#2a1f4d" stroke-width="20" stroke-linejoin="round">
     <path d="M256 108 396 200H116Z"/>
     <rect x="140" y="224" width="52" height="124" rx="10"/>
     <rect x="230" y="224" width="52" height="124" rx="10"/>
