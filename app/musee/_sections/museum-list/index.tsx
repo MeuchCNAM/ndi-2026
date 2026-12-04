@@ -80,7 +80,7 @@ export function MuseumList() {
   }
 
   return (
-    <section aria-label="Projets suivis" className="flex flex-col gap-3 px-5">
+    <section aria-label="Projets suivis" className="@container flex flex-col gap-3 px-5">
       <p className="text-base font-semibold">
         {cards.length} {plural(cards.length, 'projet suivi', 'projets suivis')}
         {newSteps > 0
@@ -88,7 +88,9 @@ export function MuseumList() {
           : null}
       </p>
       {/* The gap is each item's own padding, so it closes with the item. */}
-      <ul className="-mb-3 flex flex-col">{items}</ul>
+      <ul className="-mb-3 flex flex-col @2xl:grid @2xl:grid-cols-2 @2xl:items-start @2xl:gap-x-4">
+        {items}
+      </ul>
     </section>
   )
 }

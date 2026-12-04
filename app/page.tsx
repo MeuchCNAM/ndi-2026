@@ -9,13 +9,16 @@ import { Header } from './_sections/header'
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col gap-8 pb-12">
+    <main className="flex flex-1 flex-col gap-8 pb-12 lg:grid lg:grid-cols-2 lg:content-start lg:items-start lg:gap-0 lg:px-3">
       <FirstVisit />
       <div className="flex flex-col gap-5">
         <Header />
         <Bento />
       </div>
-      <AllWraps />
+      {/* Wide screens: the rows beside the bento (#106), level with the title. */}
+      <div className="lg:pt-10">
+        <AllWraps />
+      </div>
     </main>
   )
 }

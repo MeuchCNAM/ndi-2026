@@ -37,10 +37,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="fr"
-      className={`${geist.variable} ${fraunces.variable} h-full antialiased has-data-[slot=bottom-nav]:scroll-pb-[calc(5rem+env(safe-area-inset-bottom))]`}
+      className={`${geist.variable} ${fraunces.variable} h-full antialiased has-data-[slot=bottom-nav]:scroll-pb-[calc(5rem+env(safe-area-inset-bottom))] lg:has-data-[slot=top-nav]:scroll-pt-24 lg:has-data-[slot=top-nav]:scroll-pb-0`}
     >
       <body className="min-h-full">
         <AppFrame>
+          <Suspense>
+            <BottomNav placement="top" museeBadge={<MuseeBadge />} />
+          </Suspense>
           {children}
           {/* After the page, so Tab reaches the page first. Suspense: usePathname
               suspends while prerendering a route with an unknown dynamic param
