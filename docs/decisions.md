@@ -25,6 +25,7 @@ needs.
 | D-016 | Wrap motion: CSS keyframes that end on the resting style, finished by the Web Animations API; no motion library     | agreed   |
 | D-017 | Photographs allowed: real, openly licensed, credited on the slide, light files (amends D-011)                       | agreed   |
 | D-018 | Ship fast: Playwright is not run, neither in CI nor locally (amends D-013)                                          | agreed   |
+| D-019 | Touch gestures with Pointer Events, our own drag on the Radix sheet; no gesture library, no vaul                    | agreed   |
 
 ---
 
@@ -350,3 +351,27 @@ neither run `pnpm test:e2e` nor add specs. The gate is `pnpm check` (lint,
 typecheck, unit tests incl. the editorial test) and CI's production build;
 UI changes are still looked at (screenshots at 390 and 360×640). The
 existing specs stay in `e2e/` for a final pass (#21) if time allows.
+
+### D-019 Touch gestures: Pointer Events, no library
+
+**Agreed 2026-12-04 (#83).** The player and the « En savoir plus » sheet
+take swipes, as a story player does, written with Pointer Events
+(`app/wrap/[theme]/_components/gesture/`, `more/use-drag-close.ts`). A
+gesture library (use-gesture, Hammer) would add kB for three drags; the
+shadcn Drawer (vaul) was set aside for the sheet: it replaces our Radix
+Sheet's markup and animations (D-015, D-016 styling to redo), and our
+drag is about 80 lines on the sheet we have, keeping its focus trap,
+Escape and focus return as they are.
+_The rules every gesture keeps:_ a shortcut only (every action stays a
+button); a drag picks its direction after 10px and is then never a tap
+(the click after it is swallowed in the capture phase); it commits past a
+quarter of the screen (or the sheet's height), or on a flick (over
+0.5 px/ms, at least 30px), else it settles back in 200ms on the UI curve;
+transform and opacity only, set on the element while the finger moves
+(no React render per move); under reduced motion nothing follows the
+finger and the change is instant. Gestures starting within 20px of the
+left edge are left to iOS's back swipe; mouse pointers are left out of the
+player (it has its tap zones). The slide area is `touch-pinch-zoom`, so
+pinch-zoom stays the browser's. When a slide can't fit (#21: 200 % text
+or zoom) it also gets `touch-pan-y`: vertical moves scroll it, and swiping
+down no longer closes (the close button does).

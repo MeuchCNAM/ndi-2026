@@ -97,7 +97,17 @@ test('reaches the controls from the keyboard, with a visible focus', async ({ pa
 })
 
 test('closes back home', async ({ page }) => {
+  // A returning visitor (#65): with no theme saved, home sends a first visit
+  // on to /bienvenue, and once that route was compiled by an earlier spec the
+  // bounce beat the URL check, so the test only passed on a cold server.
+  await page.evaluate(() =>
+    localStorage.setItem(
+      'ndi:v1',
+      JSON.stringify({ themes: ['oceans'], followed: [], visits: [], seenMilestones: [] }),
+    ),
+  )
   await page.getByRole('link', { name: 'Fermer le wrap' }).click()
+  await expect(page.getByRole('heading', { name: 'Le wrap du jour' })).toBeVisible()
   await expect(page).toHaveURL('/')
 })
 

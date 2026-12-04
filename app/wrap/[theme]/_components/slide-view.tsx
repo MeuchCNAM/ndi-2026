@@ -52,11 +52,12 @@ type FooterProps = { more: More | null; link: Link | null; project: Project | nu
 function SlideFooter({ more, link, project }: FooterProps) {
   if (!more && !link && !project) return null
   return (
-    // The pill is always the last row, bottom left. A project's « Suivre ce
-    // projet » sits above it with room between the two; on short phones the
-    // pill is its icon and both share one row, the pill still on the left.
+    // The pill is always the last row, bottom left. On a project slide it is
+    // its icon (named for screen readers) and shares the row with « Suivre
+    // ce projet », on the right with room between them: two stacked rows
+    // pushed long timelines off a 390×844 screen.
     <div
-      className="flex shrink-0 flex-col-reverse items-start gap-5 pt-6 motion-safe:animate-rise short:flex-row short:items-center short:justify-between short:gap-4 short:pt-2"
+      className="flex shrink-0 flex-row items-center justify-between gap-4 pt-6 motion-safe:animate-rise short:pt-2"
       style={delay(START + 900)}
     >
       <div className="flex flex-wrap items-center gap-x-5 gap-y-1">

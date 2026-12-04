@@ -11,6 +11,8 @@
 // is that control's, not a page turn: slide renderers just render buttons;
 // so is anything in the « En savoir plus » panel (#6).
 // The named tap-zone buttons under it are for the keyboard and screen readers.
+// Swipes (#83, gesture/): sideways turns the page or plays the next wrap,
+// down closes; never also a tap.
 //
 // Motion (#41, D-016): the new colour grows from the tap (motion/backdrop),
 // each slide kind has its entrance, and going on while an entrance still
@@ -22,6 +24,7 @@ import type { Slide, Wrap } from '@/content/types'
 import { cn } from '@/lib/utils'
 
 import type { WrittenWrap } from './card-content'
+import { useSwipe } from './gesture/use-swipe'
 import { Backdrop, type Origin } from './motion/backdrop'
 import { buzz, finishEntrance, isWipe } from './motion/entrance'
 import { pickMotion } from './motion/variants'
@@ -30,6 +33,8 @@ import { SlideCircle } from './slide-circle'
 import { slideBlock, slideToken } from './slide-colors'
 import { SlideView } from './slide-view'
 import { TapZones } from './tap-zones'
+import { useSideTint } from './use-side-tint'
+import { useSlideScroll } from './use-slide-scroll'
 
 type Nav = { index: number; from: Slide['color'] | null; origin: Origin }
 
@@ -42,6 +47,7 @@ export function Player({ wrap, written }: PlayerProps) {
   const [nav, setNav] = useState<Nav>({ index: 0, from: null, origin: SIDE[1] })
   const root = useRef<HTMLDivElement>(null)
   const area = useRef<HTMLDivElement>(null)
+  const content = useRef<HTMLDivElement>(null)
   const previousZone = useRef<HTMLButtonElement>(null)
   const nextZone = useRef<HTMLButtonElement>(null)
   const refocus = useRef<1 | -1 | null>(null)
@@ -62,18 +68,19 @@ export function Player({ wrap, written }: PlayerProps) {
     buzz()
   }
 
-  // On a desktop, the blurred sides around the column (#47, app-frame.tsx)
-  // take the slide's colour and crossfade with it; back to the blobs on close.
-  const tint = slideToken(slide.color, wrap.theme)
-  useEffect(() => {
-    document.documentElement.style.setProperty('--backdrop', tint)
-  }, [tint])
-  useEffect(
-    () => () => {
-      document.documentElement.style.removeProperty('--backdrop')
-    },
-    [],
-  )
+  const swipe = useSwipe({
+    slide: content,
+    frame: root,
+    theme: wrap.theme,
+    written,
+    index,
+    count,
+    go,
+  })
+
+  const areaClass = useSlideScroll(area, content, index)
+
+  useSideTint(slideToken(slide.color, wrap.theme))
 
   // Back: the slide is there at once; only the colour still grows from the tap.
   useLayoutEffect(() => {
@@ -139,13 +146,8 @@ export function Player({ wrap, written }: PlayerProps) {
       <PlayerHeader title={wrap.title} index={index} count={count} />
       <main className="relative flex min-h-0 flex-1 flex-col">
         {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- a pointer shortcut: keyboard and screen readers have the tap-zone buttons and the arrow keys */}
-        <div
-          ref={area}
-          data-testid="slide-area"
-          onClick={onTap}
-          className="relative z-10 flex flex-1 cursor-pointer touch-manipulation flex-col overflow-x-hidden overflow-y-auto"
-        >
-          <div aria-live="polite" className="flex flex-1 flex-col">
+        <div ref={area} data-testid="slide-area" onClick={onTap} {...swipe} className={areaClass}>
+          <div ref={content} aria-live="polite" className="flex flex-1 flex-col">
             <p className="sr-only">
               Page {index + 1} sur {count}
             </p>
