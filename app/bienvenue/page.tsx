@@ -13,7 +13,7 @@ export default function Bienvenue() {
   return (
     <main
       data-frame="wide"
-      className="flex flex-1 flex-col gap-6 px-6 md:page-wide md:gap-0 md:px-0 max-md:short:gap-3 max-md:short:px-4"
+      className="flex flex-1 flex-col gap-6 px-6 md:page-wide md:gap-0 md:px-0 max-md:short:gap-3 max-md:short:px-4 max-md:shorter:gap-2"
     >
       <Intro />
     </main>

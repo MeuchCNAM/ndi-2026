@@ -29,7 +29,7 @@ export function Intro() {
         <Wordmark />
         <StepMark step={1} />
       </div>
-      <div className="flex flex-1 flex-col gap-6 md:gap-8 md:pb-8 lg:grid lg:grid-cols-12 lg:content-center lg:items-center lg:gap-6 lg:pb-12 max-md:short:gap-3">
+      <div className="flex flex-1 flex-col gap-6 md:gap-8 md:pb-8 lg:grid lg:grid-cols-12 lg:content-center lg:items-center lg:gap-6 lg:pb-12 max-md:short:gap-3 max-md:shorter:gap-2">
         {/* The fan takes the screen's slack, centred in it, so a tall phone
             gets a bigger picture rather than a gap above the button. */}
         <div className="grid flex-1 place-items-center lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:h-130 lg:max-xl:h-110">

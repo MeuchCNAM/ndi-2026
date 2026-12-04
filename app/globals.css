@@ -709,3 +709,9 @@
  * 700px tall (360×640, 375×667) spacing and type step down: `short:gap-3`.
  */
 @custom-variant short (@media (max-height: 700px));
+
+/*
+ * Shorter still (#139): under 500px tall, a desktop at 200 % zoom (1440×900
+ * gives 720×450) or a small window. Steps down once more on top of `short:`.
+ */
+@custom-variant shorter (@media (max-height: 500px));
