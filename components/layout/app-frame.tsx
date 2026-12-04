@@ -7,8 +7,9 @@
 // screen with the navigation (home, Mon musée, Mes thèmes, 404) fills the
 // window and puts its content in the `page-wide` container (globals.css).
 // The wrap player and the first launch keep a centred story width,
-// edge-free over a plain ground or the slide's colour, until their own
-// redesigns (#129, #132) give them a wide layout.
+// edge-free over a plain ground or the slide's colour, unless the screen
+// opts in to the window: put `data-frame="wide"` on its <main> (#129, #130,
+// #132), then lay its content out in `page-wide` like the others.
 //
 // Tinting the backdrop (for the wrap player, or any full-screen page): set
 // one colour in the `--backdrop` custom property on <html>; the sides fill
@@ -34,7 +35,7 @@ export function AppFrame({ className, ...props }: React.ComponentProps<'div'>) {
       <div
         data-slot="app-frame"
         className={cn(
-          'relative mx-auto flex min-h-dvh w-full max-w-120 flex-col overflow-x-clip bg-background sm:shadow-column sm:ring-1 sm:ring-ink/10 md:shadow-none md:ring-0 md:has-data-[slot=bottom-nav]:max-w-none',
+          'relative mx-auto flex min-h-dvh w-full max-w-120 flex-col overflow-x-clip bg-background sm:shadow-column sm:ring-1 sm:ring-ink/10 md:shadow-none md:ring-0 md:has-data-[frame=wide]:max-w-none md:has-data-[slot=bottom-nav]:max-w-none',
           className,
         )}
         {...props}
