@@ -82,6 +82,8 @@ export function Stage({ wrap, index, onJump, onPrevious, onNext, children }: Sta
               count={count}
               pivot={switchIndex(wrap)}
               projects={wrap.projects}
+              slides={wrap.slides}
+              onJump={onJump}
               className="flex flex-1 group-has-[[role=dialog]]/dock:hidden"
             />
           </div>
