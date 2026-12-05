@@ -57,7 +57,10 @@ function Side({ side, at, entrance, from, long }: SideProps) {
       >
         {entrance === 'stamp' ? side.value : <RollingValue value={side.value} at={at + 60} />}
       </p>
-      <p className="text-lg/snug font-semibold motion-safe:animate-rise" style={delay(at + 300)}>
+      <p
+        className="text-lg/snug font-semibold motion-safe:animate-rise max-md:short:text-base/snug"
+        style={delay(at + 300)}
+      >
         {side.label}
       </p>
       <SourceLine
@@ -84,6 +87,9 @@ export function CompareSlide({ slide, motion }: CompareSlideProps) {
         className={cn(
           'font-heading font-black tracking-tight text-balance',
           titleSize(slide.title),
+          // A sentence over four lines and two three-line labels overfill a
+          // short phone (#160): one step down there, as the other slides do.
+          slide.title.length > 12 && 'max-md:short:text-4xl/tight',
         )}
       >
         <Words text={slide.title} at={START} title={motion.title} />
