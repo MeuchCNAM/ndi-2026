@@ -25,7 +25,7 @@ export function StageBar({ title, halves, index, count, onJump, className }: Sta
   return (
     <header
       className={cn(
-        'h-22 shrink-0 items-center justify-between gap-4 px-8 xl:h-20 xl:px-10',
+        'h-22 shrink-0 items-center justify-between gap-4 px-8 xl:page-wide xl:h-20 xl:px-0',
         className,
       )}
     >
