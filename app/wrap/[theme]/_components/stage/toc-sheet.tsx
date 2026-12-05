@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { useDragClose } from '../more/use-drag-close'
 import type { TocHalf } from './toc'
 import { TocList } from './toc-list'
+import { useScrollEdges } from './use-scroll-edges'
 
 type TocSheetProps = {
   halves: readonly TocHalf[]
@@ -25,6 +26,8 @@ type TocSheetProps = {
 export function TocSheet({ halves, index, count, onJump, className }: TocSheetProps) {
   const [open, setOpen] = useState(false)
   const { sheet, body, handlers } = useDragClose(() => setOpen(false))
+  // On a short window the rows scroll under the title: fade the cut edge (#154).
+  const edges = useScrollEdges(body)
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
@@ -59,8 +62,12 @@ export function TocSheet({ halves, index, count, onJump, className }: TocSheetPr
           </SheetTitle>
         </SheetHeader>
         <div
-          ref={body}
-          className="scrollbar-thin [scrollbar-color:var(--line)_transparent] overflow-y-auto overscroll-contain px-5 pb-8"
+          ref={edges}
+          className={cn(
+            'scrollbar-thin [scrollbar-color:var(--line)_transparent] overflow-y-auto overscroll-contain px-5 pb-8',
+            // Its rows are a finger tall (44px), so the fade is too.
+            'scroll-py-16 data-more-above:mask-t-from-[calc(100%-4rem)] data-more-below:mask-b-from-[calc(100%-4rem)]',
+          )}
         >
           <TocList
             halves={halves}
