@@ -87,9 +87,10 @@ export function CompareSlide({ slide, motion }: CompareSlideProps) {
         className={cn(
           'font-heading font-black tracking-tight text-balance',
           titleSize(slide.title),
-          // A sentence over four lines and two three-line labels overfill a
-          // short phone (#160): one step down there, as the other slides do.
-          slide.title.length > 12 && 'max-md:short:text-4xl/tight',
+          // A title of four lines at 48px and two three-line labels overfill
+          // a short phone (#160): one step down there, as the other slides
+          // do. Up to 22 characters it takes two lines and fits as it is.
+          slide.title.length > 22 && 'max-md:short:text-4xl/tight',
         )}
       >
         <Words text={slide.title} at={START} title={motion.title} />
