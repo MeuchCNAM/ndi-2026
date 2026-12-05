@@ -34,9 +34,12 @@ type StageProps = {
 
 // The side columns take what the card leaves, up to the design's widths;
 // the same in both states, so the card never moves when « En savoir plus »
-// docks. A short window (under 800px) gives the card the stage's margins.
+// docks. From `xl` the columns sit in `page-wide` (D-023), so their edges
+// line up with every other screen's; the columns' minimums (72.25rem) and
+// two gaps fit its 1216px. A short window (under 800px) gives the card the
+// stage's margins.
 const columns = cn(
-  'md:pb-10 xl:grid xl:grid-cols-[minmax(17.5rem,22rem)_minmax(36rem,1fr)_minmax(18.75rem,26.25rem)] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch xl:gap-6 xl:px-8 xl:pb-8 2xl:gap-8 2xl:px-10',
+  'md:pb-10 xl:page-wide xl:grid xl:grid-cols-[minmax(17.5rem,22rem)_minmax(36rem,1fr)_minmax(18.75rem,26.25rem)] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch xl:gap-6 xl:pb-8',
   '[@media(max-height:50rem)]:md:pb-4',
 )
 
