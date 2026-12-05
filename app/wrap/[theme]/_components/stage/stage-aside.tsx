@@ -3,10 +3,12 @@
 // and what comes next), the wrap's projects with a bookmark each (the same
 // store as the project slides' « Suivre ce projet », #125), and the keys
 // that turn the page. « En savoir plus » takes its place while open.
+// A project's name jumps to its slide, like the table of contents (#169);
+// the one on screen is marked current.
 import { ArrowLeft, ArrowRight, Bookmark, type LucideIcon } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import type { Project } from '@/content/types'
+import type { Project, Wrap } from '@/content/types'
 import { useStore } from '@/hooks/use-store'
 import { plural } from '@/lib/plural'
 import { cn } from '@/lib/utils'
@@ -19,6 +21,9 @@ type StageAsideProps = {
   /** Where « Et maintenant ? » is. */
   pivot: number
   projects: readonly Project[]
+  /** To find each project's slide. */
+  slides: Wrap['slides']
+  onJump: (index: number) => void
   className?: string
 }
 
@@ -36,7 +41,15 @@ function whatsNext(index: number, count: number, pivot: number): string {
 const block = 'flex flex-col rounded-card bg-paper px-6 py-5.5'
 const label = 'text-sm font-bold text-muted-foreground'
 
-export function StageAside({ index, count, pivot, projects, className }: StageAsideProps) {
+export function StageAside({
+  index,
+  count,
+  pivot,
+  projects,
+  slides,
+  onJump,
+  className,
+}: StageAsideProps) {
   return (
     <aside aria-label="Où tu en es" className={cn('flex-col gap-4 text-ink', className)}>
       <section className={cn(block, 'gap-2.5')}>
@@ -50,9 +63,19 @@ export function StageAside({ index, count, pivot, projects, className }: StageAs
         <section className={cn(block, 'gap-3')}>
           <h2 className={label}>À suivre dans ce wrap</h2>
           <ul className="flex flex-col gap-2">
-            {projects.map((project) => (
-              <ProjectRow key={project.id} project={project} />
-            ))}
+            {projects.map((project) => {
+              const at = slides.findIndex(
+                (slide) => slide.kind === 'project' && slide.projectId === project.id,
+              )
+              return (
+                <ProjectRow
+                  key={project.id}
+                  project={project}
+                  current={at === index}
+                  onOpen={at === -1 ? undefined : () => onJump(at)}
+                />
+              )
+            })}
           </ul>
         </section>
       ) : null}
@@ -64,15 +87,43 @@ export function StageAside({ index, count, pivot, projects, className }: StageAs
   )
 }
 
-function ProjectRow({ project }: { project: Project }) {
+type ProjectRowProps = {
+  project: Project
+  /** Its slide is the one on screen. */
+  current: boolean
+  /** Jumps to its slide; none if the wrap has no slide for it. */
+  onOpen?: () => void
+}
+
+function ProjectRow({ project, current, onOpen }: ProjectRowProps) {
   const { state, toggleFollow } = useStore()
   const followed = state.followed.includes(project.id)
   const id = `aside-project-${project.id}`
   return (
     <li className="flex items-center justify-between gap-3">
-      <span id={id} className="text-sm/snug font-semibold">
-        {project.name}
-      </span>
+      {onOpen ? (
+        <button
+          type="button"
+          id={id}
+          aria-current={current ? 'step' : undefined}
+          onClick={onOpen}
+          className="min-h-11 flex-1 tap text-left text-sm/snug font-semibold focus-ring"
+        >
+          {/* The one link look; the current one sits on the pop fill, like the nav's. */}
+          <span
+            className={cn(
+              '-mx-1.5 rounded-sm box-decoration-clone px-1.5 py-0.5 link-line',
+              current && 'bg-pop text-pop-foreground',
+            )}
+          >
+            {project.name}
+          </span>
+        </button>
+      ) : (
+        <span id={id} className="text-sm/snug font-semibold">
+          {project.name}
+        </span>
+      )}
       <Button
         size="icon-sm"
         variant={followed ? 'ink' : 'outline'}
