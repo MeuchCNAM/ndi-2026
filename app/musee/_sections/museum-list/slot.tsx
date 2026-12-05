@@ -5,8 +5,11 @@
 // inner block's padding, so it closes too. The inner block reaches 4px out
 // on every side, so a focus ring is never clipped. On page load the cards
 // arrive staggered, once (`arrive`). In the grid (md), the inner block takes
-// the row's height, so every card of a row is as tall as the tallest.
-// Reduced motion: nothing moves, and a closing item is simply gone.
+// the row's height, so every card of a row is as tall as the tallest, and a
+// cell can't close (#165): a closing item is gone at once, so what replaces
+// it (the bar, or the card back from « Annuler ») takes its cell, fading in,
+// and no other card moves. Reduced motion: nothing moves, and a closing item
+// is simply gone.
 import type { CSSProperties, ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
@@ -26,8 +29,8 @@ export function Slot({ motion, arrive, filteredOut, children }: SlotProps) {
       inert={motion === 'out'}
       className={cn(
         'grid grid-rows-[1fr]',
-        motion === 'in' && 'motion-safe:animate-rows-in',
-        motion === 'out' && 'motion-safe:animate-rows-out motion-reduce:hidden',
+        motion === 'in' && 'motion-safe:animate-rows-in md:motion-safe:animate-cell-in',
+        motion === 'out' && 'motion-safe:animate-rows-out motion-reduce:hidden md:hidden',
         filteredOut && 'md:hidden',
       )}
     >

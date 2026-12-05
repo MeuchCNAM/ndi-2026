@@ -684,6 +684,8 @@
   /* A list item opening to its height, or closing to nothing. */
   --animate-rows-in: rows-in 0.3s var(--ease-ui) both;
   --animate-rows-out: rows-out 0.25s var(--ease-ui) both;
+  /* From md, a grid cell can't close: what replaces an item fades in its cell. */
+  --animate-cell-in: cell-in 0.3s var(--ease-ui) both;
 
   @keyframes rows-in {
     from {
@@ -695,6 +697,12 @@
     to {
       grid-template-rows: 0fr;
       opacity: 0;
+    }
+  }
+  @keyframes cell-in {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
     }
   }
 }
