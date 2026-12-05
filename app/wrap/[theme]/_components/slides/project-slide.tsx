@@ -2,7 +2,8 @@
 // on a timeline with the next one highlighted, and the follow bookmark (#7).
 // « En savoir plus » (#6) holds its summary, sources and official link.
 // Fits one screen (#46): on a short phone the title shrinks, who keeps to two
-// lines and where to one (screen readers still get them whole).
+// lines and where to one (two in a short card from `md`, #153: it has the
+// room); screen readers still get them whole.
 // Entrance (#41, #50): the chip pops, the name arrives word by word, the
 // facts rise, the steps arrive one after the other down the rail (as
 // `pickMotion` chose, motion/steps), then the button.
@@ -51,7 +52,7 @@ export function ProjectSlide({ project, color, motion }: ProjectSlideProps) {
             <MapPin aria-hidden className="size-5 short:size-4" />
             <span className="sr-only">Où</span>
           </dt>
-          <dd className="short:line-clamp-1">{project.where}</dd>
+          <dd className="short:line-clamp-1 md:short:line-clamp-2">{project.where}</dd>
         </div>
       </dl>
       <ProjectTimeline
