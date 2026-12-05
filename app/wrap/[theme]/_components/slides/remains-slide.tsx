@@ -29,7 +29,7 @@ export function RemainsSlide({ slide, motion }: RemainsSlideProps) {
       <h2 className="font-heading text-5xl/tight font-black tracking-tight text-balance short:text-3xl/tight">
         <Words text={slide.title} at={START} title={motion.title} />
       </h2>
-      <ul className="flex flex-col gap-4 short:gap-1.5">
+      <ul className="flex flex-col gap-4">
         {slide.items.map((item, i) => {
           const at = START + 250 + i * ITEM_STEP
           return (

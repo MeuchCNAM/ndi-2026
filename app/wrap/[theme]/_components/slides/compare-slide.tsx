@@ -88,7 +88,7 @@ export function CompareSlide({ slide, motion }: CompareSlideProps) {
       >
         <Words text={slide.title} at={START} title={motion.title} />
       </h2>
-      <div className="@container">
+      <div className="@container md:short:pt-3">
         <div className="flex items-start gap-3 @max-3xs:flex-col @max-3xs:items-stretch">
           <Side side={slide.past} at={after} entrance={entrance} from={-1} long={long} />
           <ArrowRight
