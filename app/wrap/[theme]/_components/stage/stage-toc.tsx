@@ -36,7 +36,7 @@ export function StageToc({ halves, index, onJump, className }: StageTocProps) {
         className={cn(
           'min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-4.5',
           'scrollbar-thin [scrollbar-color:var(--line)_transparent]',
-          'scroll-py-12 data-more-above:mask-t-from-[calc(100%-3rem)] data-more-below:mask-b-from-[calc(100%-3rem)]',
+          'scroll-py-8 data-more-above:mask-t-from-[calc(100%-2rem)] data-more-below:mask-b-from-[calc(100%-2rem)]',
         )}
       >
         <TocList halves={halves} index={index} onJump={onJump} />
