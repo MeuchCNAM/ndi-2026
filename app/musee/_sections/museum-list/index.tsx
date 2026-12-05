@@ -92,7 +92,7 @@ export function MuseumList() {
   const noneShown = !removed && !cards.some((c) => shows(c.project))
   return (
     <>
-      <NextSteps cards={cards} />
+      <NextSteps cards={cards} shows={shows} />
       <section aria-label="Projets suivis" className="flex flex-col gap-3 px-5 md:gap-4 md:px-0">
         {/* From md the title's figures say it (stats.tsx). */}
         <p className="text-base font-semibold md:hidden">

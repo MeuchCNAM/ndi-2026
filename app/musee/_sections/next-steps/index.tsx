@@ -16,9 +16,13 @@ import { useLabelWidths } from './use-label-widths'
 
 type Milestone = Project['milestones'][number]
 
-type NextStepsProps = { cards: readonly { project: Project; next: Milestone | null }[] }
+type NextStepsProps = {
+  cards: readonly { project: Project; next: Milestone | null }[]
+  /** Whether the list's filter shows a project's card (use-filter.ts). */
+  shows: (project: Project) => boolean
+}
 
-export function NextSteps({ cards }: NextStepsProps) {
+export function NextSteps({ cards, shows }: NextStepsProps) {
   const steps = useMemo(
     () =>
       cards.flatMap(({ project, next }) =>
@@ -51,7 +55,7 @@ export function NextSteps({ cards }: NextStepsProps) {
         ))}
       </ol>
       <div ref={axis} aria-hidden className="relative">
-        {measured ? <Axis steps={steps} measured={measured} /> : null}
+        {measured ? <Axis steps={steps} measured={measured} shows={shows} /> : null}
         {/* Every wording once, unseen, to measure it; clipped so it never scrolls the page. */}
         <div className="invisible absolute inset-x-0 top-0 h-0 overflow-hidden">
           <div ref={ruler} className="flex w-max flex-col items-start">

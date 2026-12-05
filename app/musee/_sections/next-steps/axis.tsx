@@ -9,7 +9,11 @@ import { place, rowCounts, spread } from './place'
 
 type Step = { project: Project; next: Project['milestones'][number]; variants: string[] }
 
-type AxisProps = { steps: readonly Step[]; measured: { width: number; widths: number[][] } }
+type AxisProps = {
+  steps: readonly Step[]
+  measured: { width: number; widths: number[][] }
+  shows: (project: Project) => boolean
+}
 
 const FROM = 2026
 const TO = 2046
@@ -28,7 +32,7 @@ function at(date: string): number {
   return Math.min(Math.max((years - FROM) / (TO - FROM), 0), 1)
 }
 
-export function Axis({ steps, measured }: AxisProps) {
+export function Axis({ steps, measured, shows }: AxisProps) {
   const { width } = measured
   const xs = spread(
     steps.map((s) => at(s.next.date) * width),
@@ -56,6 +60,7 @@ export function Axis({ steps, measured }: AxisProps) {
             left={p.left}
             top={top}
             axisY={axisY}
+            faded={!shows(steps[i].project)}
           />
         )
       })}
